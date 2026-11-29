@@ -4013,14 +4013,14 @@
  },
  "dollar_val": 123.5978,
  "dollar_avg": 119.7811295,
- "updated": "2026-11-29T03:08:37Z",
+ "updated": "2026-11-29T09:12:00Z",
  "data_date": "2026-11-28",
  "fng": 11,
  "fng_word": "Extreme fear",
  "fng_week": 11,
  "dollar_strong": true,
  "lead": "Mixed signals: Bitcoin Bottoming, Ethereum Bottoming, Gold Falling.",
- "note": "Crypto mood is extreme fear (11), Bitcoin's RSI is 26 (oversold) and it trades 52% below its record. It is still 12% above its average-cost line of $52,976. The US dollar is strong, a headwind for crypto and gold.",
+ "note": "Crypto mood is extreme fear (11), Bitcoin's RSI is 26 (oversold) and it trades 52% below its record. It is still 12% above its average-cost line of $52,974. The US dollar is strong, a headwind for crypto and gold.",
  "assets": [
   {
    "name": "Bitcoin",
@@ -4053,7 +4053,7 @@
    ],
    "low365": 58525.0753614845,
    "high365": 97043.9927258913,
-   "realized": 52975.91691121155,
+   "realized": 52973.66013007171,
    "spark": [
     62751.8791,
     63445.683,
@@ -5012,7 +5012,7 @@
    ],
    "low365": 1564.51844670953,
    "high365": 3356.49862828755,
-   "realized": 1994.1497246209003,
+   "realized": 1992.0290926759458,
    "spark": [
     1843.4483,
     1881.4515,
