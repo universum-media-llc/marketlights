@@ -180,6 +180,35 @@ def cot_data(gold, weeks=110):
     return out if len(out["d"]) > 20 else None
 
 
+def liquidity_data(btc, since="2020-06-01"):
+    """US net liquidity, weekly: Fed balance sheet (WALCL) - Treasury cash account (WTREGEN) - reverse repo (RRPONTSYD),
+    in trillions of dollars, with the Bitcoin price that week and US money supply M2 growth."""
+    try:
+        fed = load_fred("WALCL", since); tga = load_fred("WTREGEN", "2019-01-01"); rrp = load_fred("RRPONTSYD", "2019-01-01")
+    except Exception:
+        return None
+    import bisect
+    def last(series, d):
+        ks = sorted(series); i = bisect.bisect_right(ks, d) - 1
+        return series[ks[i]] if i >= 0 else None
+    bd = sorted(btc)
+    out = {"d": [], "t": [], "b": []}
+    for d in sorted(fed):
+        g, r = last(tga, d), last(rrp, d)
+        i = bisect.bisect_right(bd, d) - 1
+        if g is None or r is None or i < 0:
+            continue
+        out["d"].append(d); out["t"].append(round((fed[d] - g) / 1e6 - r / 1e3, 3)); out["b"].append(round(btc[bd[i]]))
+    if len(out["d"]) < 30:
+        return None
+    try:
+        m2 = load_fred("M2SL", "2018-01-01"); ks = sorted(m2)
+        out["m2"] = round((m2[ks[-1]] / m2[ks[-13]] - 1) * 100, 1); out["m2d"] = ks[-1]
+    except Exception:
+        pass
+    return out
+
+
 def rainbow_data(price):
     """Power-law fit of Bitcoin's whole daily history: log10(price) = a*log10(days since 3 Jan 2009) + b."""
     import math
@@ -384,6 +413,7 @@ def main():
             "lead": lead, "note": note, "notes": notes, "vix": vix, "rates": rates, "metals": metals, "assets": out}
     data["fx"], data["fx_date"] = fx_rates()
     data["cot"] = cot_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
+    data["liq"] = liquidity_data(PRICES["BTC"]) if "BTC" in PRICES else None
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)

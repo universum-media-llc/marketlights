@@ -109,6 +109,17 @@ LONG = {  # long footer paragraphs, matched on their first words
 
 # ---------------------------------------------------------------- texts written by the page script
 T = P(
+    ("rising", "subiendo", "en hausse"), ("falling", "bajando", "en baisse"), ("flat", "estable", "stable"),
+    ("Liquidity: is money flowing into markets?", "Liquidez: ¿está entrando dinero en los mercados?", "Liquidité : l'argent entre-t-il sur les marchés ?"),
+    ("US liquidity is {dir}: {t} trillion dollars, {c} in 3 months (to {d}). Bitcoin in the same 3 months: {b}.",
+     "La liquidez en EE. UU. está {dir}: {t} billones de dólares, {c} en 3 meses (hasta el {d}). Bitcoin en esos mismos 3 meses: {b}.",
+     "La liquidité américaine est {dir} : {t} billions de dollars, {c} en 3 mois (au {d}). Bitcoin sur ces mêmes 3 mois : {b}."),
+    ("US money supply (M2): {m} in a year.", "Masa monetaria de EE. UU. (M2): {m} en un año.", "Masse monétaire américaine (M2) : {m} sur un an."),
+    ("Liquidity here = the US central bank balance sheet, minus the Treasury cash account and reverse repos: the money the system leaves in the markets. When it rises, Bitcoin and stocks have often risen with it, sometimes weeks or months later; when it falls, they often struggle. A loose link, not a rule. Source: US Federal Reserve (FRED), weekly.",
+     "Liquidez aquí = el balance del banco central de EE. UU., menos la cuenta de caja del Tesoro y las recompras inversas: el dinero que el sistema deja en los mercados. Cuando sube, Bitcoin y la bolsa a menudo han subido con ella, a veces semanas o meses después; cuando baja, suelen sufrir. Un vínculo flojo, no una regla. Fuente: Reserva Federal de EE. UU. (FRED), semanal.",
+     "Liquidité ici = le bilan de la banque centrale américaine, moins le compte de trésorerie du Trésor et les prises en pension inversées : l'argent que le système laisse sur les marchés. Quand elle monte, Bitcoin et les actions ont souvent monté avec elle, parfois des semaines ou des mois plus tard ; quand elle baisse, ils peinent souvent. Un lien lâche, pas une règle. Source : Réserve fédérale américaine (FRED), hebdomadaire."),
+    ("US net liquidity (trillion $)", "Liquidez neta de EE. UU. (billones de $)", "Liquidité nette américaine (billions de $)"),
+    ("Bitcoin price (log scale)", "Precio de Bitcoin (escala logarítmica)", "Prix du Bitcoin (échelle logarithmique)"),
     ("Who is selling gold?", "¿Quién vende oro?", "Qui vend de l'or ?"),
     ("Big speculators hold net bets of {t} tonnes on rising gold ({d}), their highest in six months.",
      "Los grandes especuladores tienen apuestas netas de {t} toneladas a que el oro sube ({d}), su nivel más alto en seis meses.",

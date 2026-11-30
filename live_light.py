@@ -23,7 +23,7 @@ for f, url in GET.items():
     subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f), url], check=True)
 
 # Stock indexes and the 10-year US yield for the Compare page (US Federal Reserve FRED). Never fatal.
-for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF"):
+for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF", "WALCL", "WTREGEN", "RRPONTSYD", "M2SL"):
     r = subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f"fred_{sid}.csv"), f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
     print("fred", sid, "ok" if r.returncode == 0 else "FAILED")
 

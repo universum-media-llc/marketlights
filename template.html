@@ -465,6 +465,7 @@ footer.band{padding-bottom:90px!important}
       <div class="chip" id="dollarbox"><div class="lbl bh" data-hl>US DOLLAR Index</div><div class="dv" id="dollar"></div><div class="lbl" id="dollarsub"></div><button type="button" class="dchart-btn" id="dchart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>Open Dollar Chart</button></div>
         <div class="rtiles" id="rtiles"></div>
       </div>
+      <div class="box cotbox" id="liqbox" hidden><div class="bh" id="liq-h"></div><p class="cotlead" id="liq-note"></p><div id="liq-chart"></div><p class="cotsrc" id="liq-src"></p></div>
     </div>
   </div>
 </section>
@@ -710,6 +711,36 @@ if (D.cot && D.cot.d && D.cot.d.length > 20) {
     <line x1="46" x2="${W - 14}" y1="${z}" y2="${z}" stroke="rgba(255,255,255,.25)"/>
     <text x="0" y="${Yt(tMax) + 14}" fill="#8a929c" font-size="11">${tn(tMax)}</text><text x="0" y="${z + 4}" fill="#8a929c" font-size="11">0</text>
     ${bars}
+  </svg>`;
+}
+
+if (D.liq && D.liq.d && D.liq.d.length > 30) {
+  document.getElementById('liqbox').hidden = false;
+  const Q = D.liq, n = Q.d.length, L = n - 1, k = Math.max(0, L - 13);
+  const pc = (a, b) => (b / a - 1) * 100, sgn = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1) + '%';
+  const cT = pc(Q.t[k], Q.t[L]), cB = pc(Q.b[k], Q.b[L]);
+  const dir = cT > 2 ? t('rising') : cT < -2 ? t('falling') : t('flat');
+  document.getElementById('liq-h').textContent = t('Liquidity: is money flowing into markets?');
+  document.getElementById('liq-note').innerHTML = t('US liquidity is {dir}: {t} trillion dollars, {c} in 3 months (to {d}). Bitcoin in the same 3 months: {b}.')
+    .replace('{dir}', '<b>' + esc(dir) + '</b>').replace('{t}', '<b>' + Q.t[L].toFixed(2) + '</b>').replace('{c}', '<b>' + sgn(cT) + '</b>')
+    .replace('{d}', esc(day(Q.d[L]))).replace('{b}', '<b>' + sgn(cB) + '</b>')
+    + (Q.m2 != null ? ' ' + t('US money supply (M2): {m} in a year.').replace('{m}', '<b>' + sgn(Q.m2) + '</b>') : '');
+  document.getElementById('liq-src').textContent = t('Liquidity here = the US central bank balance sheet, minus the Treasury cash account and reverse repos: the money the system leaves in the markets. When it rises, Bitcoin and stocks have often risen with it, sometimes weeks or months later; when it falls, they often struggle. A loose link, not a rule. Source: US Federal Reserve (FRED), weekly.');
+  const W = Math.max(340, Math.min(680, document.getElementById('liq-chart').clientWidth || 680)), H1 = 110, H2 = 110, G = 30, y0 = 18, X = (i) => 46 + i * (W - 60) / L;
+  const tMin = Math.min(...Q.t), tMax = Math.max(...Q.t), Yt = (v) => y0 + H1 - (v - tMin) / (tMax - tMin || 1) * H1;
+  const lb = Q.b.map(Math.log), bMin = Math.min(...lb), bMax = Math.max(...lb), b0 = y0 + H1 + G, Yb = (i) => b0 + H2 - (lb[i] - bMin) / (bMax - bMin || 1) * H2;
+  const path = (f) => Q.d.map((_, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + f(i).toFixed(1)).join('');
+  const yr = (i) => Q.d[i].slice(0, 4);
+  const ticks = Q.d.map((d, i) => i && yr(i) !== yr(i - 1) ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${b0 + H2}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${b0 + H2 + 14}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
+  const shade = `<rect x="${X(k)}" y="${y0}" width="${X(L) - X(k)}" height="${b0 + H2 - y0}" fill="rgba(255,255,255,.05)"/>`;
+  document.getElementById('liq-chart').innerHTML = `<svg viewBox="0 0 ${W} ${b0 + H2 + 20}" role="img" aria-label="${esc(t('Liquidity: is money flowing into markets?'))}">
+    ${shade}${ticks}
+    <text x="0" y="12" fill="#5aa9ff" font-size="12" font-weight="700">${esc(t('US net liquidity (trillion $)'))}</text>
+    <text x="0" y="${y0 + 14}" fill="#8a929c" font-size="11">${tMax.toFixed(1)}</text><text x="0" y="${y0 + H1}" fill="#8a929c" font-size="11">${tMin.toFixed(1)}</text>
+    <path d="${path((i) => Yt(Q.t[i]))}" fill="none" stroke="#5aa9ff" stroke-width="2"/><circle cx="${X(L)}" cy="${Yt(Q.t[L])}" r="3.5" fill="#5aa9ff"/>
+    <text x="0" y="${b0 - 8}" fill="#f7931a" font-size="12" font-weight="700">${esc(t('Bitcoin price (log scale)'))}</text>
+    <text x="0" y="${b0 + 14}" fill="#8a929c" font-size="11">${esc(money(Math.max(...Q.b)))}</text><text x="0" y="${b0 + H2}" fill="#8a929c" font-size="11">${esc(money(Math.min(...Q.b)))}</text>
+    <path d="${path(Yb)}" fill="none" stroke="#f7931a" stroke-width="2"/><circle cx="${X(L)}" cy="${Yb(L)}" r="3.5" fill="#f7931a"/>
   </svg>`;
 }
 if (D.vix) {
