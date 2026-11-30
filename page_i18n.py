@@ -23,6 +23,7 @@ from tools_i18n_a import TR as _A
 from tools_i18n_b import TR as _B
 from tools_i18n_c import TR as _C
 from tools_i18n_d import TR as _D
+from tools_i18n_e import TR as _E
 
 LANGS = ("es", "fr")
 MONTHS = {
@@ -88,7 +89,8 @@ class Dict:
     def __init__(self):
         self.exact = {l: {} for l in LANGS}
         self.norm = {l: {} for l in LANGS}
-        rows = list(_A) + list(_B) + list(_C) + list(_D)
+        rows = list(_A) + list(_B) + list(_C) + list(_D) + list(_E)
+        rows.append(("The whole market in one look: crypto, stocks, gold, silver, oil, the dollar and interest rates, each with a daily traffic light and plain-words readings.", I.HEAD["es"]["desc"], I.HEAD["fr"]["desc"]))
         for en, (es, fr) in list(I.STATIC.items()) + list(I.T.items()):
             rows.append((en, es, fr))
         for en, es, fr in rows:
