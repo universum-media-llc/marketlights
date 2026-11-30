@@ -17,7 +17,7 @@ NAV = [("/", "Overview"), ("/#crypto", "Crypto"), ("/#stocks", "Stocks"), ("/#co
 TOOL_GROUPS = [
     ("Crypto", "var(--c-btc)", [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),
     ("Stocks", "#4f8df7", [("/compare/", "Compare Markets: Crypto vs Stocks vs Gold")]),
-    ("Metals", "var(--c-gold)", [("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
+    ("Metals", "var(--c-gold)", [("/gold/", "Gold Today"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
     ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters"), ("#calculator", "Calculator")]),
 ]
 TOOLBAR_CSS = """<style>

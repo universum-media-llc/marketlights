@@ -438,13 +438,19 @@ def main():
     try:  # Spanish and French copies of every tool page
         import page_i18n
         tslugs = [u.strip("/") for u in extra if u != "/"]
-        extra = list(extra) + page_i18n.translate_all(HERE, tslugs, tslugs + ["guides"])
+        extra = list(extra) + page_i18n.translate_all(HERE, tslugs, tslugs + ["guides", "gold"])
         try:  # guide articles in three languages
             import guides
-            extra += guides.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), page_i18n.Dict(), tslugs + ["guides"])
+            extra += guides.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), page_i18n.Dict(), tslugs + ["guides", "gold"])
             tslugs = tslugs + ["guides"]
         except Exception as e:
             print("guides FAILED", e)
+        try:  # market pages (gold first), three languages
+            import market_pages
+            extra += market_pages.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), data, page_i18n.Dict(), tslugs + ["gold"])
+            tslugs = tslugs + ["gold"]
+        except Exception as e:
+            print("market pages FAILED", e)
         for lg in ("es", "fr"):  # the translated homepages link to the translated tool pages
             hp = os.path.join(HERE, "dist", lg, "index.html")
             h = open(hp).read()
