@@ -204,6 +204,7 @@ def liquidity_data(btc, since="2020-06-01"):
     try:
         m2 = load_fred("M2SL", "2018-01-01"); ks = sorted(m2)
         out["m2"] = round((m2[ks[-1]] / m2[ks[-13]] - 1) * 100, 1); out["m2d"] = ks[-1]
+        out["m"] = [round(last(m2, d) / 1e3, 2) if last(m2, d) else None for d in out["d"]]  # trillions, monthly value in force that week
     except Exception:
         pass
     return out

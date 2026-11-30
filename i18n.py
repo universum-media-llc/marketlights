@@ -120,6 +120,7 @@ T = P(
      "Liquidité ici = le bilan de la banque centrale américaine, moins le compte de trésorerie du Trésor et les prises en pension inversées : l'argent que le système laisse sur les marchés. Quand elle monte, Bitcoin et les actions ont souvent monté avec elle, parfois des semaines ou des mois plus tard ; quand elle baisse, ils peinent souvent. Un lien lâche, pas une règle. Source : Réserve fédérale américaine (FRED), hebdomadaire."),
     ("US net liquidity (trillion $)", "Liquidez neta de EE. UU. (billones de $)", "Liquidité nette américaine (billions de $)"),
     ("Bitcoin price (log scale)", "Precio de Bitcoin (escala logarítmica)", "Prix du Bitcoin (échelle logarithmique)"),
+    ("US money supply M2 (trillion $)", "Masa monetaria M2 de EE. UU. (billones de $)", "Masse monétaire M2 américaine (billions de $)"),
     ("Who is selling gold?", "¿Quién vende oro?", "Qui vend de l'or ?"),
     ("Big speculators hold net bets of {t} tonnes on rising gold ({d}), their highest in six months.",
      "Los grandes especuladores tienen apuestas netas de {t} toneladas a que el oro sube ({d}), su nivel más alto en seis meses.",
