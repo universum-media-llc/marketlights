@@ -373,6 +373,9 @@ footer.band{padding-bottom:90px!important}
 .kr .dist{white-space:normal}.kr>span:first-child{flex:1 1 auto;min-width:0}.kr>span:last-child{flex:0 1 auto;min-width:0}
 /* market sections */
 :root{--c-spx:#4f8df7;--c-ndq:#22c1dc;--c-dji:#9fb0c4;--c-brent:#d9894a;--c-wti:#b8743f;--c-ngas:#4fb3bf;--c-xag:#c9ced6;--c-xpt:#a9c6d9;--c-xpd:#c7b6e0}
+.rbar{display:flex;gap:6px;margin:4px 0 10px}.rbar button{font:700 12.5px Inter,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--gl);background:transparent;color:var(--mute);cursor:pointer}.rbar button.on{color:var(--ink);background:rgba(201,162,39,.18)}
+.chwrap{position:relative}.chwrap svg{touch-action:pan-y;cursor:crosshair}.tip{position:absolute;top:6px;z-index:3;background:#0d0f11;border:1px solid var(--gl);border-radius:10px;padding:8px 10px;font:500 13px Inter,sans-serif;color:var(--ink);pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.tip .tipd{font-weight:800;margin-bottom:4px}.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chhint{font-size:12px;color:var(--mute);margin:6px 0 0}
 .cotbox{margin-top:16px}.cotlead{font-size:16px;line-height:1.5;margin:6px 0 10px}.cotsrc{font-size:12.5px;color:var(--muted,#9aa3ad);margin:8px 0 0;line-height:1.45}
 #cot-chart svg{width:100%;height:auto;display:block}
 .msec{margin-top:clamp(40px,5vw,64px);scroll-margin-top:16px}
@@ -683,77 +686,108 @@ const cols = ['#b9524a','#cc6a52','#d9835a','#e09e64','#e3bb72','#cdbf72','#a9bb
 document.getElementById('mood').innerHTML = scale(D.fng, cols.map((c) => [1, c]), [0, 25, 50, 75, 100], String(D.fng));
 document.getElementById('moodval').innerHTML = hl(`${D.fng_word} ${D.fng}` + (D.fng_week != null ? ' ' + t('(a week ago {v})').replace('{v}', D.fng_week) : ''));
 
+// ---------- interactive charts: hover or touch to read the values, range buttons ----------
+function panelChart(box, chartEl, o) {
+  // o = {d: [dates], panels: [{label, color, v: [values], fmt, log, bars, mark: [indexes]}], ranges: [[label, weeks]], start}
+  let from = 0;
+  const bar = document.createElement('div'); bar.className = 'rbar';
+  const render = () => {
+    const d = o.d.slice(from), n = d.length, L = n - 1;
+    const W = Math.max(340, Math.min(680, chartEl.clientWidth || 680)), PH = 104, GAP = 34, y0 = 20;
+    const X = (i) => 48 + i * (W - 62) / Math.max(1, L);
+    let y = y0, svg = '', geo = [];
+    o.panels.forEach((p) => {
+      const v = p.v.slice(from), f = p.log ? Math.log : (x) => x;
+      const good = v.filter((x) => x != null && isFinite(x));
+      let lo = Math.min(...good.map(f)), hi = Math.max(...good.map(f));
+      if (p.bars) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+      const py = y, Y = (x) => py + PH - (f(x) - lo) / ((hi - lo) || 1) * PH;
+      svg += `<text x="0" y="${y - 7}" fill="${p.color}" font-size="12.5" font-weight="700">${esc(p.label)}</text>`;
+      svg += `<text x="0" y="${y + 11}" fill="#8a929c" font-size="11">${esc(p.fmt(p.log ? Math.exp(hi) : hi))}</text><text x="0" y="${y + PH}" fill="#8a929c" font-size="11">${esc(p.fmt(p.log ? Math.exp(lo) : lo))}</text>`;
+      if (p.bars) {
+        const bw = Math.max(1.5, (W - 62) / n - 1.2), z = Y(0);
+        svg += `<line x1="48" x2="${W - 10}" y1="${z}" y2="${z}" stroke="rgba(255,255,255,.25)"/>`;
+        svg += v.map((x, i) => x == null ? '' : `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${Math.min(z, Y(x)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(Y(x) - z).toFixed(1)}" fill="${x >= 0 ? p.color : '#cc6a52'}" opacity="0.6"/>`).join('');
+      } else {
+        let path = '', pen = false;
+        v.forEach((x, i) => { if (x == null) { pen = false; return; } path += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); pen = true; });
+        svg += `<path d="${path}" fill="none" stroke="${p.color}" stroke-width="2"/>`;
+        const lastI = v.map((x, i) => x == null ? -1 : i).filter((i) => i >= 0).pop();
+        if (lastI != null) svg += `<circle cx="${X(lastI)}" cy="${Y(v[lastI])}" r="3.5" fill="${p.color}"/>`;
+      }
+      geo.push({p, v, Y});
+      y += PH + GAP;
+    });
+    const bottom = y - GAP;
+    const yr = (i) => d[i].slice(0, 4);
+    let ticks = d.map((_, i) => i && yr(i) !== yr(i - 1) ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${bottom}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${bottom + 15}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
+    chartEl.innerHTML = `<div class="chwrap"><svg viewBox="0 0 ${W} ${bottom + 22}" role="img">${ticks}${svg}<line class="hx" x1="0" x2="0" y1="${y0 - 4}" y2="${bottom}" stroke="rgba(255,255,255,.55)" stroke-dasharray="3 3" visibility="hidden"/>${geo.map((g, k) => `<circle class="hd${k}" r="4.5" fill="${g.p.color}" stroke="#121416" stroke-width="2" visibility="hidden"/>`).join('')}</svg><div class="tip" hidden></div><p class="chhint">${esc(t('Move the mouse or your finger over the chart to read the values.'))}</p></div>`;
+    const sv = chartEl.querySelector('svg'), tip = chartEl.querySelector('.tip'), hx = sv.querySelector('.hx');
+    const show = (cx) => {
+      const r = sv.getBoundingClientRect(), x = (cx - r.left) / r.width * W;
+      let i = Math.round((x - 48) / ((W - 62) / Math.max(1, L))); i = Math.max(0, Math.min(L, i));
+      hx.setAttribute('x1', X(i)); hx.setAttribute('x2', X(i)); hx.setAttribute('visibility', 'visible');
+      let rows = '';
+      geo.forEach((g, k) => { const c = sv.querySelector('.hd' + k), v = g.v[i];
+        if (v == null) { c.setAttribute('visibility', 'hidden'); return; }
+        if (!g.p.bars) { c.setAttribute('cx', X(i)); c.setAttribute('cy', g.Y(v)); c.setAttribute('visibility', 'visible'); } else c.setAttribute('visibility', 'hidden');
+        rows += `<div><i style="background:${g.p.color}"></i>${esc(g.p.short || g.p.label)}: <b>${esc(g.p.fmt(v))}</b></div>`; });
+      tip.innerHTML = `<div class="tipd">${esc(day(d[i]))}</div>` + rows; tip.hidden = false;
+      const left = X(i) / W * r.width; tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, left + (left > r.width / 2 ? -tip.offsetWidth - 12 : 12))) + 'px';
+    };
+    const hide = () => { tip.hidden = true; hx.setAttribute('visibility', 'hidden'); geo.forEach((g, k) => sv.querySelector('.hd' + k).setAttribute('visibility', 'hidden')); };
+    sv.addEventListener('pointermove', (e) => show(e.clientX));
+    sv.addEventListener('pointerdown', (e) => show(e.clientX));
+    sv.addEventListener('pointerleave', hide);
+  };
+  if (o.ranges) {
+    bar.innerHTML = o.ranges.map(([lab, wk], k) => `<button type="button" data-w="${wk}"${k === o.ranges.length - 1 ? ' class="on"' : ''}>${esc(lab)}</button>`).join('');
+    bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return;
+      bar.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+      const wk = +b.dataset.w; from = wk ? Math.max(0, o.d.length - wk) : 0; render(); });
+    chartEl.before(bar);
+    const def = o.ranges[o.ranges.length - 1][1]; from = def ? Math.max(0, o.d.length - def) : 0;
+  }
+  render();
+  let rw; window.addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(render, 200); });
+}
+const tn = (v) => Math.round(v).toLocaleString('en-US');
+const sgnP = (x, dp = 1) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(dp) + '%';
 if (D.cot && D.cot.d && D.cot.d.length > 20) {
-  document.getElementById('cotbox').hidden = false;
+  const box = document.getElementById('cotbox'); box.hidden = false;
   const C = D.cot, n = C.d.length, L = n - 1;
   const look = Math.max(0, n - 27), hi = C.t.slice(look).reduce((m, v, i) => v > C.t[m] ? i + look : m, look);
-  const tn = (v) => Math.round(v).toLocaleString('en-US');
   const pc = (a, b) => (b / a - 1) * 100;
-  const chT = pc(C.t[hi], C.t[L]), chP = pc(C.p[hi], C.p[L]);
-  const sgn = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(0) + '%';
   document.getElementById('cot-h').textContent = t('Who is selling gold?');
   document.getElementById('cot-note').innerHTML = (hi === L
     ? t('Big speculators hold net bets of {t} tonnes on rising gold ({d}), their highest in six months.')
     : t('Big speculators hold net bets of {t} tonnes on rising gold ({d}), {c} since their six-month high of {h} tonnes ({hd}). Gold price in the same weeks: {p}.'))
-    .replace('{t}', '<b>' + tn(C.t[L]) + '</b>').replace('{d}', esc(day(C.d[L]))).replace('{c}', '<b>' + sgn(chT) + '</b>')
-    .replace('{h}', tn(C.t[hi])).replace('{hd}', esc(day(C.d[hi]))).replace('{p}', '<b>' + sgn(chP) + '</b>');
+    .replace('{t}', '<b>' + tn(C.t[L]) + '</b>').replace('{d}', esc(day(C.d[L]))).replace('{c}', '<b>' + sgnP(pc(C.t[hi], C.t[L]), 0) + '</b>')
+    .replace('{h}', tn(C.t[hi])).replace('{hd}', esc(day(C.d[hi]))).replace('{p}', '<b>' + sgnP(pc(C.p[hi], C.p[L]), 0) + '</b>');
   document.getElementById('cot-src').textContent = t('Big speculators = hedge funds and other managed money trading gold futures in New York, often with borrowed money. When they sell in a hurry, the price can fall even while long-term buyers keep buying. Source: US CFTC, Commitments of Traders (weekly, public data).');
-  const W = Math.max(340, Math.min(680, document.getElementById('cot-chart').clientWidth || 680)), H1 = 120, H2 = 110, G = 26, top = 18, X = (i) => 46 + i * (W - 60) / L;
-  const pMin = Math.min(...C.p), pMax = Math.max(...C.p), Yp = (v) => top + H1 - (v - pMin) / (pMax - pMin || 1) * H1;
-  const tMax = Math.max(1, ...C.t), tMin = Math.min(0, ...C.t), b0 = top + H1 + G + 8, Yt = (v) => b0 + (tMax - v) / (tMax - tMin) * H2, z = Yt(0);
-  const bw = Math.max(1.5, (W - 60) / n - 1.2);
-  const line = C.p.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yp(v).toFixed(1)).join('');
-  const bars = C.t.map((v, i) => `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${Math.min(z, Yt(v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(Yt(v) - z).toFixed(1)}" fill="${v >= 0 ? '#c9a227' : '#cc6a52'}" opacity="${i === L || i === hi ? 1 : 0.55}"/>`).join('');
-  const yr = (i) => C.d[i].slice(0, 4);
-  const ticks = C.d.map((d, i) => i && yr(i) !== yr(i - 1) ? `<line x1="${X(i)}" x2="${X(i)}" y1="${top}" y2="${b0 + H2}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${b0 + H2 + 14}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
-  document.getElementById('cot-chart').innerHTML = `<svg viewBox="0 0 ${W} ${b0 + H2 + 20}" role="img" aria-label="${esc(t('Who is selling gold?'))}">
-    ${ticks}
-    <text x="0" y="12" fill="#c9a227" font-size="12" font-weight="700">${esc(t('Gold price'))}</text>
-    <text x="0" y="${top + 4}" dy="14" fill="#8a929c" font-size="11">${esc(money(pMax))}</text><text x="0" y="${top + H1}" fill="#8a929c" font-size="11">${esc(money(pMin))}</text>
-    <path d="${line}" fill="none" stroke="#e8c45a" stroke-width="2"/>
-    <circle cx="${X(L)}" cy="${Yp(C.p[L])}" r="3.5" fill="#e8c45a"/>
-    <text x="0" y="${top + H1 + G + 2}" fill="#c9a227" font-size="12" font-weight="700">${esc(t('Big speculators: net bets on gold (tonnes)'))}</text>
-    <line x1="46" x2="${W - 14}" y1="${z}" y2="${z}" stroke="rgba(255,255,255,.25)"/>
-    <text x="0" y="${Yt(tMax) + 14}" fill="#8a929c" font-size="11">${tn(tMax)}</text><text x="0" y="${z + 4}" fill="#8a929c" font-size="11">0</text>
-    ${bars}
-  </svg>`;
+  panelChart(box, document.getElementById('cot-chart'), {d: C.d, ranges: [[t('1 year'), 52], [t('2 years'), 0]], panels: [
+    {label: t('Gold price'), short: t('Gold price'), color: '#e8c45a', v: C.p, fmt: money},
+    {label: t('Big speculators: net bets on gold (tonnes)'), short: t('Net bets (tonnes)'), color: '#c9a227', v: C.t, fmt: tn, bars: true}]});
 }
-
 if (D.liq && D.liq.d && D.liq.d.length > 30) {
-  document.getElementById('liqbox').hidden = false;
+  const box = document.getElementById('liqbox'); box.hidden = false;
   const Q = D.liq, n = Q.d.length, L = n - 1, k = Math.max(0, L - 13);
-  const pc = (a, b) => (b / a - 1) * 100, sgn = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(1) + '%';
+  const pc = (a, b) => (b / a - 1) * 100;
   const cT = pc(Q.t[k], Q.t[L]), cB = pc(Q.b[k], Q.b[L]);
   const dir = cT > 2 ? t('rising') : cT < -2 ? t('falling') : t('flat');
   document.getElementById('liq-h').textContent = t('Liquidity: is money flowing into markets?');
   document.getElementById('liq-note').innerHTML = t('US liquidity is {dir}: {t} trillion dollars, {c} in 3 months (to {d}). Bitcoin in the same 3 months: {b}.')
-    .replace('{dir}', '<b>' + esc(dir) + '</b>').replace('{t}', '<b>' + Q.t[L].toFixed(2) + '</b>').replace('{c}', '<b>' + sgn(cT) + '</b>')
-    .replace('{d}', esc(day(Q.d[L]))).replace('{b}', '<b>' + sgn(cB) + '</b>')
-    + (Q.m2 != null ? ' ' + t('US money supply (M2): {m} in a year.').replace('{m}', '<b>' + sgn(Q.m2) + '</b>') : '');
+    .replace('{dir}', '<b>' + esc(dir) + '</b>').replace('{t}', '<b>' + Q.t[L].toFixed(2) + '</b>').replace('{c}', '<b>' + sgnP(cT) + '</b>')
+    .replace('{d}', esc(day(Q.d[L]))).replace('{b}', '<b>' + sgnP(cB) + '</b>')
+    + (Q.m2 != null ? ' ' + t('US money supply (M2): {m} in a year.').replace('{m}', '<b>' + sgnP(Q.m2) + '</b>') : '');
   document.getElementById('liq-src').textContent = t('Liquidity here = the US central bank balance sheet, minus the Treasury cash account and reverse repos: the money the system leaves in the markets. When it rises, Bitcoin and stocks have often risen with it, sometimes weeks or months later; when it falls, they often struggle. A loose link, not a rule. Source: US Federal Reserve (FRED), weekly.');
-  const W = Math.max(340, Math.min(680, document.getElementById('liq-chart').clientWidth || 680)), H1 = 110, H2 = 110, G = 30, y0 = 18, X = (i) => 46 + i * (W - 60) / L;
-  const tMin = Math.min(...Q.t), tMax = Math.max(...Q.t), Yt = (v) => y0 + H1 - (v - tMin) / (tMax - tMin || 1) * H1;
-  const lb = Q.b.map(Math.log), bMin = Math.min(...lb), bMax = Math.max(...lb), b0 = y0 + H1 + G, Yb = (i) => b0 + H2 - (lb[i] - bMin) / (bMax - bMin || 1) * H2;
-  const path = (f) => Q.d.map((_, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + f(i).toFixed(1)).join('');
-  const hasM = Array.isArray(Q.m) && Q.m.filter((v) => v != null).length > 10;
-  const mv = hasM ? Q.m.map((v, i) => v == null ? (Q.m.slice(0, i).reverse().find((x) => x != null) ?? Q.m.find((x) => x != null)) : v) : [];
-  const mMin = hasM ? Math.min(...mv) : 0, mMax = hasM ? Math.max(...mv) : 1, m0 = b0 + H2 + G, Ym = (i) => m0 + H2 - (mv[i] - mMin) / (mMax - mMin || 1) * H2;
-  const bottom = hasM ? m0 + H2 : b0 + H2;
-  const yr = (i) => Q.d[i].slice(0, 4);
-  const ticks = Q.d.map((d, i) => i && yr(i) !== yr(i - 1) ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${bottom}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${bottom + 14}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
-  const shade = `<rect x="${X(k)}" y="${y0}" width="${X(L) - X(k)}" height="${bottom - y0}" fill="rgba(255,255,255,.05)"/>`;
-  document.getElementById('liq-chart').innerHTML = `<svg viewBox="0 0 ${W} ${bottom + 20}" role="img" aria-label="${esc(t('Liquidity: is money flowing into markets?'))}">
-    ${shade}${ticks}
-    <text x="0" y="12" fill="#5aa9ff" font-size="12" font-weight="700">${esc(t('US net liquidity (trillion $)'))}</text>
-    <text x="0" y="${y0 + 14}" fill="#8a929c" font-size="11">${tMax.toFixed(1)}</text><text x="0" y="${y0 + H1}" fill="#8a929c" font-size="11">${tMin.toFixed(1)}</text>
-    <path d="${path((i) => Yt(Q.t[i]))}" fill="none" stroke="#5aa9ff" stroke-width="2"/><circle cx="${X(L)}" cy="${Yt(Q.t[L])}" r="3.5" fill="#5aa9ff"/>
-    <text x="0" y="${b0 - 8}" fill="#f7931a" font-size="12" font-weight="700">${esc(t('Bitcoin price (log scale)'))}</text>
-    <text x="0" y="${b0 + 14}" fill="#8a929c" font-size="11">${esc(money(Math.max(...Q.b)))}</text><text x="0" y="${b0 + H2}" fill="#8a929c" font-size="11">${esc(money(Math.min(...Q.b)))}</text>
-    <path d="${path(Yb)}" fill="none" stroke="#f7931a" stroke-width="2"/><circle cx="${X(L)}" cy="${Yb(L)}" r="3.5" fill="#f7931a"/>
-    ${hasM ? `<text x="0" y="${m0 - 8}" fill="#4cc38a" font-size="12" font-weight="700">${esc(t('US money supply M2 (trillion $)'))}</text>
-    <text x="0" y="${m0 + 14}" fill="#8a929c" font-size="11">${mMax.toFixed(1)}</text><text x="0" y="${m0 + H2}" fill="#8a929c" font-size="11">${mMin.toFixed(1)}</text>
-    <path d="${path(Ym)}" fill="none" stroke="#4cc38a" stroke-width="2"/><circle cx="${X(L)}" cy="${Ym(L)}" r="3.5" fill="#4cc38a"/>` : ''}
-  </svg>`;
+  const tr = (v) => '$' + v.toFixed(2) + ' T';
+  const panels = [{label: t('US net liquidity (trillion $)'), short: t('Liquidity'), color: '#5aa9ff', v: Q.t, fmt: tr},
+    {label: t('Bitcoin price (log scale)'), short: 'Bitcoin', color: '#f7931a', v: Q.b, fmt: money, log: true}];
+  if (Array.isArray(Q.m) && Q.m.filter((v) => v != null).length > 10) panels.push({label: t('US money supply M2 (trillion $)'), short: 'M2', color: '#4cc38a', v: Q.m, fmt: tr});
+  panelChart(box, document.getElementById('liq-chart'), {d: Q.d, ranges: [[t('1 year'), 52], [t('3 years'), 156], [t('All'), 0]], panels});
+  const chip = document.createElement('a'); chip.href = '#liqbox'; chip.innerHTML = `<b>${esc(t('Liquidity'))}</b>${esc(dir)}`;
+  document.getElementById('board').appendChild(chip);
 }
 if (D.vix) {
   const vcol = ['#4a926a','#86b071','#e3bb72','#d9835a','#b9524a'];
