@@ -246,8 +246,9 @@ def localize_page(html, slug, lang, D, slugs):
     return out
 
 
-def translate_all(here, slugs):
+def translate_all(here, slugs, link_slugs=None):
     D = Dict()
+    link_slugs = link_slugs or slugs
     dist = os.path.join(here, "dist")
     made = []
     for slug in slugs:
@@ -257,7 +258,7 @@ def translate_all(here, slugs):
         en = open(src).read()
         for lang in LANGS:
             os.makedirs(os.path.join(dist, lang, slug), exist_ok=True)
-            open(os.path.join(dist, lang, slug, "index.html"), "w").write(localize_page(en, slug, lang, D, slugs))
+            open(os.path.join(dist, lang, slug, "index.html"), "w").write(localize_page(en, slug, lang, D, link_slugs))
             made.append(f"/{lang}/{slug}/")
         open(src, "w").write(localize_page(en, slug, "en", D, slugs))
     return made
