@@ -438,7 +438,13 @@ def main():
     try:  # Spanish and French copies of every tool page
         import page_i18n
         tslugs = [u.strip("/") for u in extra if u != "/"]
-        extra = list(extra) + page_i18n.translate_all(HERE, tslugs)
+        extra = list(extra) + page_i18n.translate_all(HERE, tslugs, tslugs + ["guides"])
+        try:  # guide articles in three languages
+            import guides
+            extra += guides.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), page_i18n.Dict(), tslugs + ["guides"])
+            tslugs = tslugs + ["guides"]
+        except Exception as e:
+            print("guides FAILED", e)
         for lg in ("es", "fr"):  # the translated homepages link to the translated tool pages
             hp = os.path.join(HERE, "dist", lg, "index.html")
             h = open(hp).read()
@@ -458,6 +464,11 @@ def main():
                 fp = os.path.join(root, fn); h = open(fp).read()
                 if ADS_ID not in h and "</head>" in h:
                     open(fp, "w").write(h.replace("</head>", ads_tag + "\n</head>", 1))
+    try:  # social share picture (og.png, kept in the repository)
+        import shutil
+        shutil.copy(os.path.join(HERE, "og.png"), os.path.join(HERE, "dist", "og.png"))
+    except Exception as e:
+        print("og image missing", e)
     open(os.path.join(HERE, "dist", "ads.txt"), "w").write("google.com, pub-2538570996138469, DIRECT, f08c47fec0942fa0\n")
     open(os.path.join(HERE, "dist", "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /grinder/\nSitemap: https://marketlights.net/sitemap.xml\n")
     if os.path.exists(os.path.join(HERE, "grinder.html")):  # private tool: not linked, not indexed
