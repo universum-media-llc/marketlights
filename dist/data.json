@@ -4125,7 +4125,7 @@
     52.564,
     46.785,
     43.147,
-    44.135
+    44.125
    ]
   },
   "XPT": {
@@ -4652,7 +4652,7 @@
     1561.2,
     1448.0,
     1323.2,
-    1325.75
+    1328.3
    ]
   },
   "XPD": {
@@ -5179,7 +5179,7 @@
     1018.9,
     971.8,
     895.2,
-    894.75
+    897.25
    ]
   },
   "BRENT": {
@@ -9153,16 +9153,16 @@
  },
  "dollar_val": 123.5978,
  "dollar_avg": 119.7811295,
- "updated": "2026-11-30T02:37:00Z",
+ "updated": "2026-11-30T02:41:58Z",
  "data_date": "2026-11-29",
  "fng": 19,
  "fng_word": "Extreme fear",
  "fng_week": 11,
  "dollar_strong": true,
  "lead": "Today: Crypto amber \u00b7 Stocks amber \u00b7 Metals mixed \u00b7 Energy mixed.",
- "note": "Crypto mood is extreme fear (19), Bitcoin's RSI is 27 (oversold) and it trades 52% below its record. It is still 13% above its average-cost line of $52,974. The US dollar is strong, a headwind for crypto and gold.",
+ "note": "Crypto mood is extreme fear (19), Bitcoin's RSI is 27 (oversold) and it trades 52% below its record. It is still 13% above its average-cost line of $52,965. The US dollar is strong, a headwind for crypto and gold.",
  "notes": {
-  "crypto": "Crypto mood is extreme fear (19), Bitcoin's RSI is 27 (oversold) and it trades 52% below its record. It is still 13% above its average-cost line of $52,974. The US dollar is strong, a headwind for crypto and gold.",
+  "crypto": "Crypto mood is extreme fear (19), Bitcoin's RSI is 27 (oversold) and it trades 52% below its record. It is still 13% above its average-cost line of $52,965. The US dollar is strong, a headwind for crypto and gold.",
   "stocks": "The S&P 500 is 8% below its record and the stock-market fear gauge (VIX) is 27: nervous.",
   "metals": "Gold is 33% below its record; one ounce of gold buys 83 ounces of silver.",
   "energy": "Brent oil is $91.80 a barrel, down 28% in 30 days.",
@@ -9228,7 +9228,7 @@
    ],
    "low365": 58525.0753614845,
    "high365": 97043.9927258913,
-   "realized": 52973.66013007171,
+   "realized": 52965.30873824887,
    "spark": [
     62751.8791,
     63445.683,
@@ -15535,16 +15535,16 @@
    "phase": "Bottoming",
    "since": "2026-11-20",
    "sentence": "Still in a downtrend, but selling looks exhausted. A bottom may be forming; not confirmed yet.",
-   "price": 44.135,
+   "price": 44.125,
    "date": "2026-11-30",
-   "rsi": 39.13258310510124,
+   "rsi": 39.103733912944286,
    "rsi_word": "neutral",
    "trend": "Downtrend (below both averages)",
    "cross": "50-day below 200-day",
-   "sma50": 54.146080000000005,
-   "sma200": 66.574555,
+   "sma50": 54.14588,
+   "sma200": 66.574505,
    "ath": 115.08,
-   "from_ath": -0.6164841849148419,
+   "from_ath": -0.6165710809871394,
    "support_d": [
     40.052
    ],
@@ -15648,7 +15648,7 @@
     40.76,
     40.052,
     43.167,
-    44.135
+    44.125
    ],
    "spark_dates": [
     "2026-07-31",
@@ -15822,7 +15822,7 @@
     55.5253,
     55.0406,
     54.5945,
-    54.1461
+    54.1459
    ],
    "avg200": [
     69.8973,
@@ -15909,7 +15909,7 @@
     67.1354,
     66.9345,
     66.7316,
-    66.5746
+    66.5745
    ],
    "wspark": [
     32.216,
@@ -16015,7 +16015,7 @@
     52.564,
     46.785,
     43.147,
-    44.135
+    44.125
    ],
    "wdates": [
     "2024-12-09",
@@ -16227,7 +16227,7 @@
     69.9668,
     69.7341,
     69.4415,
-    69.0654
+    69.0652
    ],
    "wavg200": [
     24.532,
@@ -16336,13 +16336,13 @@
     39.9761
    ],
    "low2y": 28.94,
-   "chg30": -0.10106523820192681,
-   "chg7": 0.022898463392588164,
+   "chg30": -0.10126891663441762,
+   "chg7": 0.022666697568776595,
    "bt_period": "2018\u20132026",
    "bt_bottom_up90": 0.6521739130434783,
    "bt_all_up90": 0.5811250581125058,
-   "bt_tool": 2.201843536167002,
-   "bt_hold": 2.577828397873962,
+   "bt_tool": 2.2013446478615375,
+   "bt_hold": 2.577244319841137,
    "bt_tool_dd": -0.4737651686848765,
    "bt_hold_dd": -0.6519638512339243
   },
@@ -16357,16 +16357,16 @@
    "phase": "Bottoming",
    "since": "2026-11-20",
    "sentence": "Still in a downtrend, but selling looks exhausted. A bottom may be forming; not confirmed yet.",
-   "price": 1325.75,
+   "price": 1328.3,
    "date": "2026-11-30",
-   "rsi": 36.81717332178377,
+   "rsi": 37.16531849296497,
    "rsi_word": "neutral",
    "trend": "Downtrend (below both averages)",
    "cross": "50-day below 200-day",
-   "sma50": 1558.257,
-   "sma200": 1798.85275,
+   "sma50": 1558.308,
+   "sma200": 1798.8654999999999,
    "ath": 2852.4,
-   "from_ath": -0.5352159584910952,
+   "from_ath": -0.5343219744776329,
    "support_d": [
     1241.4
    ],
@@ -16470,7 +16470,7 @@
     1258.7,
     1241.4,
     1313.9,
-    1325.75
+    1328.3
    ],
    "spark_dates": [
     "2026-07-31",
@@ -16644,7 +16644,7 @@
     1588.198,
     1577.362,
     1567.812,
-    1558.257
+    1558.308
    ],
    "avg200": [
     1910.674,
@@ -16731,7 +16731,7 @@
     1810.665,
     1806.414,
     1802.294,
-    1798.8528
+    1798.8655
    ],
    "wspark": [
     950.2,
@@ -16837,7 +16837,7 @@
     1561.2,
     1448.0,
     1323.2,
-    1325.75
+    1328.3
    ],
    "wdates": [
     "2024-12-09",
@@ -17049,7 +17049,7 @@
     1890.498,
     1886.056,
     1879.42,
-    1869.725
+    1869.776
    ],
    "wavg200": [
     991.4535,
@@ -17155,16 +17155,16 @@
     1255.121,
     1257.0425,
     1258.425,
-    1259.9968
+    1260.0095
    ],
    "low2y": 894.0,
-   "chg30": -0.07805980528511824,
-   "chg7": 0.0019271463119709953,
+   "chg30": -0.07628650904033385,
+   "chg7": 0.0038542926239419906,
    "bt_period": "2018\u20132026",
    "bt_bottom_up90": 0.4444444444444444,
    "bt_all_up90": 0.5169688516968852,
-   "bt_tool": 1.057921150961073,
-   "bt_hold": 1.4046937910574293,
+   "bt_tool": 1.0599559983568494,
+   "bt_hold": 1.4073956346683636,
    "bt_tool_dd": -0.6014984871783022,
    "bt_hold_dd": -0.5647875473285648
   },
@@ -17179,16 +17179,16 @@
    "phase": "Bottoming",
    "since": "2026-11-24",
    "sentence": "Still in a downtrend, but selling looks exhausted. A bottom may be forming; not confirmed yet.",
-   "price": 894.75,
+   "price": 897.25,
    "date": "2026-11-30",
-   "rsi": 37.48216469062301,
+   "rsi": 37.936865291893824,
    "rsi_word": "neutral",
    "trend": "Downtrend (below both averages)",
    "cross": "50-day below 200-day",
-   "sma50": 1063.243,
-   "sma200": 1326.78375,
+   "sma50": 1063.2930000000001,
+   "sma200": 1326.79625,
    "ath": 2985.4,
-   "from_ath": -0.7002914182354123,
+   "from_ath": -0.6994540095129631,
    "support_d": [
     831.1
    ],
@@ -17291,7 +17291,7 @@
     858.0,
     831.1,
     878.8,
-    894.75
+    897.25
    ],
    "spark_dates": [
     "2026-07-31",
@@ -17465,7 +17465,7 @@
     1089.08,
     1079.7,
     1071.472,
-    1063.243
+    1063.293
    ],
    "avg200": [
     1515.1245,
@@ -17552,7 +17552,7 @@
     1339.302,
     1334.844,
     1330.5615,
-    1326.7838
+    1326.7963
    ],
    "wspark": [
     988.6,
@@ -17658,7 +17658,7 @@
     1018.9,
     971.8,
     895.2,
-    894.75
+    897.25
    ],
    "wdates": [
     "2024-12-09",
@@ -17870,7 +17870,7 @@
     1438.988,
     1429.528,
     1417.76,
-    1403.799
+    1403.849
    ],
    "wavg200": [
     1688.233,
@@ -17976,16 +17976,16 @@
     1210.37,
     1206.3415,
     1202.353,
-    1198.7168
+    1198.7293
    ],
    "low2y": 831.1,
-   "chg30": -0.09125533211456427,
-   "chg7": -0.000502680965147495,
+   "chg30": -0.08871622994109285,
+   "chg7": 0.0022899910634495146,
    "bt_period": "2018\u20132026",
    "bt_bottom_up90": 0.5277777777777778,
    "bt_all_up90": 0.5209302325581395,
-   "bt_tool": 0.4296331734678585,
-   "bt_hold": 0.8208715596330259,
+   "bt_tool": 0.4308336014462543,
+   "bt_hold": 0.8231651376146774,
    "bt_tool_dd": -0.8856941688472606,
    "bt_hold_dd": -0.7243920412675022
   },
