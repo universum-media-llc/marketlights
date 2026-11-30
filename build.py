@@ -415,6 +415,19 @@ def main():
             open(hp, "w").write(h)
     except Exception as e:
         print("tool page translation FAILED", e)
+    # Google AdSense: account magussoloman@gmail.com, payee Universum Media LLC. Code on every public page
+    # (not the private Grinder), plus ads.txt so only our account can sell ads on this site.
+    ADS_ID = "ca-pub-2538570996138469"
+    ads_tag = f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADS_ID}" crossorigin="anonymous"></script>'
+    for root, _dirs, files in os.walk(os.path.join(HERE, "dist")):
+        if "grinder" in root:
+            continue
+        for fn in files:
+            if fn.endswith(".html"):
+                fp = os.path.join(root, fn); h = open(fp).read()
+                if ADS_ID not in h and "</head>" in h:
+                    open(fp, "w").write(h.replace("</head>", ads_tag + "\n</head>", 1))
+    open(os.path.join(HERE, "dist", "ads.txt"), "w").write("google.com, pub-2538570996138469, DIRECT, f08c47fec0942fa0\n")
     open(os.path.join(HERE, "dist", "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /grinder/\nSitemap: https://marketlights.net/sitemap.xml\n")
     if os.path.exists(os.path.join(HERE, "grinder.html")):  # private tool: not linked, not indexed
         os.makedirs(os.path.join(HERE, "dist", "grinder"), exist_ok=True)
