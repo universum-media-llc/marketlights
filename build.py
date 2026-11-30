@@ -1,3 +1,4 @@
+import re
 """Build MarketLights: compute today's readings and write dist/index.html.
 
 Run after fresh data is in ../data (live_light.py downloads it):  python3 build.py
@@ -161,6 +162,23 @@ def fx_rates():
     if os.path.exists(cache):
         c = json.load(open(cache)); c["rates"].update(rates); return c["rates"], c["date"]
     return rates, last
+
+def cot_data(gold, weeks=110):
+    """Weekly big-speculator net bets on gold (CFTC, contracts of 100 oz -> tonnes) + the gold price that week."""
+    try:
+        rows = json.load(open(B.D + "cot_gold.json"))
+    except Exception:
+        return None
+    gd = sorted(gold)
+    import bisect
+    out = {"d": [], "t": [], "p": []}
+    for d, net in rows[-weeks:]:
+        i = bisect.bisect_right(gd, d) - 1
+        if i < 0:
+            continue
+        out["d"].append(d); out["t"].append(round(net * 100 / 32150.7)); out["p"].append(round(gold[gd[i]], 1))
+    return out if len(out["d"]) > 20 else None
+
 
 def rainbow_data(price):
     """Power-law fit of Bitcoin's whole daily history: log10(price) = a*log10(days since 3 Jan 2009) + b."""
@@ -365,6 +383,7 @@ def main():
             "fng": fng_now, "fng_word": fng_word(fng_now), "fng_week": fng_week, "dollar_strong": dollar_strong,
             "lead": lead, "note": note, "notes": notes, "vix": vix, "rates": rates, "metals": metals, "assets": out}
     data["fx"], data["fx_date"] = fx_rates()
+    data["cot"] = cot_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
@@ -385,6 +404,17 @@ def main():
     data["cmp"] = compare_data(PRICES, drows)  # only for the Compare page (kept out of the homepage)
     import pages
     extra = pages.write_all(HERE, data)
+    try:  # Spanish and French copies of every tool page
+        import page_i18n
+        tslugs = [u.strip("/") for u in extra if u != "/"]
+        extra = list(extra) + page_i18n.translate_all(HERE, tslugs)
+        for lg in ("es", "fr"):  # the translated homepages link to the translated tool pages
+            hp = os.path.join(HERE, "dist", lg, "index.html")
+            h = open(hp).read()
+            h = re.sub(r'href="/(' + "|".join(map(re.escape, tslugs)) + r')/(#[^"]*)?"', lambda m: f'href="/{lg}/{m.group(1)}/{m.group(2) or ""}"', h)
+            open(hp, "w").write(h)
+    except Exception as e:
+        print("tool page translation FAILED", e)
     open(os.path.join(HERE, "dist", "robots.txt"), "w").write("User-agent: *\nAllow: /\nDisallow: /grinder/\nSitemap: https://marketlights.net/sitemap.xml\n")
     if os.path.exists(os.path.join(HERE, "grinder.html")):  # private tool: not linked, not indexed
         os.makedirs(os.path.join(HERE, "dist", "grinder"), exist_ok=True)

@@ -109,6 +109,18 @@ LONG = {  # long footer paragraphs, matched on their first words
 
 # ---------------------------------------------------------------- texts written by the page script
 T = P(
+    ("Who is selling gold?", "¿Quién vende oro?", "Qui vend de l'or ?"),
+    ("Big speculators hold net bets of {t} tonnes on rising gold ({d}), their highest in six months.",
+     "Los grandes especuladores tienen apuestas netas de {t} toneladas a que el oro sube ({d}), su nivel más alto en seis meses.",
+     "Les grands spéculateurs détiennent des paris nets de {t} tonnes sur la hausse de l'or ({d}), leur plus haut niveau en six mois."),
+    ("Big speculators hold net bets of {t} tonnes on rising gold ({d}), {c} since their six-month high of {h} tonnes ({hd}). Gold price in the same weeks: {p}.",
+     "Los grandes especuladores tienen apuestas netas de {t} toneladas a que el oro sube ({d}), {c} desde su máximo de seis meses de {h} toneladas ({hd}). Precio del oro en esas mismas semanas: {p}.",
+     "Les grands spéculateurs détiennent des paris nets de {t} tonnes sur la hausse de l'or ({d}), {c} depuis leur plus haut de six mois de {h} tonnes ({hd}). Prix de l'or sur ces mêmes semaines : {p}."),
+    ("Big speculators = hedge funds and other managed money trading gold futures in New York, often with borrowed money. When they sell in a hurry, the price can fall even while long-term buyers keep buying. Source: US CFTC, Commitments of Traders (weekly, public data).",
+     "Grandes especuladores = fondos de cobertura y otros gestores que operan futuros de oro en Nueva York, a menudo con dinero prestado. Cuando venden con prisa, el precio puede caer aunque los compradores de largo plazo sigan comprando. Fuente: CFTC de EE. UU., Commitments of Traders (semanal, datos públicos).",
+     "Grands spéculateurs = fonds spéculatifs et autres gérants qui négocient des contrats à terme sur l'or à New York, souvent avec de l'argent emprunté. Quand ils vendent dans l'urgence, le prix peut baisser même si les acheteurs de long terme continuent d'acheter. Source : CFTC américaine, Commitments of Traders (hebdomadaire, données publiques)."),
+    ("Gold price", "Precio del oro", "Prix de l'or"),
+    ("Big speculators: net bets on gold (tonnes)", "Grandes especuladores: apuestas netas al oro (toneladas)", "Grands spéculateurs : paris nets sur l'or (tonnes)"),
     ("Danger", "Peligro", "Danger"), ("Caution", "Precaución", "Prudence"), ("Favourable", "Favorable", "Favorable"),
     ("Falling", "Cayendo", "En baisse"), ("Possible bottom", "Posible suelo", "Creux possible"), ("Sideways", "Lateral", "Latéral"),
     ("Rising", "Subiendo", "En hausse"), ("Overheated", "Sobrecalentado", "En surchauffe"),

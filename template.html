@@ -368,6 +368,8 @@ footer.band{padding-bottom:90px!important}
 .kr .dist{white-space:normal}.kr>span:first-child{flex:1 1 auto;min-width:0}.kr>span:last-child{flex:0 1 auto;min-width:0}
 /* market sections */
 :root{--c-spx:#4f8df7;--c-ndq:#22c1dc;--c-dji:#9fb0c4;--c-brent:#d9894a;--c-wti:#b8743f;--c-ngas:#4fb3bf;--c-xag:#c9ced6;--c-xpt:#a9c6d9;--c-xpd:#c7b6e0}
+.cotbox{margin-top:16px}.cotlead{font-size:16px;line-height:1.5;margin:6px 0 10px}.cotsrc{font-size:12.5px;color:var(--muted,#9aa3ad);margin:8px 0 0;line-height:1.45}
+#cot-chart svg{width:100%;height:auto;display:block}
 .msec{margin-top:clamp(40px,5vw,64px);scroll-margin-top:16px}
 .msec:first-of-type{margin-top:8px}
 .mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px;border-bottom:1px solid var(--gl);padding-bottom:10px}
@@ -453,6 +455,7 @@ footer.band{padding-bottom:90px!important}
       <div class="mhead"><h2 class="disp mtitle" style="--mc:var(--c-gold)">Commodities</h2></div>
       <h3 class="msub">Precious Metals</h3><p class="mnote" id="note-metals"></p>
       <div class="row" id="row-metals"></div>
+      <div class="box cotbox" id="cotbox" hidden><div class="bh" id="cot-h"></div><p class="cotlead" id="cot-note"></p><div id="cot-chart"></div><p class="cotsrc" id="cot-src"></p></div>
       <h3 class="msub">Energy</h3><p class="mnote" id="note-energy"></p>
       <div class="row" id="row-energy"></div>
     </div>
@@ -673,6 +676,42 @@ function scale(v, fills, ticks, label) {
 const cols = ['#b9524a','#cc6a52','#d9835a','#e09e64','#e3bb72','#cdbf72','#a9bb72','#86b071','#64a26f','#4a926a'];
 document.getElementById('mood').innerHTML = scale(D.fng, cols.map((c) => [1, c]), [0, 25, 50, 75, 100], String(D.fng));
 document.getElementById('moodval').innerHTML = hl(`${D.fng_word} ${D.fng}` + (D.fng_week != null ? ' ' + t('(a week ago {v})').replace('{v}', D.fng_week) : ''));
+
+if (D.cot && D.cot.d && D.cot.d.length > 20) {
+  document.getElementById('cotbox').hidden = false;
+  const C = D.cot, n = C.d.length, L = n - 1;
+  const look = Math.max(0, n - 27), hi = C.t.slice(look).reduce((m, v, i) => v > C.t[m] ? i + look : m, look);
+  const tn = (v) => Math.round(v).toLocaleString('en-US');
+  const pc = (a, b) => (b / a - 1) * 100;
+  const chT = pc(C.t[hi], C.t[L]), chP = pc(C.p[hi], C.p[L]);
+  const sgn = (x) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(0) + '%';
+  document.getElementById('cot-h').textContent = t('Who is selling gold?');
+  document.getElementById('cot-note').innerHTML = (hi === L
+    ? t('Big speculators hold net bets of {t} tonnes on rising gold ({d}), their highest in six months.')
+    : t('Big speculators hold net bets of {t} tonnes on rising gold ({d}), {c} since their six-month high of {h} tonnes ({hd}). Gold price in the same weeks: {p}.'))
+    .replace('{t}', '<b>' + tn(C.t[L]) + '</b>').replace('{d}', esc(day(C.d[L]))).replace('{c}', '<b>' + sgn(chT) + '</b>')
+    .replace('{h}', tn(C.t[hi])).replace('{hd}', esc(day(C.d[hi]))).replace('{p}', '<b>' + sgn(chP) + '</b>');
+  document.getElementById('cot-src').textContent = t('Big speculators = hedge funds and other managed money trading gold futures in New York, often with borrowed money. When they sell in a hurry, the price can fall even while long-term buyers keep buying. Source: US CFTC, Commitments of Traders (weekly, public data).');
+  const W = Math.max(340, Math.min(680, document.getElementById('cot-chart').clientWidth || 680)), H1 = 120, H2 = 110, G = 26, top = 18, X = (i) => 46 + i * (W - 60) / L;
+  const pMin = Math.min(...C.p), pMax = Math.max(...C.p), Yp = (v) => top + H1 - (v - pMin) / (pMax - pMin || 1) * H1;
+  const tMax = Math.max(1, ...C.t), tMin = Math.min(0, ...C.t), b0 = top + H1 + G + 8, Yt = (v) => b0 + (tMax - v) / (tMax - tMin) * H2, z = Yt(0);
+  const bw = Math.max(1.5, (W - 60) / n - 1.2);
+  const line = C.p.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yp(v).toFixed(1)).join('');
+  const bars = C.t.map((v, i) => `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${Math.min(z, Yt(v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(Yt(v) - z).toFixed(1)}" fill="${v >= 0 ? '#c9a227' : '#cc6a52'}" opacity="${i === L || i === hi ? 1 : 0.55}"/>`).join('');
+  const yr = (i) => C.d[i].slice(0, 4);
+  const ticks = C.d.map((d, i) => i && yr(i) !== yr(i - 1) ? `<line x1="${X(i)}" x2="${X(i)}" y1="${top}" y2="${b0 + H2}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${b0 + H2 + 14}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
+  document.getElementById('cot-chart').innerHTML = `<svg viewBox="0 0 ${W} ${b0 + H2 + 20}" role="img" aria-label="${esc(t('Who is selling gold?'))}">
+    ${ticks}
+    <text x="0" y="12" fill="#c9a227" font-size="12" font-weight="700">${esc(t('Gold price'))}</text>
+    <text x="0" y="${top + 4}" dy="14" fill="#8a929c" font-size="11">${esc(money(pMax))}</text><text x="0" y="${top + H1}" fill="#8a929c" font-size="11">${esc(money(pMin))}</text>
+    <path d="${line}" fill="none" stroke="#e8c45a" stroke-width="2"/>
+    <circle cx="${X(L)}" cy="${Yp(C.p[L])}" r="3.5" fill="#e8c45a"/>
+    <text x="0" y="${top + H1 + G + 2}" fill="#c9a227" font-size="12" font-weight="700">${esc(t('Big speculators: net bets on gold (tonnes)'))}</text>
+    <line x1="46" x2="${W - 14}" y1="${z}" y2="${z}" stroke="rgba(255,255,255,.25)"/>
+    <text x="0" y="${Yt(tMax) + 14}" fill="#8a929c" font-size="11">${tn(tMax)}</text><text x="0" y="${z + 4}" fill="#8a929c" font-size="11">0</text>
+    ${bars}
+  </svg>`;
+}
 if (D.vix) {
   const vcol = ['#4a926a','#86b071','#e3bb72','#d9835a','#b9524a'];
   document.getElementById('vix').innerHTML = scale(D.vix.val * 2, [[30, vcol[0]], [10, vcol[1]], [20, vcol[2]], [20, vcol[3]], [20, vcol[4]]], [], D.vix.val.toFixed(1));
