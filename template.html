@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MarketLights · Daily traffic lights for Bitcoin, Ethereum &amp; Gold</title>
-<meta name="description" content="Bitcoin, Ethereum, gold and Solana in one look: a daily traffic light, support and resistance, RSI and market mood in plain words.">
+<title>MarketLights · Daily traffic lights for crypto, stocks, gold &amp; oil</title>
+<meta name="description" content="The whole market in one look: crypto, stocks, gold, silver, oil, the dollar and interest rates, each with a daily traffic light and plain-words readings.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='1' width='14' height='30' rx='5' fill='%2316181b'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23d65a52'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ffb000'/%3E%3Ccircle cx='16' cy='24' r='4' fill='%234aa874'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://marketlights.net/">
 <meta name="theme-color" content="#121416">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marketlights.net/">
-<meta property="og:title" content="MarketLights: daily traffic lights for Bitcoin, Ethereum and Gold">
-<meta property="og:description" content="Bitcoin, Ethereum, gold and Solana in one look: a daily traffic light, support and resistance, RSI and market mood in plain words.">
+<meta property="og:title" content="MarketLights: the whole market in one look">
+<meta property="og:description" content="The whole market in one look: crypto, stocks, gold, silver, oil, the dollar and interest rates, each with a daily traffic light and plain-words readings.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -356,23 +356,64 @@ footer.band{padding-bottom:90px!important}
 .box,.toolbar,.mood,.gcard,.mini2,.bigcal,.tile,.thermo,.stampbox .cal{border-color:var(--gl)}
 .topnav a{border-color:var(--gl)}
 .topnav a.on,.topnav a:hover{border-color:var(--amb)}
+
+.chsec{margin:24px 0 -20px;font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;letter-spacing:.03em;color:#c9ced4;border-bottom:1px solid var(--gl);padding-bottom:8px;scroll-margin-top:16px}
+.chsec:first-child{margin-top:0}
+@media(min-width:601px){.msec .row{grid-template-columns:repeat(var(--n,4),minmax(0,1fr))!important}}
+.tm{font-size:.38em;vertical-align:super;margin-left:2px;opacity:.75;font-weight:600}
+.langs{display:flex;gap:6px;margin:0 0 10px}
+.langs a{display:inline-flex;align-items:center;gap:6px;font:800 13px Inter,sans-serif;letter-spacing:.06em;color:var(--ink);text-decoration:none;border:1px solid var(--gl);border-radius:999px;padding:5px 11px;background:var(--panel)}
+.langs a.on{border-color:var(--amb);color:var(--amb)}
+.langs span{font-size:15px;line-height:1}
+.kr .dist{white-space:normal}.kr>span:first-child{flex:1 1 auto;min-width:0}.kr>span:last-child{flex:0 1 auto;min-width:0}
+/* market sections */
+:root{--c-spx:#4f8df7;--c-ndq:#22c1dc;--c-dji:#9fb0c4;--c-brent:#d9894a;--c-wti:#b8743f;--c-ngas:#4fb3bf;--c-xag:#c9ced6;--c-xpt:#a9c6d9;--c-xpd:#c7b6e0}
+.msec{margin-top:clamp(40px,5vw,64px);scroll-margin-top:16px}
+.msec:first-of-type{margin-top:8px}
+.mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px;border-bottom:1px solid var(--gl);padding-bottom:10px}
+.mtitle{margin:0;font-size:clamp(28px,3.4vw,38px);color:var(--mc);letter-spacing:.02em;text-transform:uppercase}
+.mnote{margin:0;font-size:16px;color:#c9ced4;flex:1 1 360px;line-height:1.5}
+.msub{font:800 14px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9ced4;margin:26px 0 4px}
+.msub+.mnote{margin-bottom:16px}
+.mextra{margin-top:24px}
+.ratesgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:stretch}
+.rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rtile{border:1px solid var(--gl);border-radius:12px;background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.rtile .k{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rtile .v{font:700 30px/1.1 "Barlow Semi Condensed",Inter,sans-serif}
+.rtile .s{font-size:14px;color:#c9ced4;line-height:1.45}
+.unitnote{font-size:12px;color:var(--mute);margin-top:-6px;letter-spacing:.02em}
+.board{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px}
+.board a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--gl);border-radius:999px;padding:6px 12px;background:var(--bg);font:700 14px Inter,sans-serif}
+.board a b{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.board i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 6px currentColor}
+.board .dots{display:inline-flex;gap:4px}
+.mcard .price-only{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:860px){.ratesgrid{grid-template-columns:minmax(0,1fr)}.rtiles{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mnote{font-size:15px}.board a{font-size:13px;padding:5px 10px}}
 </style>
 </head>
 <body>
 <header class="band">
   <div class="wrap">
     <div class="top">
-      <div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights</div>
-      <nav class="topnav" aria-label="Main"><a href="/" class="on">Market Lights</a><a href="/bitcoin-rainbow-chart/">Rainbow</a><a href="/compare/">Compare</a><a href="/convert/">Unit Converter</a><a href="#calculator" data-opencalc>Calculator</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+      <div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights<sup class="tm">™</sup></div>
+      <!--LANGS-->
+      <nav class="topnav" aria-label="Main"><a href="/" class="on">Overview</a><a href="#crypto">Crypto</a><a href="#stocks">Stocks</a><a href="#commodities">Commodities</a><a href="#rates">Dollar &amp; Rates</a><a href="/compare/">Compare</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
     </div>
     <!--TOOLBAR-->
+    <div class="box notebox" style="margin-top:16px;margin-bottom:16px">
+    <h1 class="disp" id="lead"></h1>
+    <div class="board" id="board"></div>
+    </div>
     <div class="infobar">
-      <div class="box updbox"><div class="bh">Updated</div>
+      <div class="box updbox"><div class="bh">Date &amp; time</div>
         <div class="updrow">
           <div class="bigcal" aria-hidden="true"><span id="calm"></span><b id="cald"></b><i id="calw"></i></div>
           <div class="upmain"><div class="update" id="upddate"></div><div class="uptime"><span id="updtime"></span> <select id="tz" aria-label="Time zone"><option value="">Your time zone</option><option value="UTC">UTC</option><option value="America/New_York">New York</option><option value="Europe/London">London</option><option value="America/Los_Angeles">Los Angeles</option><option value="America/Chicago">Chicago</option><option value="America/Sao_Paulo">São Paulo</option><option value="Europe/Paris">Paris · Berlin</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Kolkata">India</option><option value="Asia/Singapore">Singapore</option><option value="Asia/Bangkok">Bangkok</option><option value="Asia/Tokyo">Tokyo</option><option value="Australia/Sydney">Sydney</option></select></div></div>
         </div>
         <div class="minis">
+          <div class="mini2"><span>Last update</span><b id="lastupd"></b></div>
           <div class="mini2"><span>Lights &amp; charts</span><b><span id="closelbl">Daily close</span> · <span id="closeday"></span></b></div>
           <div class="mini2"><span>Next update</span><b id="nextupd">Every day 02:20 UTC</b></div>
           <div class="mini2"><span><b class="lv-dot"></b>Live price</span><b>Every 15 seconds</b></div>
@@ -380,18 +421,7 @@ footer.band{padding-bottom:90px!important}
       </div>
       <div class="box" style="border-color:var(--usd)"><div class="bh">Your Currency</div><select id="cur" aria-label="Currency" style="font-size:18px;padding:10px 12px"></select><div class="mini2" style="margin-top:6px"><span>Exchange rate</span><b id="fxsrc" style="font-size:15px">1 USD = 1 USD</b></div><div class="mini2"><span>What changes</span><b>Every price on the page</b></div></div>
     </div>
-    <div class="box notebox" style="margin-top:22px">
-    <h1 class="disp" id="lead"></h1>
-    <p class="note" id="note"></p>
-    </div>
-    <div class="strip">
-      <div class="mood box">
-        <div class="lbl bh" data-hl>CRYPTO Market Mood · Fear &amp; Greed, 0–100</div>
-        <div id="mood"></div>
-        <div class="ends"><span style="color:#cc6a52;font-weight:700">Extreme fear</span><span id="moodval" class="val"></span><span style="color:#4a926a;font-weight:700">Extreme greed</span></div>
-      </div>
-      <div class="chip" id="dollarbox"><div class="lbl bh" data-hl>US DOLLAR Index</div><div class="dv" id="dollar"></div><div class="lbl" id="dollarsub"></div><button type="button" class="dchart-btn" id="dchart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>Open Dollar Chart</button></div>
-    </div>
+
   </div>
 </header>
 
@@ -403,7 +433,36 @@ footer.band{padding-bottom:90px!important}
       <div class="kb" style="--k:var(--red)"><b></b><span><strong>Red: Danger</strong><span data-hl>falling or overheated</span></span></div>
     </div>
     <p class="kguide"><a href="#colours">Full Colour Guide ↓</a></p>
-    <div class="row" id="row"></div>
+    <div class="msec" id="crypto">
+      <div class="mhead"><h2 class="disp mtitle" style="--mc:var(--c-btc)">Crypto</h2><p class="mnote" id="note-crypto"></p></div>
+      <div class="row" id="row-crypto"></div>
+      <div class="mextra">
+      <div class="mood box">
+        <div class="lbl bh" data-hl>CRYPTO Market Mood · Fear &amp; Greed, 0–100</div>
+        <div id="mood"></div>
+        <div class="ends"><span style="color:#cc6a52;font-weight:700">Extreme fear</span><span id="moodval" class="val"></span><span style="color:#4a926a;font-weight:700">Extreme greed</span></div>
+      </div>
+      </div>
+    </div>
+    <div class="msec" id="stocks">
+      <div class="mhead"><h2 class="disp mtitle" style="--mc:var(--c-spx)">Stocks</h2><p class="mnote" id="note-stocks"></p></div>
+      <div class="row" id="row-stocks"></div>
+      <div class="mextra"><div class="mood box" id="vixbox"><div class="lbl bh">Stock-Market Fear · VIX</div><div id="vix"></div><div class="ends"><span style="color:#4a926a;font-weight:700">Calm</span><span id="vixval" class="val"></span><span style="color:#cc6a52;font-weight:700">Fear</span></div></div></div>
+    </div>
+    <div class="msec" id="commodities">
+      <div class="mhead"><h2 class="disp mtitle" style="--mc:var(--c-gold)">Commodities</h2></div>
+      <h3 class="msub">Precious Metals</h3><p class="mnote" id="note-metals"></p>
+      <div class="row" id="row-metals"></div>
+      <h3 class="msub">Energy</h3><p class="mnote" id="note-energy"></p>
+      <div class="row" id="row-energy"></div>
+    </div>
+    <div class="msec" id="rates">
+      <div class="mhead"><h2 class="disp mtitle" style="--mc:var(--usd)">Dollar &amp; Rates</h2><p class="mnote" id="note-rates"></p></div>
+      <div class="ratesgrid">
+      <div class="chip" id="dollarbox"><div class="lbl bh" data-hl>US DOLLAR Index</div><div class="dv" id="dollar"></div><div class="lbl" id="dollarsub"></div><button type="button" class="dchart-btn" id="dchart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>Open Dollar Chart</button></div>
+        <div class="rtiles" id="rtiles"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -454,9 +513,9 @@ footer.band{padding-bottom:90px!important}
 <footer class="band">
   <div class="wrap" data-hl>
     <p><strong>Information and education only, not financial advice.</strong> The lights describe market conditions from public price data; they are not instructions to buy, sell or hold. Past results, including our backtests, do not guarantee future results. Crypto and gold prices can fall sharply. Make your own decisions and, if needed, speak to a licensed adviser.</p>
-    <p>Data: Coin Metrics community data (prices, average-cost line), Alternative.me (crypto fear &amp; greed), Federal Reserve Bank of St. Louis FRED (US dollar index). Prices are in US dollars and converted to your chosen currency at the latest exchange rate (Coinbase, or Federal Reserve FRED as a backup); history is converted at today's rate. GOLD is tracked through the PAXG token, backed by physical bullion. Updated once a day.</p>
+    <p>Data: Coin Metrics community data (prices, average-cost line), Alternative.me (crypto fear &amp; greed), Federal Reserve Bank of St. Louis FRED (US dollar index, S&amp;P 500, Nasdaq, Dow Jones, VIX, Brent and WTI oil, natural gas, interest rates and inflation), gold-api.com (silver, platinum, palladium). Prices are in US dollars and converted to your chosen currency at the latest exchange rate (Coinbase, or Federal Reserve FRED as a backup); history is converted at today's rate; stock indexes are shown in index points and never converted. GOLD is tracked through the PAXG token, backed by physical bullion. Updated once a day.</p>
     <p class="flinks"><a href="/">Market Lights</a><a href="/convert/">Unit Converter</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/bitcoin-rainbow-chart/">Bitcoin Rainbow Chart</a><a href="/compare/">Compare Markets</a><a href="/gold-price-per-gram/">Gold Price per Gram</a><a href="/silver-price-per-gram/">Silver Price per Gram</a><a href="/troy-ounce-to-grams/">Troy Ounce to Grams</a><a href="/bitcoin-signal-today/">Bitcoin Signal Today</a><a href="/currency-converter/">Currency Converter</a><a href="/percentage-calculator/">Percentage Calculator</a><a href="/rule-of-three-calculator/">Rule of Three</a><a href="/kg-to-lbs/">Kg to Lbs</a><a href="/zakat-calculator/">Zakat Calculator</a><a href="/bitcoin-dca-calculator/">Bitcoin DCA Calculator</a><a href="/crypto-profit-calculator/">Crypto Profit Calculator</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Disclaimer</a></p>
-    <p>© MarketLights · Universum Media LLC</p>
+    <p>© 2026 MarketLights™ · Universum Media LLC. MarketLights™ is a trademark of Universum Media LLC.</p>
   </div>
 </footer>
 
@@ -464,12 +523,16 @@ footer.band{padding-bottom:90px!important}
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
+const T = D.T || {}, t = (s) => T[s] || s, LOC = D.locale || 'en-GB';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LAMPS = {Falling:['r'], Bottoming:['a'], Consolidating:['a'], Rising:['g'], Overheated:['r']};
 const NAME = {Falling:'Falling', Bottoming:'Possible bottom', Consolidating:'Sideways', Rising:'Rising', Overheated:'Overheated'};
-const COIN = {BTC:['₿','#f7931a'], ETH:['Ξ','#627eea'], PAXG:['Au','linear-gradient(135deg,#f3d77a,#c9a227 55%,#8f6d12)'], SOL:['◎','#7b52e0']};
-const coin = (t) => t !== 'PAXG' && D.logos && D.logos[t] ? `<img class="coin" alt="" src="${D.logos[t]}">` : `<span class="coin" aria-hidden="true" style="background:${COIN[t][1]}">${COIN[t][0]}</span>`;
+const COIN = {BTC:['₿','#f7931a'], ETH:['Ξ','#627eea'], PAXG:['Au','linear-gradient(135deg,#f3d77a,#c9a227 55%,#8f6d12)'], SOL:['◎','#7b52e0'],
+  SPX:['SP','#4f8df7'], NDQ:['NQ','#22c1dc'], DJI:['DJ','#9fb0c4'], BRENT:['BR','#d9894a'], WTI:['WT','#b8743f'], NGAS:['NG','#4fb3bf'],
+  XAG:['Ag','linear-gradient(135deg,#f4f6f8,#b9c0c8 55%,#7d858e)'], XPT:['Pt','linear-gradient(135deg,#eef4f8,#a9c6d9 55%,#6f8796)'], XPD:['Pd','linear-gradient(135deg,#f2eefa,#c7b6e0 55%,#857399)']};
+const coin = (t) => t !== 'PAXG' && D.logos && D.logos[t] ? `<img class="coin" alt="" src="${D.logos[t]}">` : `<span class="coin" aria-hidden="true" style="background:${COIN[t][1]}${COIN[t][0].length > 1 && !/^(Au|Ag|Pt|Pd)$/.test(COIN[t][0]) ? ';font-size:14px;letter-spacing:-.02em;color:#0b0d10' : ''}">${COIN[t][0]}</span>`;
 const ACT = {Falling:'Danger', Overheated:'Danger', Bottoming:'Caution', Consolidating:'Caution', Rising:'Favourable'};
+[NAME, ACT].forEach((o) => Object.keys(o).forEach((k) => { o[k] = t(o[k]); }));
 const PCOL = {Falling:'var(--red)', Bottoming:'var(--amb)', Consolidating:'var(--amb)', Rising:'var(--grn)', Overheated:'var(--red)'};
 const CURS = [['USD','US dollar'],['EUR','Euro'],['GBP','British pound'],['THB','Thai baht'],['JPY','Japanese yen'],['KRW','Korean won'],['CNY','Chinese yuan'],['INR','Indian rupee'],['RUB','Russian ruble'],['BRL','Brazilian real'],['MXN','Mexican peso'],['CAD','Canadian dollar'],['AUD','Australian dollar'],['CHF','Swiss franc'],['SGD','Singapore dollar']];
 const FX = (() => {
@@ -477,7 +540,7 @@ const FX = (() => {
   try {
     code = localStorage.getItem('ml_cur') || 'USD';
     const live = JSON.parse(localStorage.getItem('ml_fxlive') || 'null');
-    if (live && Date.now() - live.t < 3 * 864e5) { Object.assign(rates, live.rates); src = 'Coinbase, ' + new Date(live.t).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); }
+    if (live && Date.now() - live.t < 3 * 864e5) { Object.assign(rates, live.rates); src = 'Coinbase, ' + new Date(live.t).toLocaleDateString(LOC, {day: 'numeric', month: 'short'}); }
   } catch (e) {}
   if (!rates[code]) code = 'USD';  // e.g. RUB before live rates have loaded once
   return {code, rate: rates[code], rates, src};
@@ -497,7 +560,7 @@ const posCol = (k) => { k = Math.max(0, Math.min(1, k)); return `rgb(${lerp(196,
 const posOf = (a) => Math.max(0, Math.min(1, (a.price - a.low2y) / (a.ath - a.low2y)));
 const posInk = (k) => k < 0.55 ? '#1b1030' : '#ffffff';
 const pct = (v) => (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
-const day = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+const day = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString(LOC, {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
 
 function signal(phase, on) {
   const lit = on ? (LAMPS[phase] || []) : [];
@@ -526,7 +589,14 @@ const TERMS = [
   [/^oversold$/i, '#6f9fd0'], [/^rsi$/i, 'var(--ink)'], [/^overbought$/i, '#d98c5f'],
   [/^extreme fear$/i, '#cc6a52'], [/^extreme greed$/i, '#4a926a']
 ];
-const TERM_RE = /\b(rsi|possible[ -]bottom|extreme fear|extreme greed|us dollar|bitcoin|ethereum|solana|gold|crypto|sideways|amber|caution|falling|overheated|red|danger|rising|green|favourable|uptrend|downtrend|support|resistance|50-day|50d|200-day|200d|oversold|overbought)\b/gi;
+const XT = ({
+  es: [['cripto', 'A:--c-crypto'], ['oro', 'A:--c-gold'], ['dólar', 'A:--c-usd'], ['miedo extremo', '#cc6a52'], ['codicia extrema', '#4a926a'], ['sobrevendido', '#6f9fd0'], ['sobrecomprado', '#d98c5f'],
+       ['soporte', 'var(--flr)'], ['resistencia', 'var(--cel)'], ['posible suelo', 'var(--amb)'], ['lateral', 'var(--amb)'], ['ámbar', 'var(--amb)'], ['precaución', 'var(--amb)'], ['cayendo', 'var(--red)'], ['sobrecalentado', 'var(--red)'], ['rojo', 'var(--red)'], ['peligro', 'var(--red)'], ['subiendo', 'var(--grn)'], ['verde', 'var(--grn)'], ['alcista', 'var(--up)'], ['bajista', 'var(--dn)']],
+  fr: [['crypto', 'A:--c-crypto'], ['dollar', 'A:--c-usd'], ['peur extrême', '#cc6a52'], ['avidité extrême', '#4a926a'], ['survendu', '#6f9fd0'], ['suracheté', '#d98c5f'],
+       ['résistance', 'var(--cel)'], ['creux possible', 'var(--amb)'], ['latéral', 'var(--amb)'], ['prudence', 'var(--amb)'], ['en surchauffe', 'var(--red)'], ['rouge', 'var(--red)'], ['haussière', 'var(--up)'], ['baissière', 'var(--dn)']]
+})[D.lang] || [];
+XT.forEach(([w, c]) => TERMS.unshift([new RegExp('^' + w + '$', 'i'), c]));
+const TERM_RE = new RegExp('(?<![\\p{L}\\d])(rsi|possible[ -]bottom|extreme fear|extreme greed|us dollar|bitcoin|ethereum|solana|gold|crypto|sideways|amber|caution|falling|overheated|red|danger|rising|green|favourable|uptrend|downtrend|support|resistance|50-day|50d|200-day|200d|oversold|overbought' + XT.map((x) => '|' + x[0]).join('') + ')(?![\\p{L}\\d])', 'giu');
 const hl = (s) => esc(s).replace(TERM_RE, (w) => {
   const hit = TERMS.find(([re]) => re.test(w)); if (!hit) return w;
   return hit[1].startsWith('A:') ? `<span class="asset" style="--ac:var(${hit[1].slice(2)});--ai:${'#111'}">${w}</span>` : `<span class="term" style="color:${hit[1]}">${w}</span>`;
@@ -534,20 +604,24 @@ const hl = (s) => esc(s).replace(TERM_RE, (w) => {
 {
   document.getElementById('closeday').textContent = day(D.data_date);
   { const gap = Math.round((Date.parse(D.updated.slice(0, 10)) - Date.parse(D.data_date)) / 864e5);
-    document.getElementById('closelbl').textContent = gap === 1 ? "Yesterday's close" : gap === 0 ? "Today's close" : 'Daily close'; }
+    document.getElementById('closelbl').textContent = t(gap === 1 ? "Yesterday's close" : gap === 0 ? "Today's close" : 'Daily close'); }
   const tzSel = document.getElementById('tz');
   try { const saved = localStorage.getItem('ml_tz'); if (saved !== null) tzSel.value = saved; } catch (e) {}
   const showUpd = () => {
-    const tz = tzSel.value ? {timeZone: tzSel.value} : {}, u = new Date(D.updated);
-    const f = (o) => u.toLocaleString('en-GB', Object.assign({}, o, tz));
-    document.getElementById('calm').textContent = f({month: 'short'});
-    document.getElementById('cald').textContent = f({day: 'numeric'});
-    document.getElementById('calw').textContent = f({weekday: 'short'});
-    document.getElementById('upddate').textContent = f({day: 'numeric', month: 'long', year: 'numeric'});
-    document.getElementById('updtime').textContent = f({hour: '2-digit', minute: '2-digit', timeZoneName: 'short'});
+    // Big date + clock = NOW in the chosen place (ticks), named by city, never "GMT+7".
+    const tz = tzSel.value ? {timeZone: tzSel.value} : {}, now = new Date(), u = new Date(D.updated);
+    const f = (d, o) => d.toLocaleString(LOC, Object.assign({}, o, tz));
+    const place = tzSel.value ? tzSel.options[tzSel.selectedIndex].text : t('your time');
+    document.getElementById('calm').textContent = f(now, {month: 'short'});
+    document.getElementById('cald').textContent = f(now, {day: 'numeric'});
+    document.getElementById('calw').textContent = f(now, {weekday: 'short'});
+    document.getElementById('upddate').textContent = f(now, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+    document.getElementById('updtime').textContent = f(now, {hour: '2-digit', minute: '2-digit'}) + ' · ' + place;
+    document.getElementById('lastupd').textContent = f(u, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
     const n = new Date(Date.UTC(2026, 0, 1, 2, 20));
-    document.getElementById('nextupd').textContent = 'Every day ' + n.toLocaleString('en-GB', Object.assign({hour: '2-digit', minute: '2-digit', timeZoneName: 'short'}, tz));
+    document.getElementById('nextupd').textContent = t('Every day') + ' ' + f(n, {hour: '2-digit', minute: '2-digit'});
   };
+  setInterval(() => { if (!document.hidden) showUpd(); }, 20000);
   tzSel.addEventListener('change', () => { try { localStorage.setItem('ml_tz', tzSel.value); } catch (e) {} showUpd(); });
   showUpd();
 }
@@ -561,13 +635,24 @@ document.querySelectorAll('[data-hl]').forEach((root) => {
     const sp = document.createElement('span'); sp.innerHTML = hl(t.nodeValue); t.replaceWith(...sp.childNodes);
   });
 });
-const ACOL = {BTC: 'var(--c-btc)', ETH: 'var(--c-eth)', PAXG: 'var(--c-gold)', SOL: 'var(--c-sol)'};
-document.getElementById('lead').innerHTML = hl(moneyText(D.lead));
-document.getElementById('note').innerHTML = hl(moneyText(D.note));
+const ACOL = {BTC: 'var(--c-btc)', ETH: 'var(--c-eth)', PAXG: 'var(--c-gold)', SOL: 'var(--c-sol)', SPX: 'var(--c-spx)', NDQ: 'var(--c-ndq)', DJI: 'var(--c-dji)', BRENT: 'var(--c-brent)', WTI: 'var(--c-wti)', NGAS: 'var(--c-ngas)', XAG: 'var(--c-xag)', XPT: 'var(--c-xpt)', XPD: 'var(--c-xpd)'};
+// index points are not money: no currency sign, no conversion
+const pts = (v) => Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', {maximumFractionDigits: 2});
+const MF = (a) => a.unit === 'pts' ? pts : money;
+{ const CW = D.colour_words || {green: 'green', amber: 'amber', red: 'red', mixed: 'mixed'}, CC = {green: 'var(--grn)', amber: 'var(--amb)', red: 'var(--red)', mixed: '#c9ced4'}, inv = {};
+  Object.entries(CW).forEach(([k, w]) => { inv[w] = k; });
+  document.getElementById('lead').innerHTML = esc(D.lead).replace(new RegExp('(?<![\\p{L}])(' + Object.values(CW).join('|') + ')(?![\\p{L}])', 'gu'), (w) => `<span style="color:${CC[inv[w]]}">${w.toUpperCase()}</span>`); }
+Object.entries(D.notes || {}).forEach(([k, t]) => { const el = document.getElementById('note-' + k); if (el) el.innerHTML = hl(moneyText(t)); });
+{ const SEC = [['crypto', 'Crypto'], ['stocks', 'Stocks'], ['metals', 'Metals', 'commodities'], ['energy', 'Energy', 'commodities']];
+  const dot = (a) => `<i title="${esc(a.name)}: ${esc(a.light ? NAME[a.phase] : t('not rated'))}" style="background:${a.light ? PCOL[a.phase] : 'var(--off)'};color:${a.light ? PCOL[a.phase] : 'transparent'}"></i>`;
+  let h = SEC.map(([k, lab, anc]) => { const as = D.assets.filter((a) => a.section === k); return as.length ? `<a href="#${anc || k}"><b>${t(lab)}</b><span class="dots">${as.map(dot).join('')}</span></a>` : ''; }).join('');
+  if (D.rates && D.rates.money) h += `<a href="#rates"><b>${t('Money')}</b>${esc(t(D.rates.money))}</a>`;
+  h += `<a href="#rates"><b>${t('US dollar')}</b>${t(D.dollar_strong ? 'strong' : 'weak')}</a>`;
+  document.getElementById('board').innerHTML = h; }
 {
   const sel = document.getElementById('cur');
   sel.innerHTML = CURS.filter(([c]) => FX.rates[c]).map(([c, n]) => `<option value="${c}"${c === FX.code ? ' selected' : ''}>${c} · ${n}</option>`).join('');
-  document.getElementById('fxsrc').textContent = FX.code === 'USD' ? 'US dollar · no conversion' : `1 USD = ${FX.rate >= 100 ? FX.rate.toFixed(0) : FX.rate.toFixed(4)} ${FX.code} (${FX.src})`;
+  document.getElementById('fxsrc').textContent = FX.code === 'USD' ? t('US dollar · no conversion') : `1 USD = ${FX.rate >= 100 ? FX.rate.toFixed(0) : FX.rate.toFixed(4)} ${FX.code} (${FX.src})`;
   sel.addEventListener('change', () => { try { localStorage.setItem('ml_cur', sel.value); } catch (e) {} location.reload(); });
   fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD', {cache: 'no-store'}).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((j) => {
     const rates = {}; CURS.forEach(([c]) => { const v = +((j.data || {}).rates || {})[c]; if (v > 0) rates[c] = v; });
@@ -587,56 +672,81 @@ function scale(v, fills, ticks, label) {
 }
 const cols = ['#b9524a','#cc6a52','#d9835a','#e09e64','#e3bb72','#cdbf72','#a9bb72','#86b071','#64a26f','#4a926a'];
 document.getElementById('mood').innerHTML = scale(D.fng, cols.map((c) => [1, c]), [0, 25, 50, 75, 100], String(D.fng));
-document.getElementById('moodval').innerHTML = hl(`${D.fng_word} ${D.fng}` + (D.fng_week != null ? ` (a week ago ${D.fng_week})` : ''));
+document.getElementById('moodval').innerHTML = hl(`${D.fng_word} ${D.fng}` + (D.fng_week != null ? ' ' + t('(a week ago {v})').replace('{v}', D.fng_week) : ''));
+if (D.vix) {
+  const vcol = ['#4a926a','#86b071','#e3bb72','#d9835a','#b9524a'];
+  document.getElementById('vix').innerHTML = scale(D.vix.val * 2, [[30, vcol[0]], [10, vcol[1]], [20, vcol[2]], [20, vcol[3]], [20, vcol[4]]], [], D.vix.val.toFixed(1));
+  document.getElementById('vixval').innerHTML = esc(`${t(D.vix.word)[0].toUpperCase() + t(D.vix.word).slice(1)} · ${day(D.vix.date)}`);
+} else document.getElementById('vixbox').hidden = true;
+{ const R = D.rates || {}, rt = [];
+  const arr = (up) => up ? '▲' : '▼';
+  if (R.y10) rt.push(`<div class="rtile"><div class="k">${t('US 10-Year Yield')}</div><div class="v">${R.y10.val.toFixed(2)}%</div><div class="s">${arr(R.y10.val >= R.y10.year_ago)} ${t('{dir} from {v}% a year ago.').replace('{dir}', t(R.y10.val >= R.y10.year_ago ? 'up' : 'down')).replace('{v}', R.y10.year_ago.toFixed(2))} ${t(R.y10.val > R.y10.avg200 ? 'Above its 200-day average: borrowing is getting dearer.' : 'Below its 200-day average: borrowing is getting cheaper.')}</div></div>`);
+  if (R.fed) rt.push(`<div class="rtile"><div class="k">${t('US Central Bank Rate')}</div><div class="v">${R.fed.val.toFixed(2)}%</div><div class="s">${t("The Federal Reserve's overnight rate, the base price of money.")} ${day(R.fed.date)}.</div></div>`);
+  if (R.cpi) rt.push(`<div class="rtile"><div class="k">${t('US Inflation')}</div><div class="v">${(R.cpi.yoy * 100).toFixed(1)}%</div><div class="s">${t('Prices in {m} vs a year earlier.').replace('{m}', new Date(R.cpi.date + 'T00:00:00Z').toLocaleDateString(LOC, {month: 'long', year: 'numeric', timeZone: 'UTC'}))}${R.money ? ` ${t('With the bank rate {pos} inflation, money is').replace('{pos}', t(R.real >= 0 ? 'above' : 'below'))} <b>${esc(t(R.money))}</b>.` : ''}</div></div>`);
+  document.getElementById('rtiles').innerHTML = rt.join(''); }
 {
   const box = document.getElementById('dollarbox'), dv = document.getElementById('dollar');
   const col = 'var(--usd)';
   dv.style.background = col; dv.style.color = '#0f2a12';
-  dv.innerHTML = `<svg viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(${D.dollar_strong ? -40 : 40} 15 15)"><path d="M4 15h18M16 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>${D.dollar_strong ? 'Strong' : 'Weak'} · ${(+D.dollar_val).toFixed(1)}`;
+  dv.innerHTML = `<svg viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(${D.dollar_strong ? -40 : 40} 15 15)"><path d="M4 15h18M16 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>${t(D.dollar_strong ? 'Strong' : 'Weak')} · ${(+D.dollar_val).toFixed(1)}`;
   box.style.borderColor = col; box.style.borderWidth = '2px';
-  document.getElementById('dollarsub').innerHTML = hl((D.dollar_strong ? 'Above' : 'Below') + ` its 200-day average (${(+D.dollar_avg).toFixed(1)}): ` + (D.dollar_strong ? 'a headwind for crypto and gold.' : 'a tailwind for crypto and gold.'));
+  document.getElementById('dollarsub').innerHTML = hl(t(D.dollar_strong ? 'Above its 200-day average ({v}): a headwind for crypto and gold.' : 'Below its 200-day average ({v}): a tailwind for crypto and gold.').replace('{v}', (+D.dollar_avg).toFixed(1)));
 }
 
-document.getElementById('row').innerHTML = D.assets.map((a) => `
+const sigCard = (a) => `
   <div class="sig" style="--cc:${ACOL[a.tick]}">
-    <div class="nm disp">${coin(a.tick)}<span style="color:${ACOL[a.tick]}">${esc(a.name)}</span></div>
+    <div class="nm disp">${coin(a.tick)}<span style="color:${ACOL[a.tick]}">${esc(a.name)}</span></div>${a.unit_note ? `<div class="unitnote">${esc(t(a.unit_note))}</div>` : ''}
     ${signal(a.phase, a.light)}
     ${a.light ? `<div class="ph disp" style="color:${PCOL[a.phase]}">${esc(ACT[a.phase])}</div>
-    <div class="act" style="color:${PCOL[a.phase]};font-weight:600">${esc(NAME[a.phase])}</div>` : `<div class="nr"><div class="ph disp">Not rated</div><div class="act" style="font-weight:600">Too volatile for a signal</div></div>`}
-    <div class="pxrow"><div class="pxl"><span class="lab" style="--lc:#eef0f2">Close · ${new Date(a.date + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'})}</span><small>Price the light uses</small></div>
-      <div class="pxv"><span class="ppill big" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))}">${money(a.price)}</span><b style="color:${a.chg7 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg7 < 0 ? '▼' : '▲'} ${Math.abs(a.chg7 * 100).toFixed(1)}% <small>in 7 days</small></b></div></div>
-    <div class="pxrow live sigl" data-live="${a.tick}" hidden><div class="pxl"><b class="livetag"><i></i>LIVE</b><small class="lt">Price right now</small></div><div class="pxv">…</div></div>
-  </div>`).join('');
+    <div class="act" style="color:${PCOL[a.phase]};font-weight:600">${esc(NAME[a.phase])}</div>` : `<div class="nr"><div class="ph disp">${t('Not rated')}</div><div class="act" style="font-weight:600">${t('Too volatile for a signal')}</div></div>`}
+    <div class="pxrow"><div class="pxl"><span class="lab" style="--lc:#eef0f2">${t('Close')} · ${new Date(a.date + 'T00:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'short', timeZone: 'UTC'})}</span><small>${t('Price the light uses')}</small></div>
+      <div class="pxv"><span class="ppill big" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))}">${MF(a)(a.price)}</span><b style="color:${a.chg7 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg7 < 0 ? '▼' : '▲'} ${Math.abs(a.chg7 * 100).toFixed(1)}% <small>${t('in 7 days')}</small></b></div></div>
+    <div class="pxrow live sigl" data-live="${a.tick}" hidden><div class="pxl"><b class="livetag"><i></i>${t('LIVE')}</b><small class="lt">${t('Price right now')}</small></div><div class="pxv">…</div></div>
+  </div>`;
+['crypto', 'stocks', 'metals', 'energy'].forEach((k) => { const el = document.getElementById('row-' + k); if (el) el.innerHTML = D.assets.filter((a) => a.section === k).map(sigCard).join(''); });
+
+// silver, platinum, palladium: price only (no light yet: we are still collecting their daily history)
+document.getElementById('row-metals').insertAdjacentHTML('beforeend', (D.metals || []).map((m) => `
+  <div class="sig mcard" style="--cc:${ACOL[m.tick]}">
+    <div class="nm disp">${coin(m.tick)}<span style="color:${ACOL[m.tick]}">${esc(m.name)}</span></div><div class="unitnote">${t('per troy ounce')}</div>
+    ${signal('', false)}
+    <div class="nr"><div class="ph disp">${t('Price only')}</div><div class="act" style="font-weight:600">${t('Light once we have enough history')}</div></div>
+    <div class="pxrow"><div class="pxl"><span class="lab" style="--lc:#eef0f2">${t('Spot')} · ${new Date(m.date + 'T00:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'short', timeZone: 'UTC'})}</span><small>gold-api.com</small></div>
+      <div class="pxv"><span class="ppill big" style="background:${ACOL[m.tick]};color:#14161a">${money(m.price)}</span>${m.chg7 != null ? `<b style="color:${m.chg7 < 0 ? 'var(--dn)' : 'var(--up)'}">${m.chg7 < 0 ? '▼' : '▲'} ${Math.abs(m.chg7 * 100).toFixed(1)}% <small>${t('in 7 days')}</small></b>` : ''}</div></div>
+    <div class="pxrow live sigl" data-mlive="${m.tick}" hidden><div class="pxl"><b class="livetag"><i></i>${t('LIVE')}</b><small class="lt">${t('Price right now')}</small></div><div class="pxv">…</div></div>
+  </div>`).join(''));
 
 const arrow = (deg) => `<svg viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(${deg} 15 15)"><path d="M4 15h18M16 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
 function thermo(a) {
+  const money = MF(a);
   const k = Math.max(0, Math.min(1, posOf(a)));
   const vertical = matchMedia('(min-width:861px)').matches;
   const place = vertical ? `bottom:${(k * 100).toFixed(1)}%` : `left:${(Math.max(0.2, Math.min(0.8, k)) * 100).toFixed(1)}%`;
   return `<div class="thermo" aria-label="Price position between 2-year low and record">
-    ${vertical ? `<div><span class="lab" style="--lc:var(--rose)">Record</span><br><b>${money(a.ath)}</b></div>` : `<div><span class="lab" style="--lc:#b8a3e0">2-yr low</span><br><b>${money(a.low2y)}</b></div>`}
+    ${vertical ? `<div><span class="lab" style="--lc:var(--rose)">${t('Record')}</span><br><b>${money(a.ath)}</b></div>` : `<div><span class="lab" style="--lc:#b8a3e0">${t('2-yr low')}</span><br><b>${money(a.low2y)}</b></div>`}
     <div class="tube"><div class="pm" style="${place}"><span style="background:${posCol(k)};color:${posInk(k)}">${money(a.price)}</span></div></div>
-    ${vertical ? `<div><span class="lab" style="--lc:#b8a3e0">2-yr low</span><br><b>${money(a.low2y)}</b></div>` : `<div><span class="lab" style="--lc:var(--rose)">Record</span><br><b>${money(a.ath)}</b></div>`}
+    ${vertical ? `<div><span class="lab" style="--lc:#b8a3e0">${t('2-yr low')}</span><br><b>${money(a.low2y)}</b></div>` : `<div><span class="lab" style="--lc:var(--rose)">${t('Record')}</span><br><b>${money(a.ath)}</b></div>`}
   </div>`;
 }
 function tiles(a) {
-  const tr = a.trend.split(' (')[0], deg = tr === 'Uptrend' ? -40 : tr === 'Downtrend' ? 40 : 0;
+  const money = MF(a);
+  const tr = a.trend.split(' (')[0], tk = a.price > a.sma50 && a.price > a.sma200 ? 'u' : a.price < a.sma50 && a.price < a.sma200 ? 'd' : 's', deg = tk === 'u' ? -40 : tk === 'd' ? 40 : 0;
   const f = a.support_d[0], c = a.resist_d[0];
   const lo = f || Math.min(...a.spark), hi = c || Math.max(...a.spark);
   const pos = Math.max(4, Math.min(96, (a.price - lo) / (hi - lo) * 100));
   const rec = Math.max(2, Math.min(100, a.price / a.ath * 100));
   return `<div class="tiles">
-    <div class="tile"><div class="k">Daily Close</div><div class="v"><span class="ppill" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))};${money(a.price).length > 9 ? 'font-size:.72em' : ''}">${money(a.price)}</span></div>
-      <div class="s sec"><span class="lab">30 days</span> <b style="color:${a.chg30 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg30 < 0 ? '▼' : '▲'} ${Math.abs(a.chg30 * 100).toFixed(1)}%</b></div>
-      <div class="live sec" data-live="${a.tick}" hidden style="justify-content:flex-start"><b class="livetag"><i></i>LIVE</b> <span>…</span></div></div>
-    <div class="tile"><div class="k">Trend${info('trend')}</div><div class="v" style="font-size:clamp(20px,2.2vw,28px);white-space:nowrap;color:${tr === 'Uptrend' ? 'var(--up)' : tr === 'Downtrend' ? 'var(--dn)' : 'inherit'}">${arrow(deg)}${esc(tr)}</div>
+    <div class="tile"><div class="k">${t('Daily Close')}</div><div class="v"><span class="ppill" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))};${money(a.price).length > 9 ? 'font-size:.72em' : ''}">${money(a.price)}</span></div>
+      <div class="s sec"><span class="lab">${t('30 days')}</span> <b style="color:${a.chg30 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg30 < 0 ? '▼' : '▲'} ${Math.abs(a.chg30 * 100).toFixed(1)}%</b></div>
+      <div class="live sec" data-live="${a.tick}" hidden style="justify-content:flex-start"><b class="livetag"><i></i>${t('LIVE')}</b> <span>…</span></div></div>
+    <div class="tile"><div class="k">${t('Trend')}${info('trend')}</div><div class="v" style="font-size:clamp(20px,2.2vw,28px);white-space:nowrap;color:${tk === 'u' ? 'var(--up)' : tk === 'd' ? 'var(--dn)' : 'inherit'}">${arrow(deg)}${esc(tr)}</div>
       <div class="s sec" style="text-transform:uppercase;font-weight:700;letter-spacing:.03em">${hl(a.trend.includes('(') ? a.trend.split('(')[1].replace(')', '') : '')}</div></div>
-    <div class="tile wide"><div class="k">RSI · 14 Days${info('rsi')}</div>
+    <div class="tile wide"><div class="k">${t('RSI · 14 Days')}${info('rsi')}</div>
       ${scale(a.rsi, [[30,'#6f9fd0'],[40,'#b5bcc4'],[30,'#d98c5f']], [0, 30, 50, 70, 100], a.rsi.toFixed(0) + ' · ' + a.rsi_word)}
-      <div class="zones"><span style="color:#6f9fd0;font-weight:700">Oversold</span><span>Neutral</span><span style="color:#d98c5f;font-weight:700">Overbought</span></div></div>
+      <div class="zones"><span style="color:#6f9fd0;font-weight:700">${t('Oversold')}</span><span>${t('Neutral')}</span><span style="color:#d98c5f;font-weight:700">${t('Overbought')}</span></div></div>
 
-    <div class="tile wide"><div class="k">From Its Record</div><div class="v" style="color:var(--rose)">${pct(a.from_ath)}</div>
-      <div class="s sec"><span class="lab" style="--lc:var(--rose)">Record</span> <b>${money(a.ath)}</b></div></div>
+    <div class="tile wide"><div class="k">${t('From Its Record')}</div><div class="v" style="color:var(--rose)">${pct(a.from_ath)}</div>
+      <div class="s sec"><span class="lab" style="--lc:var(--rose)">${t('Record')}</span> <b>${money(a.ath)}</b></div></div>
   </div>`;
 }
 const EXPL = {
@@ -651,58 +761,66 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('.info'); if (!b) return;
   const tile = b.closest('.tile'); let ex = tile.querySelector('.expl');
   if (ex) { ex.remove(); return; }
-  ex = document.createElement('div'); ex.className = 'expl'; ex.innerHTML = hl(EXPL[b.dataset.x]); tile.append(ex);
+  ex = document.createElement('div'); ex.className = 'expl'; ex.innerHTML = hl(T[b.dataset.x + '_expl'] || EXPL[b.dataset.x]); tile.append(ex);
 });
 const lv = (arr, none) => arr.length ? arr.map(money).join(' · ') : (none || '—');
-const TARROW = (a) => { const t = a.trend.split(' (')[0]; return t === 'Uptrend' ? '↗' : t === 'Downtrend' ? '↘' : '→'; };
-document.getElementById('cards').innerHTML = D.assets.map((a, i) => {
+const TARROW = (a) => a.price > a.sma50 && a.price > a.sma200 ? '↗' : a.price < a.sma50 && a.price < a.sma200 ? '↘' : '→';
+const cardHTML = (a, i) => {
+  const money = MF(a);
   const S = a.support_d, R = a.resist_d, s1 = S[0], r1 = R[0];
-  const lvl = (arr, k, col, none) => arr.length ? arr.slice(0, 2).map((y, j) => `<div class="lv"><span class="lab" style="--lc:${col}">${k}${j + 1}</span><b>${money(y)}</b><span class="dist">${pct(y / a.price - 1)} from price</span></div>`).join('') : `<div class="lv"><span class="dist" style="margin:0">${esc(none)}</span></div>`;
-  const wk = (arr) => arr.length ? arr.map(money).join(' · ') : 'none nearby';
+  const lvl = (arr, k, col, none) => arr.length ? arr.slice(0, 2).map((y, j) => `<div class="lv"><span class="lab" style="--lc:${col}">${k}${j + 1}</span><b>${money(y)}</b><span class="dist">${pct(y / a.price - 1)} ${t('from price')}</span></div>`).join('') : `<div class="lv"><span class="dist" style="margin:0">${esc(none)}</span></div>`;
+  const wk = (arr) => arr.length ? arr.map(money).join(' · ') : t('none nearby');
   const kr = (label, val, note) => `<div class="kr"><span>${label}</span><span><b>${val}</b>${note ? ` <span class="dist">${note}</span>` : ''}</span></div>`;
-  const vs = (x) => a.price >= x ? 'price above' : 'price below';
+  const vs = (x) => t(a.price >= x ? 'price above' : 'price below');
   const badge = a.light ? `<span class="badge" style="background:${PCOL[a.phase]}">${esc(ACT[a.phase])} · ${esc(NAME[a.phase])} <span class="ar">${TARROW(a)}</span></span>`
-    : `<span class="badge nr">Not rated · levels only <span class="ar">${TARROW(a)}</span></span>`;
-  const watch = `<div class="wl"><em class="p">Positive sign</em><span>${r1 ? `a daily close above ${hl('resistance')} R1 at <b>${money(r1)}</b>` : hl('price is near recent highs; no resistance above')}</span></div>` +
-    `<div class="wl"><em class="n">Negative sign</em><span>${s1 ? `a daily close below ${hl('support')} S1 at <b>${money(s1)}</b>` : hl('no support below in the last six months')}</span></div>`;
+    : `<span class="badge nr">${t('Not rated · levels only')} <span class="ar">${TARROW(a)}</span></span>`;
+  const watch = `<div class="wl"><em class="p">${t('Positive sign')}</em><span>${r1 ? `${hl(t('a daily close above resistance R1 at'))} <b>${money(r1)}</b>` : hl(t('price is near recent highs; no resistance above'))}</span></div>` +
+    `<div class="wl"><em class="n">${t('Negative sign')}</em><span>${s1 ? `${hl(t('a daily close below support S1 at'))} <b>${money(s1)}</b>` : hl(t('no support below in the last six months'))}</span></div>`;
   return `
   <article class="card" id="${esc(a.tick.toLowerCase())}" style="--cc:${ACOL[a.tick]}">
     <header class="chead">${coin(a.tick)}<h2 class="disp nm" style="color:${ACOL[a.tick]}">${esc(a.name)}</h2>${badge}</header>
-    ${a.tick === 'PAXG' ? '<p class="goldsrc">Real gold, priced per troy ounce. Live price via <b>PAX Gold (PAXG)</b>, a token backed 1:1 by a troy ounce of London gold, so it moves with the gold price.</p>' : ''}
+    ${a.source === 'fred' ? `<p class="goldsrc" style="border-left-color:${ACOL[a.tick]}">${t('Prices in {u}').replace('{u}', esc(t(a.unit_note)))}${a.unit === 'pts' ? t(' (not money: no currency conversion)') : ''}${t(". Daily closes from the Federal Reserve's FRED, usually one trading day behind; no live price.")}</p>` : ''}
+    ${a.source === 'metal' ? `<p class="goldsrc" style="border-left-color:${ACOL[a.tick]}">${t('Spot price per troy ounce. History: daily closes from Stooq; today\'s price from gold-api.com, refreshed every minute.')}</p>` : ''}
+    ${a.tick === 'PAXG' ? `<p class="goldsrc">${t('Real gold, priced per troy ounce. The live price is the world spot price of gold. The daily light and history use <b>PAX Gold (PAXG)</b>, a token backed 1:1 by London gold, which can sit slightly below spot.')}</p>` : ''}
     ${thermo(a)}
     <div class="left">${tiles(a)}</div>
     <div class="side">
       <div class="tile chartbox">
-        <div class="ctop"><div class="k">Price Chart</div><span class="seg" role="group" aria-label="Chart period"><button type="button" data-mode="d" class="on">Daily</button><button type="button" data-mode="w">Weekly</button></span></div>
+        <div class="ctop"><div class="k">${t('Price Chart')}</div><span class="seg" role="group" aria-label="Chart period"><button type="button" data-mode="d" class="on">${t('Daily')}</button><button type="button" data-mode="w">${t('Weekly')}</button></span></div>
         <div class="lgv"></div>
-        <div class="fig" data-i="${i}" data-mode="d"><svg></svg><button class="big-btn" type="button" data-big="${i}">⤢ Enlarge</button></div>
-        <div class="lg sec"><span style="color:var(--up);font-weight:600"><i style="border-color:var(--up)"></i>Price above 50-avg (uptrend)</span><span style="color:var(--dn);font-weight:600"><i style="border-color:var(--dn)"></i>Price below 50-avg (downtrend)</span><span style="color:var(--ma50);font-weight:600"><i style="border-color:var(--ma50);border-top-style:dotted"></i>50 average</span><span style="color:var(--ma200);font-weight:600"><i style="border-color:var(--ma200);border-top-style:dashed"></i>200 average</span></div>
+        <div class="fig" data-i="${i}" data-mode="d"><svg></svg><button class="big-btn" type="button" data-big="${i}">⤢ ${t('Enlarge')}</button></div>
+        <div class="lg sec"><span style="color:var(--up);font-weight:600"><i style="border-color:var(--up)"></i>${t('Price above 50-avg (uptrend)')}</span><span style="color:var(--dn);font-weight:600"><i style="border-color:var(--dn)"></i>${t('Price below 50-avg (downtrend)')}</span><span style="color:var(--ma50);font-weight:600"><i style="border-color:var(--ma50);border-top-style:dotted"></i>${t('50 average')}</span><span style="color:var(--ma200);font-weight:600"><i style="border-color:var(--ma200);border-top-style:dashed"></i>${t('200 average')}</span></div>
       </div>
     </div>
     <div class="quad">
-      <div class="tile"><div class="k">${hl('Support')}</div>${lvl(S, 'S', 'var(--flr)', 'none below in the last six months')}<div class="s sec"><span class="lab">Weekly</span> ${wk(a.support_w)}</div></div>
-      <div class="tile"><div class="k">${hl('Resistance')}</div>${lvl(R, 'R', 'var(--cel)', 'none above in the last six months')}<div class="s sec"><span class="lab">Weekly</span> ${wk(a.resist_w)}</div></div>
-      <div class="tile"><div class="k">Key Readings</div>
-        ${kr(hl('RSI') + ' · 14 days', a.rsi.toFixed(0), hl(a.rsi_word))}
-        ${kr('<span class="term" style="color:var(--ma50)">50-day</span> average', money(a.sma50), vs(a.sma50))}
-        ${kr('<span class="term" style="color:var(--ma200)">200-day</span> average', money(a.sma200), vs(a.sma200))}
-        ${a.realized ? kr('Average-cost line', money(a.realized), vs(a.realized)) : kr(hl('50-day vs 200-day'), '', hl(a.cross.replace('50-day ', '').replace(' 200-day', '')))}</div>
-      <div class="tile"><div class="k">Outlook</div>
-        <p class="ol">${a.light ? hl(moneyText(a.sentence)) + ` Since ${esc(day(a.since))}.` : hl('Not rated: Solana swings too wildly for our light. In our 2021–2026 test, simply holding it beat the signals by far, so we show only its levels.')}</p>
+      <div class="tile"><div class="k">${hl(t('Support'))}</div>${lvl(S, 'S', 'var(--flr)', t('none below in the last six months'))}<div class="s sec"><span class="lab">${t('Weekly')}</span> ${wk(a.support_w)}</div></div>
+      <div class="tile"><div class="k">${hl(t('Resistance'))}</div>${lvl(R, 'R', 'var(--cel)', t('none above in the last six months'))}<div class="s sec"><span class="lab">${t('Weekly')}</span> ${wk(a.resist_w)}</div></div>
+      <div class="tile"><div class="k">${t('Key Readings')}</div>
+        ${kr(esc(t('RSI · 14 days')), a.rsi.toFixed(0), hl(a.rsi_word))}
+        ${kr(`<span class="term" style="color:var(--ma50)">${t('50-day average')}</span>`, money(a.sma50), vs(a.sma50))}
+        ${kr(`<span class="term" style="color:var(--ma200)">${t('200-day average')}</span>`, money(a.sma200), vs(a.sma200))}
+        ${a.realized ? kr(t('Average-cost line'), money(a.realized), vs(a.realized)) : kr(esc(t('50-day vs 200-day')), '', esc(t(a.sma50 > a.sma200 ? 'above' : 'below')))}</div>
+      <div class="tile"><div class="k">${t('Outlook')}</div>
+        <p class="ol">${a.light ? hl(moneyText(a.sentence)) + ` ${t('Since')} ${esc(day(a.since))}.` : hl(t('Not rated: Solana swings too wildly for our light. In our 2021–2026 test, simply holding it beat the signals by far, so we show only its levels.'))}</p>
         <div class="watch sec">${watch}</div>
-        ${a.light ? `<div class="s sec"><span class="lab">Backtest ${a.bt_period}</span> ${hl(`after possible-bottom days, price was higher 90 days later ${Math.round(a.bt_bottom_up90 * 100)}% of the time (all days ${Math.round(a.bt_all_up90 * 100)}%).`)}</div>` : ''}</div>
+        ${a.light && a.bt_bottom_up90 != null && a.bt_all_up90 != null ? `<div class="s sec"><span class="lab">${t('Backtest')} ${a.bt_period}</span> ${hl(t('after possible-bottom days, price was higher 90 days later {a}% of the time (all days {b}%).').replace('{a}', Math.round(a.bt_bottom_up90 * 100)).replace('{b}', Math.round(a.bt_all_up90 * 100)))}</div>` : ''}</div>
     </div>
   </article>`;
+};
+document.getElementById('cards').innerHTML = [['crypto', 'Crypto'], ['stocks', 'Stocks'], ['metals', 'Precious Metals'], ['energy', 'Energy']].map(([k, lab]) => {
+  const its = D.assets.map((a, i) => [a, i]).filter(([a]) => a.section === k);
+  return its.length ? `<h2 class="disp chsec" id="${k}-detail">${t(lab)} · ${t('In Detail')}</h2>` + its.map(([a, i]) => cardHTML(a, i)).join('') : '';
 }).join('');
 { const cs = document.querySelectorAll('#cards > .card'), ad = (n) => `<div class="adwrap"><p class="adlbl">Advertisement</p><div class="adslot rect" data-ad="${n}" data-size="responsive · up to 728×280"></div></div>`;
-  [0, 2].forEach((j) => { if (cs[j]) cs[j].insertAdjacentHTML('afterend', ad('home-mid' + (j + 1))); }); }
+  [0, 3, 6].forEach((j, n) => { if (cs[j]) cs[j].insertAdjacentHTML('afterend', ad('home-mid' + (n + 1))); }); }
 
 const SER = (a, w) => w
-  ? {v: a.wspark, m50: a.wavg50, m200: a.wavg200, d: a.wdates, S: a.support_w, R: a.resist_w, span: 'LAST 2 YEARS · WEEKLY', l50: '50-WEEK AVG', l200: '200-WEEK AVG', s50: '50W', s200: '200W'}
-  : {v: a.spark, m50: a.avg50, m200: a.avg200, d: a.spark_dates, S: a.support_d, R: a.resist_d, span: 'LAST 120 DAYS · DAILY', l50: '50-DAY AVG', l200: '200-DAY AVG', s50: '50D', s200: '200D'};
+  ? {v: a.wspark, m50: a.wavg50, m200: a.wavg200, d: a.wdates, S: a.support_w, R: a.resist_w, span: t('LAST 2 YEARS · WEEKLY'), l50: t('50-WEEK AVG'), l200: t('200-WEEK AVG'), s50: '50W', s200: '200W'}
+  : {v: a.spark, m50: a.avg50, m200: a.avg200, d: a.spark_dates, S: a.support_d, R: a.resist_d, span: t('LAST 120 DAYS · DAILY'), l50: t('50-DAY AVG'), l200: t('200-DAY AVG'), s50: '50D', s200: '200D'};
 const CM = (W) => ({t: 14, r: W < 600 ? 96 : 118, b: 44, l: 58});
 function drawSpark(box) {
   const a = D.assets[+box.dataset.i], s = box.querySelector('svg'), w = box.dataset.mode === 'w', q = SER(a, w);
+  const money = MF(a), RT = a.unit === 'pts' ? 1 : FX.rate, AX = a.unit === 'pts' ? (v) => Math.abs(v) >= 10000 ? (v / 1000).toFixed(1) + 'k' : pts(v) : moneyAxis;
   const W = box.clientWidth, H = box.clientHeight, m = CM(W), v = q.v, n = v.length;
   const near = (y) => y > a.price * 0.6 && y < a.price * 1.6;
   const lines = [...q.R.slice(0, 2).filter(near).map((y, j) => ['R', y, j + 1]), ...q.S.slice(0, 2).filter(near).map((y, j) => ['S', y, j + 1])];
@@ -718,13 +836,13 @@ function drawSpark(box) {
   const p50 = path(q.m50), p200 = path(q.m200);
   const sorted = lines.map((l, j) => [Y(l[1]) + 4, j]).sort((x, y) => x[0] - y[0]);
   const ly = []; let last = -99; sorted.forEach(([yy, j]) => { if (yy - last < 24) yy = last + 24; last = yy; ly[j] = yy; });
-  const step = (() => { const raw = (hi - lo) * FX.rate / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); const r = raw / p; return (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * p; })();
-  const yt = []; for (let y = Math.ceil((lo - pad) * FX.rate / step) * step; y <= (hi + pad) * FX.rate; y += step) yt.push(y / FX.rate);
-  const axis = yt.map((y) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${moneyAxis(y)}</text>`).join('');
+  const step = (() => { const raw = (hi - lo) * RT / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); const r = raw / p; return (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * p; })();
+  const yt = []; for (let y = Math.ceil((lo - pad) * RT / step) * step; y <= (hi + pad) * RT; y += step) yt.push(y / RT);
+  const axis = yt.map((y) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${AX(y)}</text>`).join('');
   const lvl = lines.map(([k, y, no], j) => { const c = k === 'S' ? 'var(--flr)' : 'var(--cel)', bg = k === 'S' ? 'var(--flr-bg)' : 'var(--cel-bg)';
     return `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="${c}" stroke-width="2" stroke-dasharray="7 4"/>` +
-      `<rect x="${W - m.r + 4}" y="${ly[j] - 15}" width="${m.r - 6}" height="21" rx="5" fill="${bg}" stroke="${c}"/><text x="${W - m.r + 10}" y="${ly[j]}" font-size="13" font-weight="800" fill="${c}">${k}${no} ${moneyAxis(y)}</text>`; }).join('');
-  const MN = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+      `<rect x="${W - m.r + 4}" y="${ly[j] - 15}" width="${m.r - 6}" height="21" rx="5" fill="${bg}" stroke="${c}"/><text x="${W - m.r + 10}" y="${ly[j]}" font-size="13" font-weight="800" fill="${c}">${k}${no} ${AX(y)}</text>`; }).join('');
+  const MN = Array.from({length: 12}, (_, k) => new Date(Date.UTC(2020, k, 1)).toLocaleString(LOC, {month: 'short', timeZone: 'UTC'}).replace('.', '').toUpperCase());
   let lastX = -99;
   const months = q.d.map((d, k) => {
     if (!k || d.slice(5, 7) === q.d[k - 1].slice(5, 7)) return '';
@@ -739,13 +857,13 @@ function drawSpark(box) {
     (p200 ? `<path d="${p200}" fill="none" stroke="var(--ma200)" stroke-width="2" stroke-dasharray="10 5"/>` : '') + segs +
     `<circle cx="${X(n - 1)}" cy="${Y(v[n - 1])}" r="6" fill="${posCol(posOf(a))}" stroke="var(--ink)" stroke-width="1.5"/>` + months +
     `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b + 5}" y2="${H - m.b + 5}" stroke="var(--mute)" stroke-width="1"/>
-     <text x="${m.l}" y="${H - 4}" font-size="12" font-weight="700" fill="var(--mute)">${q.span}${W < 600 ? '' : ' · POINT OR TAP FOR VALUES'}</text>
+     <text x="${m.l}" y="${H - 4}" font-size="12" font-weight="700" fill="var(--mute)">${q.span}${W < 600 ? '' : ' · ' + t('POINT OR TAP FOR VALUES')}</text>
      <line class="cx" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>
      <rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H - m.b}" fill="transparent" class="hit"/>`;
   const lg = box.parentElement.querySelector('.lgv');
   if (lg) {
     const lv = (x) => x == null ? '—' : money(x), e = n - 1, pc = q.m50[e] == null || v[e] >= q.m50[e] ? 'var(--up)' : 'var(--dn)';
-    lg.innerHTML = `<span style="color:${pc}">Price ${lv(v[e])}</span><span style="color:var(--ma50)">${q.l50} ${lv(q.m50[e])}</span><span style="color:var(--ma200)">${q.l200} ${lv(q.m200[e])}</span>`;
+    lg.innerHTML = `<span style="color:${pc}">${t('Price')} ${lv(v[e])}</span><span style="color:var(--ma50)">${q.l50} ${lv(q.m50[e])}</span><span style="color:var(--ma200)">${q.l200} ${lv(q.m200[e])}</span>`;
   }
 }
 document.addEventListener('pointermove', (e) => {
@@ -753,13 +871,14 @@ document.addEventListener('pointermove', (e) => {
   document.querySelectorAll('.fig').forEach((f) => { if (!hit || !f.contains(hit)) { const tp = f.querySelector('.ctip'); if (tp) tp.remove(); const cx = f.querySelector('.cx'); if (cx) cx.setAttribute('visibility', 'hidden'); } });
   if (!hit) return;
   const f = hit.closest('.fig'), a = D.assets[+f.dataset.i], q = SER(a, f.dataset.mode === 'w'), r = f.getBoundingClientRect();
+  const money = MF(a);
   const W = f.clientWidth, m = CM(W), x = e.clientX - r.left, n = q.v.length;
   const i = Math.max(0, Math.min(n - 1, Math.round((x - m.l) / (W - m.l - m.r) * (n - 1))));
   const cx = f.querySelector('.cx'), px = m.l + i * (W - m.l - m.r) / (n - 1);
   cx.setAttribute('x1', px); cx.setAttribute('x2', px); cx.setAttribute('visibility', 'visible');
   let tp = f.querySelector('.ctip'); if (!tp) { tp = document.createElement('div'); tp.className = 'ctip'; f.append(tp); }
   const pc = q.m50[i] == null || q.v[i] >= q.m50[i] ? 'var(--up)' : 'var(--dn)', lv = (y) => y == null ? '—' : money(y);
-  tp.replaceChildren(...[[day(q.d[i]), ''], ['PRICE ' + money(q.v[i]), pc], [q.l50 + ' ' + lv(q.m50[i]), 'var(--ma50)'], [q.l200 + ' ' + lv(q.m200[i]), 'var(--ma200)']].map(([t, c]) => { const d = document.createElement('div'); d.textContent = t; if (c) { d.style.color = c; d.style.fontWeight = '700'; } return d; }));
+  tp.replaceChildren(...[[day(q.d[i]), ''], [t('PRICE') + ' ' + money(q.v[i]), pc], [q.l50 + ' ' + lv(q.m50[i]), 'var(--ma50)'], [q.l200 + ' ' + lv(q.m200[i]), 'var(--ma200)']].map(([t, c]) => { const d = document.createElement('div'); d.textContent = t; if (c) { d.style.color = c; d.style.fontWeight = '700'; } return d; }));
   tp.style.left = Math.min(px + 10, W - tp.offsetWidth - 4) + 'px'; tp.style.top = '4px';
 });
 document.addEventListener('click', (e) => {
@@ -773,7 +892,7 @@ document.addEventListener('click', (e) => {
   if (b) {
     const i = +b.dataset.big, a = D.assets[i], mode = b.closest('.fig').dataset.mode;
     const m = document.createElement('div'); m.className = 'modal';
-    m.innerHTML = `<div class="box" role="dialog" aria-label="Enlarged chart"><button class="x" type="button">✕ Close</button><h4>${hl(a.name)}: Price Chart</h4><div class="ctop" style="margin-bottom:6px"><span class="seg" role="group" aria-label="Chart period" style="margin-left:0"><button type="button" data-mode="d" class="${mode === 'd' ? 'on' : ''}">Daily</button><button type="button" data-mode="w" class="${mode === 'w' ? 'on' : ''}">Weekly</button></span></div><div class="lgv"></div><div class="fig" data-i="${i}" data-mode="${mode}"><svg></svg></div>${document.querySelector('#' + a.tick.toLowerCase() + ' .lg').outerHTML}</div>`;
+    m.innerHTML = `<div class="box" role="dialog" aria-label="Enlarged chart"><button class="x" type="button">${t('✕ Close')}</button><h4>${hl(a.name)}: ${t('Price Chart')}</h4><div class="ctop" style="margin-bottom:6px"><span class="seg" role="group" aria-label="Chart period" style="margin-left:0"><button type="button" data-mode="d" class="${mode === 'd' ? 'on' : ''}">${t('Daily')}</button><button type="button" data-mode="w" class="${mode === 'w' ? 'on' : ''}">${t('Weekly')}</button></span></div><div class="lgv"></div><div class="fig" data-i="${i}" data-mode="${mode}"><svg></svg></div>${document.querySelector('#' + a.tick.toLowerCase() + ' .lg').outerHTML}</div>`;
     document.body.append(m);
     const f = m.querySelector('.fig'); ro.observe(f);
     const close = () => { ro.unobserve(f); m.remove(); document.removeEventListener('keydown', esc_); };
@@ -794,7 +913,7 @@ document.addEventListener('click', (e) => {
     const path = (arr) => arr.map((y, i) => y == null ? '' : `${arr[i - 1] == null ? 'M' : 'L'}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join('');
     let g = '';
     for (let k = 0; k <= 4; k++) { const y = lo - pad + (hi - lo + 2 * pad) * k / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="#2a2e33"/><text x="${m.l - 8}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="#a3a9b0">${y.toFixed(1)}</text>`; }
-    let lastM = '', lastX = -99; d.forEach((ds, i) => { const mo = ds.slice(0, 7); if (mo !== lastM && ds.slice(8) <= '07') { lastM = mo; if (X(i) - lastX < 46) return; lastX = X(i); const dt = new Date(ds + 'T00:00:00Z'); const lab = dt.getUTCMonth() === 0 ? dt.getUTCFullYear() : dt.toLocaleString('en-GB', {month: 'short', timeZone: 'UTC'}); g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#a3a9b0">${String(lab).toUpperCase()}</text>`; } });
+    let lastM = '', lastX = -99; d.forEach((ds, i) => { const mo = ds.slice(0, 7); if (mo !== lastM && ds.slice(8) <= '07') { lastM = mo; if (X(i) - lastX < 46) return; lastX = X(i); const dt = new Date(ds + 'T00:00:00Z'); const lab = dt.getUTCMonth() === 0 ? dt.getUTCFullYear() : dt.toLocaleString(LOC, {month: 'short', timeZone: 'UTC'}); g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#a3a9b0">${String(lab).toUpperCase()}</text>`; } });
     // price line coloured: above 200-day = green (strong), below = blue (weak)
     let seg = '';
     for (let i = 1; i < v.length; i++) { const up = a200[i] != null && v[i] >= a200[i]; seg += `<line x1="${X(i - 1).toFixed(1)}" y1="${Y(v[i - 1]).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(v[i]).toFixed(1)}" stroke="${up ? '#85bb65' : '#6f8fe0'}" stroke-width="2.4" stroke-linecap="round"/>`; }
@@ -806,12 +925,12 @@ document.addEventListener('click', (e) => {
   };
   const open = () => {
     const m = document.createElement('div'); m.className = 'modal dmodal';
-    m.innerHTML = `<div class="box" role="dialog" aria-label="US dollar index chart"><button class="x" type="button">✕ Close</button>
-      <h4>${hl('US DOLLAR')} Index: Chart</h4>
-      <div class="ctop" style="margin-bottom:6px"><span class="seg" role="group" aria-label="Chart period" style="margin-left:0"><button type="button" data-d="130">6 Months</button><button type="button" data-d="260" class="on">1 Year</button><button type="button" data-d="520">2 Years</button></span></div>
+    m.innerHTML = `<div class="box" role="dialog" aria-label="US dollar index chart"><button class="x" type="button">${t('✕ Close')}</button>
+      <h4>${hl(t('US DOLLAR'))} ${t('Index: Chart')}</h4>
+      <div class="ctop" style="margin-bottom:6px"><span class="seg" role="group" aria-label="Chart period" style="margin-left:0"><button type="button" data-d="130">${t('6 Months')}</button><button type="button" data-d="260" class="on">${t('1 Year')}</button><button type="button" data-d="520">${t('2 Years')}</button></span></div>
       <div class="dfig"></div>
-      <div class="dleg"><span style="color:#85bb65"><i style="border-color:#85bb65"></i>Above 200-day average (strong)</span><span style="color:#6f8fe0"><i style="border-color:#6f8fe0"></i>Below 200-day average (weak)</span><span style="color:#e07ac0"><i style="border-color:#e07ac0;border-top-style:dotted"></i>50-day average</span><span><i style="border-color:#e6e6e6;border-top-style:dashed"></i>200-day average</span></div>
-      <p class="dnote">The broad US dollar index (Federal Reserve) measures the dollar against the currencies of America's main trading partners. A <b style="color:var(--usd)">strong dollar</b> (above its 200-day average) has usually been a headwind for ${hl('crypto')} and ${hl('gold')}; a weak dollar a tailwind. Updated daily, about one day behind.</p></div>`;
+      <div class="dleg"><span style="color:#85bb65"><i style="border-color:#85bb65"></i>${t('Above 200-day average (strong)')}</span><span style="color:#6f8fe0"><i style="border-color:#6f8fe0"></i>${t('Below 200-day average (weak)')}</span><span style="color:#e07ac0"><i style="border-color:#e07ac0;border-top-style:dotted"></i>${t('50-day average')}</span><span><i style="border-color:#e6e6e6;border-top-style:dashed"></i>${t('200-day average')}</span></div>
+      <p class="dnote">${t('dollar_note') !== 'dollar_note' ? t('dollar_note') : `The broad US dollar index (Federal Reserve) measures the dollar against the currencies of America's main trading partners. A <b style="color:var(--usd)">strong dollar</b> (above its 200-day average) has usually been a headwind for ${hl('crypto')} and ${hl('gold')}; a weak dollar a tailwind. Updated daily, about one day behind.`}</p></div>`;
     document.body.append(m);
     const f = m.querySelector('.dfig'); let days = 260; const redraw = () => draw(f, days); redraw();
     const ro2 = new ResizeObserver(redraw); ro2.observe(f);
@@ -825,26 +944,46 @@ document.addEventListener('click', (e) => {
   box.setAttribute('role', 'button'); box.tabIndex = 0; box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   }
 }
-const PRODUCT = {BTC: 'BTC-USD', ETH: 'ETH-USD', PAXG: 'PAXG-USD', SOL: 'SOL-USD'};
+const PRODUCT = {BTC: 'BTC-USD', ETH: 'ETH-USD', PAXG: 'PAXG-USD', SOL: 'SOL-USD', XAG: 'ga', XPT: 'ga', XPD: 'ga'};
 async function liveTick() {
-  const hm = new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
-  await Promise.all(D.assets.map(async (a) => {
+  const hm = new Date().toLocaleTimeString(LOC, {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+  await Promise.all(D.assets.filter((a) => PRODUCT[a.tick]).map(async (a) => {
     const els = document.querySelectorAll(`[data-live="${a.tick}"]`);
     try {
-      const r = await fetch(`https://api.exchange.coinbase.com/products/${PRODUCT[a.tick]}/ticker`, {cache: 'no-store'});
-      if (!r.ok) throw new Error(r.status);
-      const p = +(await r.json()).price; if (!(p > 0)) throw new Error('bad');
-      const ch = p / a.price - 1;
+      // Crypto: Coinbase 24h stats, so the % matches other apps (24h change, not "since our daily close").
+      // Gold: real spot price (gold-api XAU); the 24h % comes from PAXG, which tracks gold.
+      // Silver/platinum/palladium: gold-api spot vs our daily close.
+      let p, ch, lab = 'in 24h';
+      const cbStats = async (prod) => { const r = await fetch(`https://api.exchange.coinbase.com/products/${prod}/stats`, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); const j = await r.json(); if (!(+j.last > 0 && +j.open > 0)) throw new Error('bad'); return j; };
+      const spot = async (sym) => { const r = await fetch('https://api.gold-api.com/price/' + sym, {cache: 'no-store'}); if (!r.ok) throw new Error(r.status); const v = +(await r.json()).price; if (!(v > 0)) throw new Error('bad'); return v; };
+      if (PRODUCT[a.tick] === 'ga') { p = await spot(a.tick); ch = p / a.price - 1; lab = 'since close'; }
+      else if (a.tick === 'PAXG') { const [j, g] = await Promise.all([cbStats('PAXG-USD'), spot('XAU').catch(() => null)]); p = g || +j.last; ch = +j.last / +j.open - 1; }
+      else { const j = await cbStats(PRODUCT[a.tick]); p = +j.last; ch = p / +j.open - 1; }
       const k = Math.max(0, Math.min(1, (p - a.low2y) / (a.ath - a.low2y)));
       els.forEach((el) => { el.hidden = false; el.classList.add('on');
-        if (el.classList.contains('sigl')) { el.querySelector('.pxv').innerHTML = `<span class="ppill big" style="background:${posCol(k)};color:${posInk(k)}">${esc(money(p))}</span><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}% <small>vs close</small></b>`; el.querySelector('.lt').textContent = 'Price right now · ' + hm; return; }
-        el.querySelector('span').innerHTML = `<span class="ppill sm" style="background:${posCol(k)};color:${posInk(k)}">${esc(money(p))}</span> <b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}%</b> since close · ${hm}`; });
+        if (el.classList.contains('sigl')) { el.querySelector('.pxv').innerHTML = `<span class="ppill big" style="background:${posCol(k)};color:${posInk(k)}">${esc(money(p))}</span><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}% <small>${t(lab)}</small></b>`; el.querySelector('.lt').textContent = t('Price right now') + ' · ' + hm; return; }
+        el.querySelector('span').innerHTML = `<span class="ppill sm" style="background:${posCol(k)};color:${posInk(k)}">${esc(money(p))}</span> <b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}%</b> ${t(lab)} · ${hm}`; });
     } catch (e) {
       els.forEach((el) => { el.classList.remove('on'); el.hidden = true; });  // no live feed: hide the line rather than show a dead one
     }
   }));
 }
 liveTick(); setInterval(() => { if (!document.hidden) liveTick(); }, 15000);
+async function metalTick() {
+  const hm = new Date().toLocaleTimeString(LOC, {hour: '2-digit', minute: '2-digit'});
+  await Promise.all((D.metals || []).map(async (m) => {
+    const el = document.querySelector(`[data-mlive="${m.tick}"]`); if (!el) return;
+    try {
+      const r = await fetch('https://api.gold-api.com/price/' + m.tick, {cache: 'no-store'}); if (!r.ok) throw 0;
+      const p = +(await r.json()).price; if (!(p > 0)) throw 0;
+      const ch = p / m.price - 1; el.hidden = false; el.classList.add('on');
+      el.querySelector('.pxv').innerHTML = `<span class="ppill big" style="background:${ACOL[m.tick]};color:#14161a">${esc(money(p))}</span><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}% <small>${t('vs spot above')}</small></b>`;
+      el.querySelector('.lt').textContent = t('Price right now') + ' · ' + hm;
+    } catch (e) { el.hidden = true; }
+  }));
+}
+document.querySelectorAll('.msec .row').forEach((r) => r.style.setProperty('--n', Math.min(4, r.children.length) || 1));
+metalTick(); setInterval(() => { if (!document.hidden) metalTick(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) liveTick(); });
 const ro = new ResizeObserver((es) => es.forEach((e) => drawSpark(e.target)));
 document.querySelectorAll('.fig').forEach((f) => ro.observe(f));
