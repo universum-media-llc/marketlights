@@ -41,6 +41,50 @@ for sym in ("XAG", "XPT", "XPD"):
 json.dump(metals, open(os.path.join(DATA, "metals_now.json"), "w"))
 print("metals", metals)
 
+# Daily history for silver, platinum and palladium: COMEX/NYMEX futures closes from Yahoo Finance
+# (SI=F, PL=F, PA=F), close to the spot price. Written to history_xag/xpt/xpd.csv, which build.py reads.
+# Never fatal: if Yahoo refuses, the metals simply stay price-only (no light), as before.
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+for sym, yt in (("XAG", "SI=F"), ("XPT", "PL=F"), ("XPD", "PA=F")):
+    rows = []
+    for host in ("query1", "query2"):
+        try:
+            r = subprocess.run(["curl", "-s", "-m", "60", "-A", UA,
+                                f"https://{host}.finance.yahoo.com/v8/finance/chart/{yt}?range=10y&interval=1d"],
+                               capture_output=True, text=True)
+            res = json.loads(r.stdout)["chart"]["result"][0]
+            from datetime import datetime, timezone
+            for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+                if c is not None and c > 0:
+                    rows.append((datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d"), round(c, 3)))
+            if len(rows) > 400:
+                break
+        except Exception as e:
+            print("history", sym, host, "FAILED", e)
+            rows = []
+    if len(rows) > 400:
+        with open(os.path.join(HERE, f"history_{sym.lower()}.csv"), "w") as fh:
+            fh.write("Date,Close\n" + "".join(f"{d},{c}\n" for d, c in dict(rows).items()))
+        print("history", sym, len(rows), "rows, last", rows[-1])
+    else:
+        print("history", sym, "not available today")
+
+
+# Big speculators' net position in COMEX gold futures (US CFTC "Commitments of Traders", disaggregated,
+# managed money). US government data: public domain. Weekly. Never fatal.
+try:
+    from urllib.parse import urlencode
+    q = urlencode({"$limit": "2000", "$order": "report_date_as_yyyy_mm_dd ASC", "cftc_contract_market_code": "088691",
+                   "$where": "report_date_as_yyyy_mm_dd >= '2021-01-01'",
+                   "$select": "report_date_as_yyyy_mm_dd,m_money_positions_long_all,m_money_positions_short_all"})
+    r = subprocess.run(["curl", "-s", "-m", "60", "https://publicreporting.cftc.gov/resource/72hh-3qpy.json?" + q], capture_output=True, text=True)
+    cot = [[x["report_date_as_yyyy_mm_dd"][:10], int(x["m_money_positions_long_all"]) - int(x["m_money_positions_short_all"])] for x in json.loads(r.stdout)]
+    if len(cot) > 50:
+        json.dump(cot, open(os.path.join(DATA, "cot_gold.json"), "w"))
+    print("cot gold", len(cot), "weeks, last", cot[-1] if cot else None)
+except Exception as e:
+    print("cot gold FAILED", e)
+
 os.environ["BT_DATA"] = DATA + "/"
 sys.path.insert(0, HERE)
 import backtest2 as B
