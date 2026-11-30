@@ -8,13 +8,82 @@ import json, os, sys, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import backtest2 as B
+import i18n as I18N
 
-ASSETS = [  # name, file, uses crypto fear & greed, backtest start, show Main Light
-    ("Bitcoin", "BTC", "cm_btc.csv", True, "2018-01-01", True),
-    ("Ethereum", "ETH", "cm_eth.csv", True, "2018-01-01", True),
-    ("Gold", "PAXG", "cm_paxg.csv", False, "2020-09-01", True),
-    ("Solana", "SOL", "cm_sol.csv", True, "2021-01-01", False),
+ASSETS = [  # name, tick, data file, uses crypto fear & greed, backtest start, show Main Light, section, unit
+    ("Bitcoin", "BTC", "cm_btc.csv", True, "2018-01-01", True, "crypto", "usd"),
+    ("Ethereum", "ETH", "cm_eth.csv", True, "2018-01-01", True, "crypto", "usd"),
+    ("Solana", "SOL", "cm_sol.csv", True, "2021-01-01", True, "crypto", "usd"),
+    ("S&P 500", "SPX", "fred:SP500", False, "2018-01-01", True, "stocks", "pts"),
+    ("Nasdaq", "NDQ", "fred:NASDAQCOM", False, "2018-01-01", True, "stocks", "pts"),
+    ("Dow Jones", "DJI", "fred:DJIA", False, "2018-01-01", True, "stocks", "pts"),
+    ("Gold", "PAXG", "cm_paxg.csv", False, "2020-09-01", True, "metals", "usd"),
+    ("Silver", "XAG", "metal:XAG", False, "2018-01-01", True, "metals", "usd"),
+    ("Platinum", "XPT", "metal:XPT", False, "2018-01-01", True, "metals", "usd"),
+    ("Palladium", "XPD", "metal:XPD", False, "2018-01-01", True, "metals", "usd"),
+    ("Brent Oil", "BRENT", "fred:DCOILBRENTEU", False, "2018-01-01", True, "energy", "usd"),
+    ("WTI Oil", "WTI", "fred:DCOILWTICO", False, "2018-01-01", True, "energy", "usd"),
+    ("Natural Gas", "NGAS", "fred:DHHNGSP", False, "2018-01-01", True, "energy", "usd"),
 ]
+UNIT_NOTE = {"XAG": "per troy ounce", "XPT": "per troy ounce", "XPD": "per troy ounce", "SPX": "index points", "NDQ": "index points", "DJI": "index points", "PAXG": "per troy ounce",
+             "BRENT": "per barrel", "WTI": "per barrel", "NGAS": "per million BTU (Henry Hub)"}
+
+
+def load_fred(sid, since="2010-01-01"):
+    """A FRED daily series as {date: value}; blanks, '.' and non-positive values (WTI went negative in April 2020) are skipped."""
+    import csv as _c
+    out = {}
+    for r in _c.DictReader(open(B.D + f"fred_{sid}.csv")):
+        d = r.get("observation_date") or r.get("DATE")
+        v = B._num(r.get(sid))
+        if d and v is not None and d >= since:
+            out[d] = v
+    return out
+
+
+def load_metal(sym, since="2010-01-01"):
+    """Daily metal prices: a one-time history file (history_xag.csv…) plus the prices we add ourselves every day."""
+    import csv as _c
+    out = {}
+    sp = os.path.join(HERE, "history_" + sym.lower() + ".csv")  # one-time history file in the repo root
+    if os.path.exists(sp):
+        for r in _c.DictReader(open(sp)):
+            d = r.get("Date") or r.get("date"); v = B._num(r.get("Close") or r.get("close"))
+            if d and v is not None and d >= since:
+                out[d] = v
+    try:
+        out.update({d: v for d, v in json.load(open(os.path.join(HERE, "dist", "metals_hist.json"))).get(sym, {}).items() if v})
+    except Exception:
+        pass
+    return out
+
+
+def update_metals_hist():
+    """Add today's silver/platinum/palladium spot (from gold-api.com via live_light.py) to our own daily history."""
+    try:
+        now = json.load(open(B.D + "metals_now.json"))
+    except Exception:
+        now = {}
+    hp = os.path.join(HERE, "dist", "metals_hist.json")
+    try:
+        mh = json.load(open(hp))
+    except Exception:
+        mh = {}
+    nowdt = dt.datetime.now(dt.timezone.utc); today = nowdt.strftime("%Y-%m-%d")
+    for sym in ("XAG", "XPT", "XPD"):
+        if now.get(sym) and nowdt.weekday() < 5:  # metals trade on weekdays; skip weekend repeats
+            mh.setdefault(sym, {})[today] = round(float(now[sym]), 4)
+    os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
+    json.dump(mh, open(hp, "w"))
+    return mh
+
+
+def last_obs(sid):
+    """(date, value) of the newest observation of a FRED series, or (None, None)."""
+    try:
+        s = load_fred(sid, "1990-01-01"); d = max(s); return d, s[d]
+    except Exception:
+        return None, None
 
 SENT = {
     "Falling": "Downtrend with a strong US dollar behind it. Risk is high.",
@@ -150,12 +219,19 @@ def main():
     fng_now = B.FNG[fng_dates[-1]] if fng_dates else None
     fng_week = B.FNG.get(fng_dates[-8]) if len(fng_dates) > 8 else None
     dollar_strong = B.DOLLAR_STRONG[max(B.DOLLAR_STRONG)]
+    mh = update_metals_hist()
     out = []
     HIST = {}
     PRICES = {}
-    for name, tick, f, use_fng, start, light in ASSETS:
-        price, mvrv = B.load_cm(f)
+    for name, tick, f, use_fng, start, light, section, unit in ASSETS:
+        try:
+            price, mvrv = ((load_fred(f[5:]), {}) if f.startswith("fred:") else (load_metal(f[6:]), {}) if f.startswith("metal:") else B.load_cm(f))
+            if len(price) < 400:
+                raise ValueError("not enough history")
+        except Exception as e:  # a missing source never breaks the whole page
+            print("skip", name, e); continue
         PRICES[tick] = price
+        start = next(d for d in sorted(price) if d >= start)  # stock markets are closed on 1 January
         r = B.run(price, mvrv, use_fng, start, "dollar")
         dates = sorted(price); c = [price[d] for d in dates]
         p = c[-1]; rs = rsi_series(c)[-1]
@@ -164,10 +240,25 @@ def main():
                  "Downtrend (below both averages)" if p < s50 and p < s200 else "Sideways (between averages)")
         cross = "50-day above 200-day" if s50 > s200 else "50-day below 200-day"
         ath = max(c)
-        d_sup, d_res = levels(c[-180:], p, 5)
-        weekly = c[::-1][::7][::-1]
-        w_sup, w_res = levels(weekly[-104:], p, 2)
-        low365 = min(c[-365:]); hi365 = max(c[-365:])
+        # calendar windows (stocks and oil trade ~5 days a week, crypto 7): pick by date, not by row count
+        last_day = dt.date.fromisoformat(dates[-1])
+        def ago(k):  # index of the last row on or before k calendar days ago
+            t = (last_day - dt.timedelta(days=k)).isoformat(); j = len(dates) - 1
+            while j > 0 and dates[j] > t:
+                j -= 1
+            return j
+        d_sup, d_res = levels(c[ago(180):], p, 5)
+        wd = []
+        for j in range(0, 2000):
+            t = (last_day - dt.timedelta(days=7 * j)).isoformat()
+            if t < dates[0]:
+                break
+            k = ago(7 * j)
+            if not wd or wd[-1] != dates[k]:
+                wd.append(dates[k])
+        wd = wd[::-1]; wc = [price[d] for d in wd]; nw = len(wc)
+        w_sup, w_res = levels(wc[-104:], p, 2)
+        low365 = min(c[ago(365):]); hi365 = max(c[ago(365):])
         mk = max((d for d in mvrv if d <= dates[-1]), default=None)
         rp = price[mk] / mvrv[mk] if mk else None  # realized price = price / MVRV on the newest day that has both
         phases = [s["phase"] for s in r["series"]]
@@ -177,39 +268,88 @@ def main():
                 break
             since = s["date"]
         per = next(iter(r["periods"])); S = r["periods"][per]["stats"]; st = r["periods"][per]["strategy"]
-        spark = [round(v, 4) for v in c[-120:]]
-        n = len(c)
-        avg50 = [round(sum(c[i - 49:i + 1]) / 50, 4) for i in range(n - 120, n)]
-        avg200 = [round(sum(c[i - 199:i + 1]) / 200, 4) for i in range(n - 120, n)]
-        low2y = min(c[-730:])
-        wd = dates[::-1][::7][::-1]; wc = [price[d] for d in wd]; nw = len(wc)
+        n = len(c); i120 = ago(120)
+        spark = [round(v, 4) for v in c[i120:]]
+        avg50 = [round(sum(c[i - 49:i + 1]) / 50, 4) for i in range(i120, n)]
+        avg200 = [round(sum(c[i - 199:i + 1]) / 200, 4) for i in range(i120, n)]
+        low2y = min(c[ago(730):])
         wspark = [round(v, 4) for v in wc[-104:]]; wdates = wd[-104:]
         wavg50 = [round(sum(wc[i - 49:i + 1]) / 50, 4) if i >= 49 else None for i in range(nw - 104, nw)]
         wavg200 = [round(sum(wc[i - 199:i + 1]) / 200, 4) if i >= 199 else None for i in range(nw - 104, nw)]
         hist_start = max(0, next((i for i, d in enumerate(wd) if d >= "2015-01-01"), 0))
         HIST[tick] = {"start": wd[hist_start], "w": [round(v, 4) for v in wc[hist_start:]]}
         out.append({
-            "name": name, "tick": tick, "light": light, "phase": r["latest"]["phase"], "since": since,
+            "name": name, "tick": tick, "light": light, "section": section, "unit": unit, "unit_note": UNIT_NOTE.get(tick, ""), "source": f.split(":")[0] if ":" in f else "cm",
+            "phase": r["latest"]["phase"], "since": since,
             "sentence": SENT[r["latest"]["phase"]], "price": p, "date": dates[-1], "rsi": rs, "rsi_word": rsi_word(rs),
             "trend": trend, "cross": cross, "sma50": s50, "sma200": s200, "ath": ath, "from_ath": p / ath - 1,
             "support_d": d_sup, "resist_d": d_res, "support_w": w_sup, "resist_w": w_res,
-            "low365": low365, "high365": hi365, "realized": rp, "spark": spark, "spark_dates": dates[-120:], "avg50": avg50, "avg200": avg200, "wspark": wspark, "wdates": wdates, "wavg50": wavg50, "wavg200": wavg200, "low2y": low2y,
-            "chg30": p / c[-31] - 1, "chg7": p / c[-8] - 1,
+            "low365": low365, "high365": hi365, "realized": rp, "spark": spark, "spark_dates": dates[i120:], "avg50": avg50, "avg200": avg200, "wspark": wspark, "wdates": wdates, "wavg50": wavg50, "wavg200": wavg200, "low2y": low2y,
+            "chg30": p / c[ago(30)] - 1, "chg7": p / c[ago(7)] - 1,
             "bt_period": per, "bt_bottom_up90": S["Bottoming"].get("up90"), "bt_all_up90": S["All days"].get("up90"),
             "bt_tool": st["tool_growth"], "bt_hold": st["hold_growth"], "bt_tool_dd": st["tool_drawdown"], "bt_hold_dd": st["hold_drawdown"],
         })
-    phases = {a["phase"] for a in out if a["light"]}
     COL = {"Falling": "red", "Overheated": "red", "Bottoming": "amber", "Consolidating": "amber", "Rising": "green"}
-    WHY = {"Falling": "danger, still falling", "Overheated": "danger, overheated", "Bottoming": "caution, a possible bottom",
-           "Consolidating": "caution, moving sideways", "Rising": "favourable, uptrend"}
-    lead = (f"All lights on {COL[next(iter(phases))]}: {WHY[next(iter(phases))]}." if len(phases) == 1 else
-            "Mixed signals: " + ", ".join(f"{a['name']} {a['phase']}" for a in out if a["light"]) + ".")
+    SECTIONS = [("crypto", "Crypto"), ("stocks", "Stocks"), ("metals", "Metals"), ("energy", "Energy")]
+    parts = []
+    for key, label in SECTIONS:
+        cs = {COL[a["phase"]] for a in out if a["light"] and a["section"] == key}
+        if cs:
+            parts.append((key, cs.pop() if len(cs) == 1 else "mixed"))
     btc = out[0]
-    note = (f"Crypto mood is {fng_word(fng_now).lower()} ({fng_now}), "
-            f"Bitcoin's RSI is {btc['rsi']:.0f} ({btc['rsi_word']}) and it trades "
-            f"{abs(btc['from_ath'])*100:.0f}% below its record. "
-            + (f"It is still {(btc['price']/btc['realized']-1)*100:.0f}% above its average-cost line of ${btc['realized']:,.0f}. " if btc['realized'] else "")
-            + ("The US dollar is strong, a headwind for crypto and gold." if dollar_strong else "The US dollar is weak, a tailwind for crypto and gold."))
+    A = {a["tick"]: a for a in out}
+    # stock-market fear (VIX), interest rates and inflation, all from FRED (never fatal)
+    vd, vv = last_obs("VIXCLS")
+    vix = None
+    if vv is not None:
+        vw = "calm" if vv < 15 else "normal" if vv < 20 else "nervous" if vv < 30 else "fearful"
+        vix = {"val": vv, "date": vd, "word": vw}
+    rates = {}
+    try:
+        y = load_fred("DGS10", "2015-01-01"); yd = sorted(y); yv = [y[d] for d in yd]
+        y1 = next(y[d] for d in reversed(yd) if d <= (dt.date.fromisoformat(yd[-1]) - dt.timedelta(days=365)).isoformat())
+        rates["y10"] = {"val": yv[-1], "date": yd[-1], "avg200": sum(yv[-200:]) / 200, "year_ago": y1}
+    except Exception as e:
+        print("no 10y", e)
+    fd, fv = last_obs("DFF")
+    if fv is not None:
+        rates["fed"] = {"val": fv, "date": fd}
+    try:
+        cpi = load_fred("CPIAUCSL", "2015-01-01"); cd = sorted(cpi)
+        rates["cpi"] = {"yoy": cpi[cd[-1]] / cpi[cd[-13]] - 1, "date": cd[-1]}
+    except Exception as e:
+        print("no cpi", e)
+    if "fed" in rates and "cpi" in rates:
+        real = rates["fed"]["val"] - rates["cpi"]["yoy"] * 100
+        rates["real"] = real
+        rates["money"] = "expensive" if real > 1 else "cheap" if real < 0 else "neutral"
+    # silver, platinum, palladium: live spot from gold-api.com (price only; we keep our own daily history)
+    metals = []
+    for sym, nm in (("XAG", "Silver"), ("XPT", "Platinum"), ("XPD", "Palladium")):
+        h = mh.get(sym, {})
+        if not h:
+            continue
+        ds = sorted(h); pv = h[ds[-1]]
+        wk = [d for d in ds if d <= (dt.date.fromisoformat(ds[-1]) - dt.timedelta(days=7)).isoformat()]
+        metals.append({"tick": sym, "name": nm, "price": pv, "date": ds[-1], "chg7": (pv / h[wk[-1]] - 1) if wk else None, "days": len(ds)})
+    silver_price = next((m["price"] for m in metals if m["tick"] == "XAG"), None)
+    metals = [m for m in metals if m["tick"] not in A]  # these already have a full card with a light
+    silver = {"price": A["XAG"]["price"]} if "XAG" in A else ({"price": silver_price} if silver_price else None)
+    ctx = {"fng": fng_now, "fng_word": fng_word(fng_now), "btc_rsi": btc["rsi"], "btc_rsi_word": btc["rsi_word"],
+           "btc_from_ath": btc["from_ath"], "btc_rp": btc["realized"], "btc_vs_rp": (btc["price"] / btc["realized"] - 1) if btc["realized"] else None,
+           "dollar_strong": dollar_strong, "vix": vix["val"] if vix else None, "vix_word": vix["word"] if vix else None}
+    if "SPX" in A:
+        ctx["sp_from_ath"] = A["SPX"]["from_ath"]
+    if "PAXG" in A:
+        ctx["gold_from_ath"] = A["PAXG"]["from_ath"]
+        ctx["gs_ratio"] = A["PAXG"]["price"] / silver["price"] if silver else None
+    if "BRENT" in A:
+        ctx["brent"] = A["BRENT"]["price"]; ctx["brent_chg30"] = A["BRENT"]["chg30"]
+    if rates.get("money"):
+        ctx.update(money=rates["money"], fed=rates["fed"]["val"], cpi=rates["cpi"]["yoy"])
+    lead = I18N.lead("en", parts)
+    notes = I18N.notes("en", ctx)
+    note = notes["crypto"]
     import base64, csv as _csv
     lp = os.path.join(HERE, "logos.json")  # coin icons supplied by the owner, as data URIs
     logos = json.load(open(lp)) if os.path.exists(lp) else {}
@@ -223,13 +363,23 @@ def main():
                      "ma50": [_ma(50, i) for i in range(st, len(dol))], "ma200": [_ma(200, i) for i in range(st, len(dol))]}
     data = {"logos": logos, "hist": HIST, "dollar_series": dollar_series, "dollar_val": dollar_val, "dollar_avg": dollar_avg, "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "data_date": out[0]["date"],
             "fng": fng_now, "fng_word": fng_word(fng_now), "fng_week": fng_week, "dollar_strong": dollar_strong,
-            "lead": lead, "note": note, "assets": out}
+            "lead": lead, "note": note, "notes": notes, "vix": vix, "rates": rates, "metals": metals, "assets": out}
     data["fx"], data["fx_date"] = fx_rates()
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
     import pages as _pg
-    open(os.path.join(HERE, "dist", "index.html"), "w").write(tpl.replace("/*DATA*/null", blob).replace("</body>", _pg.CALC_WIDGET + "\n</body>").replace("<!--TOOLBAR-->", _pg.toolbar("/")))
+    def page_html(d, lang):
+        h = (tpl.replace("/*DATA*/null", json.dumps(d).replace("</", "<\\/")).replace("</body>", _pg.CALC_WIDGET + "\n</body>")
+             .replace("<!--TOOLBAR-->", _pg.toolbar("/")).replace("<!--LANGS-->", I18N.switcher(lang)).replace("</head>", I18N.hreflang() + "\n</head>", 1))
+        if lang != "en":
+            h = h.replace('<a href="/" class="on">Overview</a>', f'<a href="/{lang}/" class="on">Overview</a>', 1)
+        return I18N.static_html(h, lang)
+    data["T"] = {}; data["lang"] = "en"; data["locale"] = "en-GB"; data["colour_words"] = I18N.COLOUR["en"]
+    open(os.path.join(HERE, "dist", "index.html"), "w").write(page_html(data, "en"))
+    for lg in ("es", "fr"):
+        os.makedirs(os.path.join(HERE, "dist", lg), exist_ok=True)
+        open(os.path.join(HERE, "dist", lg, "index.html"), "w").write(page_html(I18N.localize(data, lg, parts, ctx), lg))
     json.dump(data, open(os.path.join(HERE, "dist", "data.json"), "w"), indent=1)
     data["rainbow"] = rainbow_data(PRICES["BTC"])
     data["cmp"] = compare_data(PRICES, drows)  # only for the Compare page (kept out of the homepage)
@@ -243,7 +393,8 @@ def main():
         for f in ("jszip.min.js", "pdf.min.js", "pdf.worker.min.js"):
             if os.path.exists(os.path.join(HERE, "grinder-" + f)):
                 open(os.path.join(HERE, "dist", "grinder", "lib", f), "w").write(open(os.path.join(HERE, "grinder-" + f)).read())
-    urls = "".join(f'<url><loc>https://marketlights.net{u}</loc><lastmod>{out[0]["date"]}</lastmod><changefreq>{"daily" if u in ("/", "/convert/") else "monthly"}</changefreq></url>' for u in extra)
+    extra = list(extra) + ["/es/", "/fr/"]
+    urls = "".join(f'<url><loc>https://marketlights.net{u}</loc><lastmod>{out[0]["date"]}</lastmod><changefreq>{"daily" if u in ("/", "/convert/", "/es/", "/fr/") else "monthly"}</changefreq></url>' for u in extra)
     open(os.path.join(HERE, "dist", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + '</urlset>\n')
     print(note)
     for a in out:

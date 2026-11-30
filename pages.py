@@ -11,12 +11,14 @@ EMAIL = "contact@marketlights.net"
 UPDATED = "26 November 2026"
 
 TOOL_LINKS = [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/compare/", "Compare Markets"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/zakat-calculator/", "Zakat Calculator"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]
-NAV = [("/", "Market Lights"), ("/bitcoin-rainbow-chart/", "Rainbow"), ("/compare/", "Compare"), ("/convert/", "Unit Converter"), ("#calculator", "Calculator"), ("/about/", "About"), ("/contact/", "Contact")]
+import i18n as _I18N
+NAV = [("/", "Overview"), ("/#crypto", "Crypto"), ("/#stocks", "Stocks"), ("/#commodities", "Commodities"), ("/#rates", "Dollar & Rates"), ("/compare/", "Compare"), ("/about/", "About"), ("/contact/", "Contact")]
 
 TOOL_GROUPS = [
-    ("Crypto", "var(--c-btc)", [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/compare/", "Compare Markets"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),
-    ("Gold &amp; Silver", "var(--c-gold)", [("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
-    ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters")]),
+    ("Crypto", "var(--c-btc)", [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),
+    ("Stocks", "#4f8df7", [("/compare/", "Compare Markets: Crypto vs Stocks vs Gold")]),
+    ("Metals", "var(--c-gold)", [("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
+    ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters"), ("#calculator", "Calculator")]),
 ]
 TOOLBAR_CSS = """<style>
 .toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:1px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
@@ -30,7 +32,7 @@ TOOLBAR_CSS = """<style>
 
 def toolbar(path="/"):
     on = lambda h: ' class="on"' if h == path else ""
-    rows = "".join(f'<div class="tgrp" style="--tc:{c}"><span>{n}</span>' + "".join(f'<a href="{h}"{on(h)}>{t}</a>' for h, t in links) + "</div>" for n, c, links in TOOL_GROUPS)
+    rows = "".join(f'<div class="tgrp" style="--tc:{c}"><span>{n}</span>' + "".join(f'<a href="{h}"{on(h)}{" data-opencalc" if h.startswith("#") else ""}>{t}</a>' for h, t in links) + "</div>" for n, c, links in TOOL_GROUPS)
     return TOOLBAR_CSS + f'<nav class="toolbar" aria-label="Free tools">{rows}</nav>'
 
 
@@ -200,7 +202,7 @@ def shell(tpl, title, desc, path, body, script="", data=None):
     head = head[: -len("<style>")]
     if path == "/404":
         head = re.sub(r'<link rel="canonical"[^>]*>', '', head) + '<meta name="robots" content="noindex">\n'
-    nav = "".join(f'<a href="{h}"{" class=\"on\"" if h == path else ""}{" data-opencalc" if h.startswith("#") else ""}>{t}</a>' for h, t in NAV)
+    nav = "".join(f'<a href="{h}"{" class=\"on\"" if h == path else ""}{" data-opencalc" if h.startswith("#") else ""}>{t.replace("&", "&amp;")}</a>' for h, t in NAV)
     blob = "" if data is None else '<script id="data" type="application/json">' + json.dumps(data).replace("</", "<\\/") + "</script>"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -210,7 +212,8 @@ def shell(tpl, title, desc, path, body, script="", data=None):
 <header class="band" style="padding-bottom:0">
   <div class="wrap">
     <div class="top">
-      <a href="/" style="text-decoration:none;color:inherit"><div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights</div></a>
+      <a href="/" style="text-decoration:none;color:inherit"><div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights<sup class="tm">™</sup></div></a>
+      {_I18N.switcher("en")}
       <nav class="topnav" aria-label="Main">{nav}</nav>
     </div>
     {toolbar(path)}
@@ -238,7 +241,7 @@ def footer():
   <div class="wrap">
     <nav class="flinks" aria-label="Footer">{links}</nav>
     <p><strong>Information and education only, not financial advice.</strong> Nothing on this site is an instruction to buy, sell or hold. Make your own decisions and, if needed, speak to a licensed adviser.</p>
-    <p>© MarketLights · {COMPANY}</p>
+    <p>© 2026 MarketLights™ · {COMPANY}. MarketLights™ is a trademark of {COMPANY}.</p>
   </div>
 </footer>"""
 

@@ -23,9 +23,23 @@ for f, url in GET.items():
     subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f), url], check=True)
 
 # Stock indexes and the 10-year US yield for the Compare page (US Federal Reserve FRED). Never fatal.
-for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10"):
+for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF"):
     r = subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f"fred_{sid}.csv"), f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
     print("fred", sid, "ok" if r.returncode == 0 else "FAILED")
+
+# Silver, platinum and palladium spot prices (gold-api.com, free, no key). Never fatal.
+import json
+metals = {}
+for sym in ("XAG", "XPT", "XPD"):
+    try:
+        r = subprocess.run(["curl", "-s", "-m", "30", f"https://api.gold-api.com/price/{sym}"], capture_output=True, text=True)
+        v = float(json.loads(r.stdout)["price"])
+        if v > 0:
+            metals[sym] = v
+    except Exception as e:
+        print("metal", sym, "FAILED", e)
+json.dump(metals, open(os.path.join(DATA, "metals_now.json"), "w"))
+print("metals", metals)
 
 os.environ["BT_DATA"] = DATA + "/"
 sys.path.insert(0, HERE)
