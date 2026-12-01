@@ -28,7 +28,7 @@
    COLOUR white / asphalt night ground, black signal housings, signal red, amber, green
    TYPE Barlow Semi Condensed (road-sign lettering) + Inter
    LAYOUT finding + mood bar on top, signals row full width, then one card per market; phone stacks in that order */
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#111316,#eef0f2);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f6f7f8,#1a1d20);--house:#16181b;--red:#d65a52;--amb:#ffb000;--grn:#4aa874;--off:#2c3035;--flr:#2e9e62;--cel:#e8625b;--flr-bg:light-dark(#e3f5ea,#163a26);--cel-bg:light-dark(#fbe6e5,#45201e);--rose:#d9577a;--up:#c99a2e;--dn:light-dark(#4a63d8,#6680ff);--usd:#85bb65;--ma50:#e573c7;--ma200:light-dark(#555c64,#c9ced4)}
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#111316,#eef0f2);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f6f7f8,#1a1d20);--house:#16181b;--red:#d65a52;--amb:#ffb000;--grn:#4aa874;--off:#2c3035;--flr:#2e9e62;--cel:#e8625b;--flr-bg:light-dark(#e3f5ea,#163a26);--cel-bg:light-dark(#fbe6e5,#45201e);--rose:#d9577a;--up:#34d37a;--dn:light-dark(#d93a3a,#ff5c5c);--usd:#85bb65;--ma50:#e573c7;--ma200:light-dark(#555c64,#c9ced4)}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -403,15 +403,24 @@ footer.band{padding-bottom:90px!important}
 @media(max-width:860px){.ratesgrid{grid-template-columns:minmax(0,1fr)}.rtiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mnote{font-size:15px}.board a{font-size:13px;padding:5px 10px}}
 
-/* Price tile: live price is the big, bright one; daily close goes small underneath */
+/* Price tile: live price on top, daily close below */
 .ptile .k2,.ptile .csmall{display:none}
 .ptile.haslive .k1,.ptile.haslive .cbig{display:none}
 .ptile.haslive .k2{display:inline}.ptile.haslive .csmall{display:block}
 .ptile .nowp{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px!important;margin-top:10px}
 .ptile .nowp[hidden]{display:none!important}
-.ptile .nowv{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.ptile .nowpx{font-size:clamp(30px,3.4vw,42px);font-weight:800;padding:6px 14px;border-radius:12px;background:#ffe066!important;color:#14161a!important;box-shadow:0 0 18px rgba(255,224,102,.45);font-variant-numeric:tabular-nums;line-height:1.1}
-.ptile .nowch{font-size:14px;color:#c9ced4}
+.ptile .nowv{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ptile .nowch{font-size:19px;color:#d6dade}
+.ptile .s,.ptile .s b{font-size:19px!important}.ptile .s .lab{font-size:15px!important}.ptile .nowt{display:block;font-size:15px;color:#9aa0a6;margin-top:2px}
+/* Price capsules: one style everywhere. White number, dark capsule, thick edge in the asset's own colour */
+.ppill,.ptile .nowpx{background:#fff!important;color:#111418!important;border:8px solid var(--cc,#9aa0a6)!important;border-radius:999px!important;padding:4px 16px!important;font:700 24px/1.2 Inter,sans-serif!important;box-shadow:none!important;font-variant-numeric:tabular-nums}
+.sig .pxv b{font-size:16px}.sig .pxv b small{font-size:13px}
+
+/* live first and highlighted; close smaller below */
+.sig:has(.pxrow.live.on) .pxrow:not(.live) .ppill{font-size:18px!important;border-width:6px!important;padding:2px 12px!important;box-shadow:none!important}
+.qtip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #9aa0a6;color:#d6dade;font:700 11px/1 Inter,sans-serif;cursor:help;position:relative;vertical-align:1px;margin-left:3px}
+.qtip:hover::after,.qtip:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:240px;background:#f2f3f5;color:#14161a;font:500 13px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:50;white-space:normal}
+.qtip:focus{outline:none;border-color:#fff}
 
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
