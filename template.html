@@ -27,7 +27,7 @@
    COLOUR white / asphalt night ground, black signal housings, signal red, amber, green
    TYPE Barlow Semi Condensed (road-sign lettering) + Inter
    LAYOUT finding + mood bar on top, signals row full width, then one card per market; phone stacks in that order */
-:root{color-scheme:dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#111316,#eef0f2);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f6f7f8,#1a1d20);--house:#16181b;--red:#d65a52;--amb:#ffb000;--grn:#4aa874;--off:#2c3035;--flr:#2e9e62;--cel:#e8625b;--flr-bg:light-dark(#e3f5ea,#163a26);--cel-bg:light-dark(#fbe6e5,#45201e);--rose:#d9577a;--up:#c99a2e;--dn:light-dark(#4a63d8,#6680ff);--usd:#85bb65;--ma50:#e573c7;--ma200:light-dark(#555c64,#c9ced4)}
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#111316,#eef0f2);--mute:light-dark(#5b6168,#a3a9b0);--line:light-dark(#e3e5e8,#2a2e33);--panel:light-dark(#f6f7f8,#1a1d20);--house:#16181b;--red:#d65a52;--amb:#ffb000;--grn:#4aa874;--off:#2c3035;--flr:#2e9e62;--cel:#e8625b;--flr-bg:light-dark(#e3f5ea,#163a26);--cel-bg:light-dark(#fbe6e5,#45201e);--rose:#d9577a;--up:#34d37a;--dn:light-dark(#d93a3a,#ff5c5c);--usd:#85bb65;--ma50:#e573c7;--ma200:light-dark(#555c64,#c9ced4)}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -402,15 +402,24 @@ footer.band{padding-bottom:90px!important}
 @media(max-width:860px){.ratesgrid{grid-template-columns:minmax(0,1fr)}.rtiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mnote{font-size:15px}.board a{font-size:13px;padding:5px 10px}}
 
-/* Price tile: live price is the big, bright one; daily close goes small underneath */
+/* Price tile: live price on top, daily close below */
 .ptile .k2,.ptile .csmall{display:none}
 .ptile.haslive .k1,.ptile.haslive .cbig{display:none}
 .ptile.haslive .k2{display:inline}.ptile.haslive .csmall{display:block}
 .ptile .nowp{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px!important;margin-top:10px}
 .ptile .nowp[hidden]{display:none!important}
-.ptile .nowv{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.ptile .nowpx{font-size:clamp(30px,3.4vw,42px);font-weight:800;padding:6px 14px;border-radius:12px;background:#ffe066!important;color:#14161a!important;box-shadow:0 0 18px rgba(255,224,102,.45);font-variant-numeric:tabular-nums;line-height:1.1}
-.ptile .nowch{font-size:14px;color:#c9ced4}
+.ptile .nowv{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ptile .nowch{font-size:19px;color:#d6dade}
+.ptile .s,.ptile .s b{font-size:19px!important}.ptile .s .lab{font-size:15px!important}.ptile .nowt{display:block;font-size:15px;color:#9aa0a6;margin-top:2px}
+/* Price capsules: one style everywhere. White number, dark capsule, thick edge in the asset's own colour */
+.ppill,.ptile .nowpx{background:#fff!important;color:#111418!important;border:8px solid var(--cc,#9aa0a6)!important;border-radius:999px!important;padding:4px 16px!important;font:700 24px/1.2 Inter,sans-serif!important;box-shadow:none!important;font-variant-numeric:tabular-nums}
+.sig .pxv b{font-size:16px}.sig .pxv b small{font-size:13px}
+
+/* live first and highlighted; close smaller below */
+.sig:has(.pxrow.live.on) .pxrow:not(.live) .ppill{font-size:18px!important;border-width:6px!important;padding:2px 12px!important;box-shadow:none!important}
+.qtip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #9aa0a6;color:#d6dade;font:700 11px/1 Inter,sans-serif;cursor:help;position:relative;vertical-align:1px;margin-left:3px}
+.qtip:hover::after,.qtip:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:240px;background:#f2f3f5;color:#14161a;font:500 13px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:50;white-space:normal}
+.qtip:focus{outline:none;border-color:#fff}
 </style>
 </head>
 <body>
@@ -509,8 +518,8 @@ footer.band{padding-bottom:90px!important}
       </div>
       </div></div>
       <div class="gcard" style="--gh:linear-gradient(90deg,var(--up),var(--dn),var(--ma50),var(--ma200))"><h4><i><b style="background:var(--up)"></b><b style="background:var(--dn)"></b></i>Trend &amp; Chart Lines</h4><div class="gb">
-        <div class="gr"><span class="sw ln" style="border-color:var(--up)"></span><span><b style="color:var(--up)">Gold: uptrend</b>. Price above its 50-day average. Also the positive sign.</span></div>
-        <div class="gr"><span class="sw ln" style="border-color:var(--dn)"></span><span><b style="color:var(--dn)">Blue: downtrend</b>. Price below its 50-day average. Also the negative sign.</span></div>
+        <div class="gr"><span class="sw ln" style="border-color:var(--up)"></span><span><b style="color:var(--up)">Green: uptrend</b>. Price above its 50-day average. Also the positive sign.</span></div>
+        <div class="gr"><span class="sw ln" style="border-color:var(--dn)"></span><span><b style="color:var(--dn)">Red: downtrend</b>. Price below its 50-day average. Also the negative sign.</span></div>
         <div class="gr"><span class="sw ln" style="border-color:var(--ma50);border-top-style:dotted"></span><span><b style="color:var(--ma50)">Pink dotted: 50-day average</b> (50d). Medium-term trend.</span></div>
         <div class="gr"><span class="sw ln" style="border-color:var(--ma200);border-top-style:dashed"></span><span><b style="color:var(--ma200)">Grey dashed: 200-day average</b> (200d). Long-term trend, the most watched line.</span></div>
       </div>
@@ -657,6 +666,7 @@ document.querySelectorAll('[data-hl]').forEach((root) => {
     const sp = document.createElement('span'); sp.innerHTML = hl(t.nodeValue); t.replaceWith(...sp.childNodes);
   });
 });
+const PCAP = {BTC: '#f7931a', ETH: '#7f9cff', SOL: '#b98aff', PAXG: '#ffd24a', XAG: '#e3e7ee', XPT: '#6fe6d8', XPD: '#ff7ac8', SPX: '#3d7bff', NDQ: '#22c1dc', DJI: '#5ee07a', BRENT: '#ff5a3c', WTI: '#c98a3a', NGAS: '#4fd1ff'};
 const ACOL = {BTC: 'var(--c-btc)', ETH: 'var(--c-eth)', PAXG: 'var(--c-gold)', SOL: 'var(--c-sol)', SPX: 'var(--c-spx)', NDQ: 'var(--c-ndq)', DJI: 'var(--c-dji)', BRENT: 'var(--c-brent)', WTI: 'var(--c-wti)', NGAS: 'var(--c-ngas)', XAG: 'var(--c-xag)', XPT: 'var(--c-xpt)', XPD: 'var(--c-xpd)'};
 // index points are not money: no currency sign, no conversion
 const pts = (v) => Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : v.toLocaleString('en-US', {maximumFractionDigits: 2});
@@ -820,26 +830,26 @@ if (D.vix) {
 }
 
 const sigCard = (a) => `
-  <div class="sig" style="--cc:${ACOL[a.tick]}">
+  <div class="sig" style="--cc:${ACOL[a.tick]};--pc:${PCAP[a.tick]}">
     <div class="nm disp">${coin(a.tick)}<span style="color:${ACOL[a.tick]}">${esc(a.name)}</span></div>${a.unit_note ? `<div class="unitnote">${esc(t(a.unit_note))}</div>` : ''}
     ${signal(a.phase, a.light)}
     ${a.light ? `<div class="ph disp" style="color:${PCOL[a.phase]}">${esc(ACT[a.phase])}</div>
     <div class="act" style="color:${PCOL[a.phase]};font-weight:600">${esc(NAME[a.phase])}</div>` : `<div class="nr"><div class="ph disp">${t('Not rated')}</div><div class="act" style="font-weight:600">${t('Too volatile for a signal')}</div></div>`}
-    <div class="pxrow"><div class="pxl"><span class="lab" style="--lc:#eef0f2">${t('Close')} · ${new Date(a.date + 'T00:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'short', timeZone: 'UTC'})}</span><small>${t('Price the light uses')}</small></div>
-      <div class="pxv"><span class="ppill big" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))}">${MF(a)(a.price)}</span><b style="color:${a.chg7 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg7 < 0 ? '▼' : '▲'} ${Math.abs(a.chg7 * 100).toFixed(1)}% <small>${t('in 7 days')}</small></b></div></div>
     <div class="pxrow live sigl" data-live="${a.tick}" hidden><div class="pxl"><b class="livetag"><i></i>${t('LIVE')}</b><small class="lt">${t('Price right now')}</small></div><div class="pxv">…</div></div>
+    <div class="pxrow"><div class="pxl"><span class="lab" style="--lc:#eef0f2">${t('Close')} · ${new Date(a.date + 'T00:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'short', timeZone: 'UTC'})}</span><small>${t('Price the light uses')} <span class="qtip" tabindex="0" role="note" aria-label="${t('The light is worked out once a day from each day\'s final price (the close), so it does not flicker with every move. The live price changes every few seconds. Crypto days close at midnight UTC; stocks, oil and gas at the US market close.')}" data-tip="${t('The light is worked out once a day from each day\'s final price (the close), so it does not flicker with every move. The live price changes every few seconds. Crypto days close at midnight UTC; stocks, oil and gas at the US market close.')}">?</span></small></div>
+      <div class="pxv"><span class="ppill big" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))}">${MF(a)(a.price)}</span><b style="color:${a.chg7 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg7 < 0 ? '▼' : '▲'} ${Math.abs(a.chg7 * 100).toFixed(1)}% <small>${t('in 7 days')}</small></b></div></div>
   </div>`;
 ['crypto', 'stocks', 'metals', 'energy'].forEach((k) => { const el = document.getElementById('row-' + k); if (el) el.innerHTML = D.assets.filter((a) => a.section === k).map(sigCard).join(''); });
 
 // silver, platinum, palladium: price only (no light yet: we are still collecting their daily history)
 document.getElementById('row-metals').insertAdjacentHTML('beforeend', (D.metals || []).map((m) => `
-  <div class="sig mcard" style="--cc:${ACOL[m.tick]}">
+  <div class="sig mcard" style="--cc:${ACOL[m.tick]};--pc:${PCAP[m.tick]}">
     <div class="nm disp">${coin(m.tick)}<span style="color:${ACOL[m.tick]}">${esc(m.name)}</span></div><div class="unitnote">${t('per troy ounce')}</div>
     ${signal('', false)}
     <div class="nr"><div class="ph disp">${t('Price only')}</div><div class="act" style="font-weight:600">${t('Light once we have enough history')}</div></div>
+    <div class="pxrow live sigl" data-mlive="${m.tick}" hidden><div class="pxl"><b class="livetag"><i></i>${t('LIVE')}</b><small class="lt">${t('Price right now')}</small></div><div class="pxv">…</div></div>
     <div class="pxrow"><div class="pxl"><span class="lab" style="--lc:#eef0f2">${t('Spot')} · ${new Date(m.date + 'T00:00:00Z').toLocaleDateString(LOC, {day: 'numeric', month: 'short', timeZone: 'UTC'})}</span><small>gold-api.com</small></div>
       <div class="pxv"><span class="ppill big" style="background:${ACOL[m.tick]};color:#14161a">${money(m.price)}</span>${m.chg7 != null ? `<b style="color:${m.chg7 < 0 ? 'var(--dn)' : 'var(--up)'}">${m.chg7 < 0 ? '▼' : '▲'} ${Math.abs(m.chg7 * 100).toFixed(1)}% <small>${t('in 7 days')}</small></b>` : ''}</div></div>
-    <div class="pxrow live sigl" data-mlive="${m.tick}" hidden><div class="pxl"><b class="livetag"><i></i>${t('LIVE')}</b><small class="lt">${t('Price right now')}</small></div><div class="pxv">…</div></div>
   </div>`).join(''));
 
 const arrow = (deg) => `<svg viewBox="0 0 30 30" aria-hidden="true"><g transform="rotate(${deg} 15 15)"><path d="M4 15h18M16 8l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
@@ -865,7 +875,7 @@ function tiles(a) {
     <div class="tile ptile" data-ptile="${a.tick}"><div class="k"><span class="k1">${t('Daily Close')}</span><span class="k2">${t('Price right now')}</span></div>
       <div class="live nowp" data-live="${a.tick}" hidden><b class="livetag"><i></i>${t('LIVE')}</b><span class="nowv">…</span></div>
       <div class="v cbig"><span class="ppill" style="background:${posCol(posOf(a))};color:${posInk(posOf(a))};${money(a.price).length > 9 ? 'font-size:.72em' : ''}">${money(a.price)}</span></div>
-      <div class="s sec csmall"><span class="lab">${t('Daily Close')}</span> <b>${money(a.price)}</b></div>
+      <div class="s sec csmall"><span class="lab">${t('Daily Close')}</span> <b>${money(a.price)}</b> <span class="qtip" tabindex="0" role="note" aria-label="${t('The light is worked out once a day from each day\'s final price (the close), so it does not flicker with every move. The live price changes every few seconds. Crypto days close at midnight UTC; stocks, oil and gas at the US market close.')}" data-tip="${t('The light is worked out once a day from each day\'s final price (the close), so it does not flicker with every move. The live price changes every few seconds. Crypto days close at midnight UTC; stocks, oil and gas at the US market close.')}">?</span></div>
       <div class="s sec"><span class="lab">${t('30 days')}</span> <b style="color:${a.chg30 < 0 ? 'var(--dn)' : 'var(--up)'}">${a.chg30 < 0 ? '▼' : '▲'} ${Math.abs(a.chg30 * 100).toFixed(1)}%</b></div></div>
     <div class="tile"><div class="k">${t('Trend')}${info('trend')}</div><div class="v" style="font-size:clamp(20px,2.2vw,28px);white-space:nowrap;color:${tk === 'u' ? 'var(--up)' : tk === 'd' ? 'var(--dn)' : 'inherit'}">${arrow(deg)}${esc(tr)}</div>
       <div class="s sec" style="text-transform:uppercase;font-weight:700;letter-spacing:.03em">${hl(a.trend.includes('(') ? a.trend.split('(')[1].replace(')', '') : '')}</div></div>
@@ -905,7 +915,7 @@ const cardHTML = (a, i) => {
   const watch = `<div class="wl"><em class="p">${t('Positive sign')}</em><span>${r1 ? `${hl(t('a daily close above resistance R1 at'))} <b>${money(r1)}</b>` : hl(t('price is near recent highs; no resistance above'))}</span></div>` +
     `<div class="wl"><em class="n">${t('Negative sign')}</em><span>${s1 ? `${hl(t('a daily close below support S1 at'))} <b>${money(s1)}</b>` : hl(t('no support below in the last six months'))}</span></div>`;
   return `
-  <article class="card" id="${esc(a.tick.toLowerCase())}" style="--cc:${ACOL[a.tick]}">
+  <article class="card" id="${esc(a.tick.toLowerCase())}" style="--cc:${ACOL[a.tick]};--pc:${PCAP[a.tick]}">
     <header class="chead">${coin(a.tick)}<h2 class="disp nm" style="color:${ACOL[a.tick]}">${esc(a.name)}</h2>${badge}</header>
     ${a.source === 'fred' ? `<p class="goldsrc" style="border-left-color:${ACOL[a.tick]}">${t('Prices in {u}').replace('{u}', esc(t(a.unit_note)))}${a.unit === 'pts' ? t(' (not money: no currency conversion)') : ''}${t(". Daily closes from the Federal Reserve's FRED, usually one trading day behind; no live price.")}</p>` : ''}
     ${a.source === 'metal' ? `<p class="goldsrc" style="border-left-color:${ACOL[a.tick]}">${t('Spot price per troy ounce. History: daily closes from Stooq; today\'s price from gold-api.com, refreshed every minute.')}</p>` : ''}
@@ -1091,7 +1101,7 @@ async function liveTick() {
       els.forEach((el) => { el.hidden = false; el.classList.add('on');
         if (el.classList.contains('sigl')) { el.querySelector('.pxv').innerHTML = `<span class="ppill big" style="background:${posCol(k)};color:${posInk(k)}">${esc(money(p))}</span><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}% <small>${t(lab)}</small></b>`; el.querySelector('.lt').textContent = t('Price right now') + ' · ' + hm; return; }
         const pt = el.closest('.ptile'); if (pt) pt.classList.add('haslive');
-        el.querySelector('.nowv').innerHTML = `<span class="ppill nowpx">${esc(money(p))}</span><span class="nowch"><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}%</b> ${t(lab)} · ${hm}</span>`; });
+        el.querySelector('.nowv').innerHTML = `<span class="ppill nowpx">${esc(money(p))}</span><span class="nowch"><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}%</b> ${t(lab)}<span class="nowt">${hm}</span></span>`; });
     } catch (e) {
       els.forEach((el) => { el.classList.remove('on'); el.hidden = true; const pt = el.closest('.ptile'); if (pt) pt.classList.remove('haslive'); });  // no live feed: hide the line rather than show a dead one
     }
@@ -1106,7 +1116,7 @@ async function metalTick() {
       const r = await fetch('https://api.gold-api.com/price/' + m.tick, {cache: 'no-store'}); if (!r.ok) throw 0;
       const p = +(await r.json()).price; if (!(p > 0)) throw 0;
       const ch = p / m.price - 1; el.hidden = false; el.classList.add('on');
-      el.querySelector('.pxv').innerHTML = `<span class="ppill big" style="background:${ACOL[m.tick]};color:#14161a">${esc(money(p))}</span><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}% <small>${t('vs spot above')}</small></b>`;
+      el.querySelector('.pxv').innerHTML = `<span class="ppill big" style="background:${ACOL[m.tick]};color:#14161a">${esc(money(p))}</span><b style="color:${ch < 0 ? 'var(--dn)' : 'var(--up)'}">${ch < 0 ? '▼' : '▲'} ${Math.abs(ch * 100).toFixed(1)}% <small>${t('vs spot below')}</small></b>`;
       el.querySelector('.lt').textContent = t('Price right now') + ' · ' + hm;
     } catch (e) { el.hidden = true; }
   }));
