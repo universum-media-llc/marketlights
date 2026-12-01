@@ -428,6 +428,27 @@ footer.band{padding-bottom:90px!important}
 #row-metals .sig:nth-child(3){--mg:linear-gradient(135deg,#f2fbff,#8fc0d8 30%,#2f6177 55%,#d8eef7 80%,#5d8ea5)}
 #row-metals .sig:nth-child(4){--mg:linear-gradient(135deg,#fbf6ff,#c7a6f2 30%,#5e3d8f 55%,#eadcfd 80%,#9472c4)}
 
+/* Debt & Bonds */
+.debtgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media(max-width:760px){.debtgrid{grid-template-columns:minmax(0,1fr)}}
+.dtile{border:1px solid color-mix(in srgb,#ff7a59 35%,var(--line));border-radius:14px;padding:16px;background:var(--panel)}
+.dtile .k{font:700 13px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef0f2}
+.dtile .dbig{font:800 38px/1.1 Inter,sans-serif;margin:10px 0 8px;color:#fff}
+.dtile .s{font-size:14.5px;color:#c9ced4;line-height:1.45}
+.dgauge{position:relative;height:12px;border-radius:6px;background:#2a2e33;margin:6px 0 4px}
+.dgauge span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#4cc38a,#e3bb72 55%,#ff5c5c)}
+.dgauge b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ff5c5c}
+.dends{display:flex;justify-content:space-between;font-size:11.5px;color:#8a929c;margin-bottom:8px}
+.dlight{display:flex;align-items:center;gap:14px}.dlight .dbig{font-size:32px}
+.dlight .tlmini{display:inline-flex;flex-direction:column;gap:5px;background:#0a0b0c;border:3px solid #3a3f45;border-radius:12px;padding:6px}
+.dlight .tlmini i{display:block;width:18px;height:18px;border-radius:50%;background:var(--off,#2a2e33)}
+.dlight .tlmini i.on{background:var(--lc);box-shadow:0 0 10px var(--lc)}
+
+.board a{border-width:2px!important}
+.board .bd{display:inline-flex;align-items:center;gap:4px;font:600 12.5px Inter,sans-serif;color:#d6dade;margin-right:4px}
+.board .dots{gap:8px!important}
+.boardleg{font-size:13.5px;line-height:1.5;color:#a3a9b0;margin:10px 0 0;max-width:980px}.boardleg b{color:#e3e6ea}
+
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
 .topnav a:hover{border-color:var(--amb)}
