@@ -546,7 +546,7 @@ if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.tagName))return;
 for(var c=root.firstChild;c;c=c.nextSibling)walk(c)}
 var busy=false;new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)});busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});
 walk(document.body)})();</script>
-<script id="data" type="application/json">{"fx": {"EUR": 0.9106638739641197, "GBP": 0.7631257631257631, "AUD": 1.5062509414068384, "THB": 33.93, "JPY": 158.76, "KRW": 1342.41, "CNY": 6.677, "INR": 92.67, "BRL": 5.9488, "MXN": 19.038, "CAD": 1.4323, "CHF": 0.8394, "SGD": 1.2893}, "fx_date": "2026-11-20", "gold_close": 3677.64311630952, "gold_date": "2026-11-29"}</script>
+<script id="data" type="application/json">{"fx": {"EUR": 0.9179364787956674, "GBP": 0.7678722260615833, "AUD": 1.5103458692040477, "THB": 33.96, "JPY": 159.28, "KRW": 1343.12, "CNY": 6.6643, "INR": 92.91, "BRL": 5.9847, "MXN": 19.155, "CAD": 1.4367, "CHF": 0.8426, "SGD": 1.292}, "fx_date": "2026-11-23", "gold_close": 3615.62686202369, "gold_date": "2026-11-30"}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
