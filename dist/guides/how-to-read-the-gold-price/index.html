@@ -412,14 +412,20 @@ footer.band{padding-bottom:90px!important}
 .ptile .nowch{font-size:19px;color:#d6dade}
 .ptile .s,.ptile .s b{font-size:19px!important}.ptile .s .lab{font-size:15px!important}.ptile .nowt{display:block;font-size:15px;color:#9aa0a6;margin-top:2px}
 /* Price capsules: one style everywhere. White number, dark capsule, thick edge in the asset's own colour */
-.ppill,.ptile .nowpx{background:#fff!important;color:#111418!important;border:8px solid var(--cc,#9aa0a6)!important;border-radius:999px!important;padding:4px 16px!important;font:700 24px/1.2 Inter,sans-serif!important;box-shadow:none!important;font-variant-numeric:tabular-nums}
+.ppill,.ptile .nowpx{background:#fff!important;color:#111418!important;border:6px solid var(--cc,#9aa0a6)!important;border-radius:999px!important;padding:3px 14px!important;font:700 20px/1.2 Inter,sans-serif!important;box-shadow:none!important;font-variant-numeric:tabular-nums}
 .sig .pxv b{font-size:16px}.sig .pxv b small{font-size:13px}
 
 /* live first and highlighted; close smaller below */
-.sig:has(.pxrow.live.on) .pxrow:not(.live) .ppill{font-size:18px!important;border-width:6px!important;padding:2px 12px!important;box-shadow:none!important}
+.sig:has(.pxrow.live.on) .pxrow:not(.live) .ppill{font-size:17px!important;border-width:5px!important;padding:2px 12px!important;box-shadow:none!important}
 .qtip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #9aa0a6;color:#d6dade;font:700 11px/1 Inter,sans-serif;cursor:help;position:relative;vertical-align:1px;margin-left:3px}
 .qtip:hover::after,.qtip:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:240px;background:#f2f3f5;color:#14161a;font:500 13px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:50;white-space:normal}
 .qtip:focus{outline:none;border-color:#fff}
+/* metals: polished-metal edges */
+#row-metals .sig .ppill,#paxg .ppill{border-color:transparent!important;background:linear-gradient(#fff,#fff) padding-box,var(--mg) border-box!important}
+#row-metals .sig:nth-child(1),#paxg{--mg:linear-gradient(135deg,#fff3b0,#e0b93a 30%,#8a6a12 55%,#f5d76e 80%,#b8901f)}
+#row-metals .sig:nth-child(2){--mg:linear-gradient(135deg,#ffffff,#b8c0cc 30%,#59616d 55%,#eef1f5 80%,#8d95a1)}
+#row-metals .sig:nth-child(3){--mg:linear-gradient(135deg,#f2fbff,#8fc0d8 30%,#2f6177 55%,#d8eef7 80%,#5d8ea5)}
+#row-metals .sig:nth-child(4){--mg:linear-gradient(135deg,#fbf6ff,#c7a6f2 30%,#5e3d8f 55%,#eadcfd 80%,#9472c4)}
 
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
