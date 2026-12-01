@@ -426,6 +426,27 @@ footer.band{padding-bottom:90px!important}
 #row-metals .sig:nth-child(2){--mg:linear-gradient(135deg,#ffffff,#b8c0cc 30%,#59616d 55%,#eef1f5 80%,#8d95a1)}
 #row-metals .sig:nth-child(3){--mg:linear-gradient(135deg,#f2fbff,#8fc0d8 30%,#2f6177 55%,#d8eef7 80%,#5d8ea5)}
 #row-metals .sig:nth-child(4){--mg:linear-gradient(135deg,#fbf6ff,#c7a6f2 30%,#5e3d8f 55%,#eadcfd 80%,#9472c4)}
+
+/* Debt & Bonds */
+.debtgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+@media(max-width:760px){.debtgrid{grid-template-columns:minmax(0,1fr)}}
+.dtile{border:1px solid color-mix(in srgb,#ff7a59 35%,var(--line));border-radius:14px;padding:16px;background:var(--panel)}
+.dtile .k{font:700 13px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef0f2}
+.dtile .dbig{font:800 38px/1.1 Inter,sans-serif;margin:10px 0 8px;color:#fff}
+.dtile .s{font-size:14.5px;color:#c9ced4;line-height:1.45}
+.dgauge{position:relative;height:12px;border-radius:6px;background:#2a2e33;margin:6px 0 4px}
+.dgauge span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#4cc38a,#e3bb72 55%,#ff5c5c)}
+.dgauge b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ff5c5c}
+.dends{display:flex;justify-content:space-between;font-size:11.5px;color:#8a929c;margin-bottom:8px}
+.dlight{display:flex;align-items:center;gap:14px}.dlight .dbig{font-size:32px}
+.dlight .tlmini{display:inline-flex;flex-direction:column;gap:5px;background:#0a0b0c;border:3px solid #3a3f45;border-radius:12px;padding:6px}
+.dlight .tlmini i{display:block;width:18px;height:18px;border-radius:50%;background:var(--off,#2a2e33)}
+.dlight .tlmini i.on{background:var(--lc);box-shadow:0 0 10px var(--lc)}
+
+.board a{border-width:2px!important}
+.board .bd{display:inline-flex;align-items:center;gap:4px;font:600 12.5px Inter,sans-serif;color:#d6dade;margin-right:4px}
+.board .dots{gap:8px!important}
+.boardleg{font-size:13.5px;line-height:1.5;color:#a3a9b0;margin:10px 0 0;max-width:980px}.boardleg b{color:#e3e6ea}
 </style>
 </head>
 <body>
@@ -499,6 +520,11 @@ footer.band{padding-bottom:90px!important}
         <div class="rtiles" id="rtiles"></div>
       </div>
       <div class="box cotbox" id="liqbox" hidden><div class="bh" id="liq-h"></div><p class="cotlead" id="liq-note"></p><div id="liq-chart"></div><p class="cotsrc" id="liq-src"></p></div>
+    </div>
+    <div class="msec" id="debt" hidden>
+      <div class="mhead"><h2 class="disp mtitle" style="--mc:#ff7a59" id="debt-title"></h2><p class="mnote" id="note-debt"></p></div>
+      <div class="debtgrid" id="debt-tiles"></div>
+      <div class="box cotbox" id="debtbox"><div class="bh" id="debt-h"></div><div id="debt-chart"></div><p class="cotsrc" id="debt-src"></p></div>
     </div>
   </div>
 </section>
@@ -682,11 +708,16 @@ const MF = (a) => a.unit === 'pts' ? pts : money;
   document.getElementById('lead').innerHTML = esc(D.lead).replace(new RegExp('(?<![\\p{L}])(' + Object.values(CW).join('|') + ')(?![\\p{L}])', 'gu'), (w) => `<span style="color:${CC[inv[w]]}">${w.toUpperCase()}</span>`); }
 Object.entries(D.notes || {}).forEach(([k, t]) => { const el = document.getElementById('note-' + k); if (el) el.innerHTML = hl(moneyText(t)); });
 { const SEC = [['crypto', 'Crypto'], ['stocks', 'Stocks'], ['metals', 'Metals', 'commodities'], ['energy', 'Energy', 'commodities']];
-  const dot = (a) => `<i title="${esc(a.name)}: ${esc(a.light ? NAME[a.phase] : t('not rated'))}" style="background:${a.light ? PCOL[a.phase] : 'var(--off)'};color:${a.light ? PCOL[a.phase] : 'transparent'}"></i>`;
+  const SHORT = {BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', PAXG: t('Gold'), XAG: t('Silver'), XPT: t('Platinum'), XPD: t('Palladium'), SPX: 'S&P', NDQ: 'Nasdaq', DJI: 'Dow', BRENT: 'Brent', WTI: 'WTI', NGAS: t('Gas')};
+  const dot = (a) => `<span class="bd" title="${esc(a.name)}: ${esc(a.light ? NAME[a.phase] : t('not rated'))}"><i style="background:${a.light ? PCOL[a.phase] : 'var(--off)'};color:${a.light ? PCOL[a.phase] : 'transparent'}"></i>${esc(SHORT[a.tick] || a.name)}</span>`;
   let h = SEC.map(([k, lab, anc]) => { const as = D.assets.filter((a) => a.section === k); return as.length ? `<a href="#${anc || k}"><b>${t(lab)}</b><span class="dots">${as.map(dot).join('')}</span></a>` : ''; }).join('');
-  if (D.rates && D.rates.money) h += `<a href="#rates"><b>${t('Money')}</b>${esc(t(D.rates.money))}</a>`;
+  const RW = {cheap: T.rates_low || 'low', neutral: T.rates_normal || 'normal', expensive: T.rates_high || 'high'};
+  if (D.rates && D.rates.money) h += `<a href="#rates"><b>${t('Interest rates')}</b>${esc(RW[D.rates.money] || t(D.rates.money))}</a>`;
   h += `<a href="#rates"><b>${t('US dollar')}</b>${t(D.dollar_strong ? 'strong' : 'weak')}</a>`;
-  document.getElementById('board').innerHTML = h; }
+  document.getElementById('board').innerHTML = h;
+  const leg = document.createElement('p'); leg.className = 'boardleg'; leg.id = 'boardleg';
+  leg.innerHTML = t('<b>Dots</b> = each market\'s light (green good, amber caution, red danger). <b>Interest rates</b> = the US central bank rate minus inflation: low means cheap borrowing, high means expensive. <b>US dollar</b> = above or below its 200-day average; a strong dollar usually weighs on crypto and gold. <b>Liquidity</b> = money flowing into markets. <b>Bonds</b> = whether the bond market is worried about US debt.');
+  document.getElementById('board').after(leg); }
 {
   const sel = document.getElementById('cur');
   sel.innerHTML = CURS.filter(([c]) => FX.rates[c]).map(([c, n]) => `<option value="${c}"${c === FX.code ? ' selected' : ''}>${c} · ${n}</option>`).join('');
@@ -723,9 +754,10 @@ function panelChart(box, chartEl, o) {
     const X = (i) => 48 + i * (W - 62) / Math.max(1, L);
     let y = y0, svg = '', geo = [];
     o.panels.forEach((p) => {
-      const v = p.v.slice(from), f = p.log ? Math.log : (x) => x;
-      const good = v.filter((x) => x != null && isFinite(x));
+      const v = p.v.slice(from), v2 = p.v2 ? p.v2.slice(from) : null, f = p.log ? Math.log : (x) => x;
+      const good = v.concat(v2 || []).filter((x) => x != null && isFinite(x));
       let lo = Math.min(...good.map(f)), hi = Math.max(...good.map(f));
+      if (p.ref != null) { lo = Math.min(lo, f(p.ref)); hi = Math.max(hi, f(p.ref)); }
       if (p.bars) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
       const py = y, Y = (x) => py + PH - (f(x) - lo) / ((hi - lo) || 1) * PH;
       svg += `<text x="0" y="${y - 7}" fill="${p.color}" font-size="12.5" font-weight="700">${esc(p.label)}</text>`;
@@ -738,15 +770,18 @@ function panelChart(box, chartEl, o) {
         let path = '', pen = false;
         v.forEach((x, i) => { if (x == null) { pen = false; return; } path += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); pen = true; });
         svg += `<path d="${path}" fill="none" stroke="${p.color}" stroke-width="2"/>`;
+        if (v2) { let p2 = '', pn = false; v2.forEach((x, i) => { if (x == null) { pn = false; return; } p2 += (pn ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); pn = true; });
+          svg += `<path d="${p2}" fill="none" stroke="${p.color2}" stroke-width="2" stroke-dasharray="5 3"/>`; }
+        if (p.ref != null) svg += `<line x1="48" x2="${W - 10}" y1="${Y(p.ref)}" y2="${Y(p.ref)}" stroke="#ff5c5c" stroke-dasharray="4 4" opacity=".8"/><text x="${W - 12}" y="${Y(p.ref) - 4}" text-anchor="end" fill="#ff5c5c" font-size="11">${esc(p.refLabel || '')}</text>`;
         const lastI = v.map((x, i) => x == null ? -1 : i).filter((i) => i >= 0).pop();
         if (lastI != null) svg += `<circle cx="${X(lastI)}" cy="${Y(v[lastI])}" r="3.5" fill="${p.color}"/>`;
       }
-      geo.push({p, v, Y});
+      geo.push({p, v, v2, Y});
       y += PH + GAP;
     });
     const bottom = y - GAP;
-    const yr = (i) => d[i].slice(0, 4);
-    let ticks = d.map((_, i) => i && yr(i) !== yr(i - 1) ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${bottom}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${bottom + 15}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
+    const yr = (i) => d[i].slice(0, 4), nY = (+yr(L)) - (+yr(0)), ystep = nY > 40 ? 10 : nY > 20 ? 5 : nY > 10 ? 2 : 1;
+    let ticks = d.map((_, i) => i && yr(i) !== yr(i - 1) && (+yr(i)) % ystep === 0 ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${bottom}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${bottom + 15}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
     chartEl.innerHTML = `<div class="chwrap"><svg viewBox="0 0 ${W} ${bottom + 22}" role="img">${ticks}${svg}<line class="hx" x1="0" x2="0" y1="${y0 - 4}" y2="${bottom}" stroke="rgba(255,255,255,.55)" stroke-dasharray="3 3" visibility="hidden"/>${geo.map((g, k) => `<circle class="hd${k}" r="4.5" fill="${g.p.color}" stroke="#121416" stroke-width="2" visibility="hidden"/>`).join('')}</svg><div class="tip" hidden></div><p class="chhint">${esc(t('Move the mouse or your finger over the chart to read the values.'))}</p></div>`;
     const sv = chartEl.querySelector('svg'), tip = chartEl.querySelector('.tip'), hx = sv.querySelector('.hx');
     const show = (cx) => {
@@ -757,7 +792,8 @@ function panelChart(box, chartEl, o) {
       geo.forEach((g, k) => { const c = sv.querySelector('.hd' + k), v = g.v[i];
         if (v == null) { c.setAttribute('visibility', 'hidden'); return; }
         if (!g.p.bars) { c.setAttribute('cx', X(i)); c.setAttribute('cy', g.Y(v)); c.setAttribute('visibility', 'visible'); } else c.setAttribute('visibility', 'hidden');
-        rows += `<div><i style="background:${g.p.color}"></i>${esc(g.p.short || g.p.label)}: <b>${esc(g.p.fmt(v))}</b></div>`; });
+        rows += `<div><i style="background:${g.p.color}"></i>${esc(g.p.short || g.p.label)}: <b>${esc(g.p.fmt(v))}</b></div>`;
+        if (g.v2 && g.v2[i] != null) rows += `<div><i style="background:${g.p.color2}"></i>${esc(g.p.short2)}: <b>${esc(g.p.fmt(g.v2[i]))}</b></div>`; });
       tip.innerHTML = `<div class="tipd">${esc(day(d[i]))}</div>` + rows; tip.hidden = false;
       const left = X(i) / W * r.width; tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, left + (left > r.width / 2 ? -tip.offsetWidth - 12 : 12))) + 'px';
     };
@@ -813,6 +849,36 @@ if (D.liq && D.liq.d && D.liq.d.length > 30) {
   if (Array.isArray(Q.m) && Q.m.filter((v) => v != null).length > 10) panels.push({label: t('US money supply M2 (trillion $)'), short: 'M2', color: '#4cc38a', v: Q.m, fmt: tr});
   panelChart(box, document.getElementById('liq-chart'), {d: Q.d, ranges: [[t('1 year'), 52], [t('3 years'), 156], [t('All'), 0]], panels});
   const chip = document.createElement('a'); chip.href = '#liqbox'; chip.innerHTML = `<b>${esc(t('Liquidity'))}</b>${esc(dir)}`;
+  document.getElementById('board').appendChild(chip);
+}
+if (D.debt && D.debt.now) {
+  const B = D.debt, N = B.now, sec = document.getElementById('debt'); sec.hidden = false;
+  const qq = (d) => 'Q' + (Math.floor((+d.slice(5, 7) - 1) / 3) + 1) + ' ' + d.slice(0, 4);
+  const word = {g: t('Calm'), a: t('Watch'), r: t('Worried')}[N.light], lcol = {g: 'var(--grn)', a: 'var(--amb)', r: 'var(--red)'}[N.light];
+  const gapAbs = Math.abs(N.gap).toFixed(1);
+  const TIPB = t('If investors feared the US debt, they would demand a 10-year yield above the economy\'s growth plus inflation. Yield more than 0.5 points below = calm; within 0.5 points = watch; more than 0.5 points above = worried.');
+  const qtip = (x) => `<span class="qtip" tabindex="0" role="note" aria-label="${esc(x)}" data-tip="${esc(x)}">?</span>`;
+  document.getElementById('debt-title').textContent = t('Debt & Bonds');
+  document.getElementById('note-debt').innerHTML = t(N.gap < 0 ? 'US debt is {dg}% of the economy. The bond market is {w}: the 10-year yield is {gap} points below growth plus inflation.' : 'US debt is {dg}% of the economy. The bond market is {w}: the 10-year yield is {gap} points above growth plus inflation.')
+    .replace('{dg}', '<b>' + N.dg.toFixed(0) + '</b>').replace('{w}', `<b style="color:${lcol}">${esc(word.toLowerCase())}</b>`).replace('{gap}', '<b>' + gapAbs + '</b>');
+  const pos = Math.min(100, N.dg / 150 * 100);
+  const lamps = ['r', 'a', 'g'].map((k) => `<i class="${k === N.light ? 'on' : ''}" style="--lc:${{g: 'var(--grn)', a: 'var(--amb)', r: 'var(--red)'}[k]}"></i>`).join('');
+  document.getElementById('debt-tiles').innerHTML = `
+    <div class="dtile"><div class="k">${t('US debt vs the economy')}</div><div class="dbig">${N.dg.toFixed(0)}%</div>
+      <div class="dgauge"><span style="width:${pos}%"></span><b style="left:${100 / 150 * 100}%"></b></div><div class="dends"><span>0%</span><span style="color:#ff5c5c">100%</span><span>150%</span></div>
+      <div class="s">${t('Debt: {v} trillion dollars ({q}). Above 100% is what many economists call the danger zone.').replace('{v}', '<b>' + N.debt.toFixed(1) + '</b>').replace('{q}', qq(N.dgq))}</div></div>
+    <div class="dtile"><div class="k">${t('Bond market worry')} ${qtip(TIPB)}</div><div class="dlight"><span class="tlmini">${lamps}</span><span class="dbig" style="color:${lcol}">${esc(word)}</span></div>
+      <div class="s">${t('10-year yield {y}% vs economy growth + inflation {g}%.').replace('{y}', '<b>' + N.y10.toFixed(2) + '</b>').replace('{g}', '<b>' + N.g.toFixed(1) + '</b>')}</div></div>
+    <div class="dtile"><div class="k">${t('Interest bill')}</div><div class="dbig">${Math.round(N.int)}¢</div>
+      <div class="s">${t('{c} cents of every dollar the US government takes in go to interest ({q}).').replace('{c}', '<b>' + Math.round(N.int) + '</b>').replace('{q}', qq(N.intq))}</div></div>`;
+  document.getElementById('debt-h').textContent = t('US debt and bonds since 1970');
+  document.getElementById('debt-src').textContent = t('Source: US Federal Reserve (FRED): federal debt to GDP, nominal GDP, 10-year Treasury yield, federal interest payments and receipts. Quarterly; the latest figures are one to two quarters behind. Not financial advice.');
+  const pc1 = (v) => v.toFixed(1) + '%';
+  panelChart(document.getElementById('debtbox'), document.getElementById('debt-chart'), {d: B.q, ranges: [[t('10 years'), 40], [t('30 years'), 120], [t('All'), 0]], panels: [
+    {label: t('Debt as % of the economy (GDP)'), short: t('Debt/GDP'), color: '#ff7a59', v: B.dg, fmt: pc1, ref: 100, refLabel: '100%'},
+    {label: t('10-year yield (solid) vs growth + inflation (dashed)'), short: t('10-year yield'), short2: t('Growth + inflation'), color: '#5aa9ff', color2: '#4cc38a', v: B.y, v2: B.g, fmt: pc1},
+    {label: t('Interest as % of government income'), short: t('Interest'), color: '#e8c45a', v: B.i, fmt: pc1}]});
+  const chip = document.createElement('a'); chip.href = '#debt'; chip.innerHTML = `<b>${esc(t('Bonds'))}</b>${esc(word.toLowerCase())}`;
   document.getElementById('board').appendChild(chip);
 }
 if (D.vix) {
