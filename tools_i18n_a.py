@@ -125,6 +125,7 @@ TR = [
 ("Does this include fees?", "¿Incluye comisiones?", "Les frais sont-ils inclus ?"),
 ("Does this include tax?", "¿Incluye impuestos?", "Les impôts sont-ils inclus ?"),
 ("Dollar &amp; Rates", "Dólar y tipos", "Dollar et taux"),
+("Debt &amp; Recession", "Deuda y recesión", "Dette et récession"),
 ("Dollar-Cost Averaging (DCA) Calculator", "Calculadora de inversión periódica (DCA)", "Calculateur d'investissement programmé (DCA)"),
 ("Downtrend (below both averages)", "Tendencia bajista (por debajo de ambas medias)", "Tendance baissière (sous les deux moyennes)"),
 ("Uptrend (above both averages)", "Tendencia alcista (por encima de ambas medias)", "Tendance haussière (au-dessus des deux moyennes)"),

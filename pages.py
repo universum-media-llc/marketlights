@@ -12,7 +12,7 @@ UPDATED = "26 November 2026"
 
 TOOL_LINKS = [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/compare/", "Compare Markets"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/zakat-calculator/", "Zakat Calculator"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]
 import i18n as _I18N
-NAV = [("/", "Overview"), ("/#crypto", "Crypto"), ("/#stocks", "Stocks"), ("/#commodities", "Commodities"), ("/#rates", "Dollar & Rates"), ("/compare/", "Compare"), ("/guides/", "Guides"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/", "Overview"), ("/#crypto", "Crypto"), ("/#stocks", "Stocks"), ("/#commodities", "Commodities"), ("/#rates", "Dollar & Rates"), ("/#debt", "Debt & Recession"), ("/compare/", "Compare"), ("/guides/", "Guides"), ("/about/", "About"), ("/contact/", "Contact")]
 
 TOOL_GROUPS = [
     ("Crypto", "var(--c-btc)", [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),

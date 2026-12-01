@@ -322,6 +322,49 @@ def recession_data():
     return out
 
 
+def realrate_data(gold):
+    """What moves gold: the 10-year real interest rate (TIPS yield, DFII10) and expected inflation (T10YIE),
+    weekly for two years, with the gold price that week."""
+    try:
+        rr = load_fred_any("DFII10", "2023-06-01"); be = load_fred_any("T10YIE", "2023-06-01")
+    except Exception:
+        return None
+    import bisect, datetime as _dt
+    rk, bk, gk = sorted(rr), sorted(be), sorted(gold)
+    end = _dt.date.fromisoformat(rk[-1]); out = {"d": [], "r": [], "p": [], "b": []}
+    for w in range(104, -1, -1):
+        d = (end - _dt.timedelta(days=7 * w)).isoformat()
+        i, j, k = bisect.bisect_right(rk, d) - 1, bisect.bisect_right(bk, d) - 1, bisect.bisect_right(gk, d) - 1
+        if i < 0 or k < 0:
+            continue
+        out["d"].append(d); out["r"].append(round(rr[rk[i]], 2)); out["p"].append(round(gold[gk[k]]))
+        out["b"].append(round(be[bk[j]], 2) if j >= 0 else None)
+    if len(out["d"]) < 30:
+        return None
+    ago = rk[bisect.bisect_right(rk, (end - _dt.timedelta(days=91)).isoformat()) - 1]
+    out["now"] = {"r": rr[rk[-1]], "rd": rk[-1], "r3": rr[ago], "b": be[bk[-1]], "bd": bk[-1]}
+    return out
+
+
+def fx_data():
+    """Euro, yen and peso against the US dollar (FRED, daily noon rates), one year, plus 30-day change."""
+    out = {}
+    for code, sid, inv in (("EUR", "DEXUSEU", False), ("JPY", "DEXJPUS", True), ("MXN", "DEXMXUS", True)):
+        try:
+            x = load_fred(sid, "2024-06-01")
+        except Exception:
+            continue
+        ks = sorted(x)[-260:]
+        if len(ks) < 40:
+            continue
+        v = [x[k] for k in ks]
+        # value of one unit of the currency in US dollars goes up when the currency strengthens
+        strength = [(1 / y if inv else y) for y in v]
+        out[code] = {"d": ks[::5] + ([ks[-1]] if (len(ks) - 1) % 5 else []), "v": [round(y, 4) for y in (v[::5] + ([v[-1]] if (len(ks) - 1) % 5 else []))],
+                     "now": v[-1], "date": ks[-1], "inv": inv, "chg30": strength[-1] / strength[-22] - 1}
+    return out or None
+
+
 def rainbow_data(price):
     """Power-law fit of Bitcoin's whole daily history: log10(price) = a*log10(days since 3 Jan 2009) + b."""
     import math
@@ -549,6 +592,8 @@ def main():
     data["liq"] = liquidity_data(PRICES["BTC"]) if "BTC" in PRICES else None
     data["debt"] = debt_data()
     data["rec"] = recession_data()
+    data["rr"] = realrate_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
+    data["fx"] = fx_data()
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)

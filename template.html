@@ -501,6 +501,10 @@ footer.band{padding-bottom:90px!important}
 
 .msub{font:800 21px/1.2 Inter,sans-serif!important;letter-spacing:.08em!important;color:#f2f3f5!important}
 .goldsrc{font-size:16px!important;color:#dfe3e7!important;line-height:1.5}
+
+.fxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 16px}
+@media(max-width:860px){.fxgrid{grid-template-columns:minmax(0,1fr)}}
+#fxwrap .msub{margin-top:22px}
 </style>
 </head>
 <body>
@@ -509,7 +513,7 @@ footer.band{padding-bottom:90px!important}
     <div class="top">
       <div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights<sup class="tm">™</sup></div>
       <!--LANGS-->
-      <nav class="topnav" aria-label="Main"><a href="/" class="on">Overview</a><a href="#crypto">Crypto</a><a href="#stocks">Stocks</a><a href="#commodities">Commodities</a><a href="#rates">Dollar &amp; Rates</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+      <nav class="topnav" aria-label="Main"><a href="/" class="on">Overview</a><a href="#crypto">Crypto</a><a href="#stocks">Stocks</a><a href="#commodities">Commodities</a><a href="#rates">Dollar &amp; Rates</a><a href="#debt">Debt &amp; Recession</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
     </div>
     <!--TOOLBAR-->
     <div class="box notebox" style="margin-top:16px;margin-bottom:16px">
@@ -564,6 +568,7 @@ footer.band{padding-bottom:90px!important}
       <h3 class="msub">Precious Metals</h3><p class="mnote" id="note-metals"></p>
       <div class="row" id="row-metals"></div>
       <div class="box cotbox" id="cotbox" hidden><div class="bh" id="cot-h"></div><p class="cotlead" id="cot-note"></p><div id="cot-chart"></div><p class="cotsrc" id="cot-src"></p></div>
+      <div class="box cotbox" id="rrbox" hidden><div class="bh" id="rr-h"></div><p class="cotlead" id="rr-note"></p><div id="rr-chart"></div><p class="cotsrc" id="rr-src"></p></div>
       <h3 class="msub">Energy</h3><p class="mnote" id="note-energy"></p>
       <div class="row" id="row-energy"></div>
     </div>
@@ -573,6 +578,7 @@ footer.band{padding-bottom:90px!important}
       <div class="chip" id="dollarbox"><div class="lbl bh" data-hl>US DOLLAR Index</div><div class="dv" id="dollar"></div><div class="lbl" id="dollarsub"></div><button type="button" class="dchart-btn" id="dchart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>Open Dollar Chart</button></div>
         <div class="rtiles" id="rtiles"></div>
       </div>
+      <div id="fxwrap" hidden><h3 class="msub" id="fx-title"></h3><p class="mnote" id="fx-note"></p><div class="fxgrid" id="fxtiles"></div></div>
       <div class="box cotbox" id="liqbox" hidden><div class="bh" id="liq-h"></div><p class="cotlead" id="liq-note"></p><div id="liq-chart"></div><p class="cotsrc" id="liq-src"></p></div>
     </div>
     <div class="msec" id="debt" hidden>
@@ -894,6 +900,20 @@ if (D.cot && D.cot.d && D.cot.d.length > 20) {
     {label: t('Gold price'), short: t('Gold price'), color: '#e8c45a', v: C.p, fmt: money},
     {label: t('Big speculators: net bets on gold (tonnes)'), short: t('Net bets (tonnes)'), color: '#c9a227', v: C.t, fmt: tn, bars: true}]});
 }
+if (D.rr && D.rr.d && D.rr.d.length > 30) {
+  const Q = D.rr, N = Q.now, box = document.getElementById('rrbox'); box.hidden = false;
+  const dc = N.r - N.r3, col = dc < -0.15 ? 'var(--grn)' : dc > 0.15 ? 'var(--red)' : 'var(--amb)';
+  const dirw = dc < -0.15 ? t('down') : dc > 0.15 ? t('up') : t('about flat');
+  document.getElementById('rr-h').textContent = t('What moves gold: the real interest rate');
+  document.getElementById('rr-note').innerHTML = t('The 10-year US interest rate after inflation is {r}%, {dir} {c} points in 3 months. Falling real rates usually help gold; rising ones weigh on it. Markets expect inflation of {b}% a year over the next 10 years.')
+    .replace('{r}', `<b style="color:${col}">${N.r.toFixed(2)}</b>`).replace('{dir}', `<b style="color:${col}">${esc(dirw)}</b>`).replace('{c}', '<b>' + Math.abs(dc).toFixed(2) + '</b>').replace('{b}', '<b>' + N.b.toFixed(2) + '</b>');
+  document.getElementById('rr-src').textContent = t('Real rate = the 10-year inflation-protected US Treasury yield (TIPS). Expected inflation = the 10-year breakeven rate. Source: US Federal Reserve (FRED), weekly. A tendency, not a rule.');
+  const p2 = (v) => v.toFixed(2) + '%';
+  panelChart(box, document.getElementById('rr-chart'), {d: Q.d, ranges: [[t('1 year'), 52], [t('2 years'), 0]], panels: [
+    {label: t('Gold price'), short: t('Gold price'), color: '#e8c45a', v: Q.p, fmt: money},
+    {label: t('Real interest rate, 10 years (%)'), short: t('Real rate'), color: '#5aa9ff', v: Q.r, fmt: p2},
+    {label: t('Expected inflation, 10 years (%)'), short: t('Expected inflation'), color: '#ff7a59', v: Q.b, fmt: p2, ref: 2, refLabel: '2%'}]});
+}
 if (D.liq && D.liq.d && D.liq.d.length > 30) {
   const box = document.getElementById('liqbox'); box.hidden = false;
   const Q = D.liq, n = Q.d.length, L = n - 1, k = Math.max(0, L - 13);
@@ -1005,6 +1025,17 @@ if (D.vix) {
   if (R.cpi) { const c = R.cpi.yoy * 100, col = c <= 2.5 ? G : c <= 3.5 ? A : Rd, MC = {cheap: G, neutral: A, expensive: Rd};
     rt.push(tile(t('US Inflation'), c.toFixed(1) + '%', col, t(col === G ? 'Near target' : col === A ? 'Above target' : 'High'),
       `${t('Prices in {m} vs a year earlier.').replace('{m}', new Date(R.cpi.date + 'T00:00:00Z').toLocaleDateString(LOC, {month: 'long', year: 'numeric', timeZone: 'UTC'}))} ${t('Target: 2% (dashed line).')}${R.money ? ` ${t('With the bank rate {pos} inflation, money is').replace('{pos}', t(R.real >= 0 ? 'above' : 'below'))} <b style="color:${MC[R.money]}">${esc(t(R.money))}</b>.` : ''}`, spark(R.cpi.hist, col, 2))); }
+  if (D.fx) { const F = D.fx, NAMES = {EUR: [t('Euro'), 'EUR/USD'], JPY: [t('Japanese yen'), 'USD/JPY'], MXN: [t('Mexican peso'), 'USD/MXN']}, ft = [];
+    Object.entries(F).forEach(([c, x]) => { const ch = x.chg30 * 100, col = ch > 0.5 ? G : ch < -0.5 ? Rd : A;
+      const word = ch > 0.5 ? t('Stronger') : ch < -0.5 ? t('Weaker') : t('Steady');
+      ft.push(tile(NAMES[c][0] + ' · ' + NAMES[c][1], (x.inv ? x.now.toFixed(2) : x.now.toFixed(4)), col, word,
+        (x.inv ? t('1 US dollar buys {v} {c}.') : t('1 {c} buys {v} US dollars.')).replace('{v}', x.inv ? x.now.toFixed(2) : x.now.toFixed(4)).replace('{c}', c) + ' ' +
+        t('The {c} is {p} against the dollar in 30 days ({d}).').replace('{c}', c).replace('{p}', (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%').replace('{d}', esc(day(x.date))),
+        spark({v: x.inv ? x.v.map((y) => 1 / y) : x.v}, col).replace(t('Last 2 years'), t('Last year')))); });
+    document.getElementById('fxwrap').hidden = false;
+    document.getElementById('fx-title').textContent = t('Currencies against the dollar');
+    document.getElementById('fx-note').textContent = t('Green = the currency got stronger against the US dollar in the last 30 days, red = weaker. The small chart shows the currency\'s strength over a year.');
+    document.getElementById('fxtiles').innerHTML = ft.join(''); }
   document.getElementById('rtiles').innerHTML = rt.join(''); }
 {
   const box = document.getElementById('dollarbox'), dv = document.getElementById('dollar');
