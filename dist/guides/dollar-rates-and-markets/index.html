@@ -502,6 +502,10 @@ footer.band{padding-bottom:90px!important}
 .msub{font:800 21px/1.2 Inter,sans-serif!important;letter-spacing:.08em!important;color:#f2f3f5!important}
 .goldsrc{font-size:16px!important;color:#dfe3e7!important;line-height:1.5}
 
+.fxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 16px}
+@media(max-width:860px){.fxgrid{grid-template-columns:minmax(0,1fr)}}
+#fxwrap .msub{margin-top:22px}
+
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
 .topnav a:hover{border-color:var(--amb)}
@@ -573,7 +577,7 @@ footer.band{padding-bottom:90px!important}
     <div class="top">
       <a href="/" style="text-decoration:none;color:inherit"><div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights<sup class="tm">™</sup></div></a>
       <nav class="langs" aria-label="Language"><a href="/guides/dollar-rates-and-markets/" hreflang="en" lang="en" class="on" aria-current="page"><span aria-hidden="true">🇬🇧</span>EN</a><a href="/es/guides/dollar-rates-and-markets/" hreflang="es" lang="es"><span aria-hidden="true">🇪🇸</span>ES</a><a href="/fr/guides/dollar-rates-and-markets/" hreflang="fr" lang="fr"><span aria-hidden="true">🇫🇷</span>FR</a></nav>
-      <nav class="topnav" aria-label="Main"><a href="/">Overview</a><a href="/#crypto">Crypto</a><a href="/#stocks">Stocks</a><a href="/#commodities">Commodities</a><a href="/#rates">Dollar &amp; Rates</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+      <nav class="topnav" aria-label="Main"><a href="/">Overview</a><a href="/#crypto">Crypto</a><a href="/#stocks">Stocks</a><a href="/#commodities">Commodities</a><a href="/#rates">Dollar &amp; Rates</a><a href="/#debt">Debt &amp; Recession</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
     </div>
     <style>
 .toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:1px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
@@ -605,7 +609,7 @@ footer.band{padding-bottom:90px!important}
 </main>
 <footer class="band">
   <div class="wrap">
-    <nav class="flinks" aria-label="Footer"><a href="/">Overview</a><a href="/#crypto">Crypto</a><a href="/#stocks">Stocks</a><a href="/#commodities">Commodities</a><a href="/#rates">Dollar & Rates</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/bitcoin-rainbow-chart/">Bitcoin Rainbow Chart</a><a href="/compare/">Compare Markets</a><a href="/gold-price-per-gram/">Gold Price per Gram</a><a href="/silver-price-per-gram/">Silver Price per Gram</a><a href="/troy-ounce-to-grams/">Troy Ounce to Grams</a><a href="/bitcoin-signal-today/">Bitcoin Signal Today</a><a href="/currency-converter/">Currency Converter</a><a href="/percentage-calculator/">Percentage Calculator</a><a href="/rule-of-three-calculator/">Rule of Three</a><a href="/kg-to-lbs/">Kg to Lbs</a><a href="/zakat-calculator/">Zakat Calculator</a><a href="/bitcoin-dca-calculator/">Bitcoin DCA Calculator</a><a href="/crypto-profit-calculator/">Crypto Profit Calculator</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Disclaimer</a></nav>
+    <nav class="flinks" aria-label="Footer"><a href="/">Overview</a><a href="/#crypto">Crypto</a><a href="/#stocks">Stocks</a><a href="/#commodities">Commodities</a><a href="/#rates">Dollar & Rates</a><a href="/#debt">Debt & Recession</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/bitcoin-rainbow-chart/">Bitcoin Rainbow Chart</a><a href="/compare/">Compare Markets</a><a href="/gold-price-per-gram/">Gold Price per Gram</a><a href="/silver-price-per-gram/">Silver Price per Gram</a><a href="/troy-ounce-to-grams/">Troy Ounce to Grams</a><a href="/bitcoin-signal-today/">Bitcoin Signal Today</a><a href="/currency-converter/">Currency Converter</a><a href="/percentage-calculator/">Percentage Calculator</a><a href="/rule-of-three-calculator/">Rule of Three</a><a href="/kg-to-lbs/">Kg to Lbs</a><a href="/zakat-calculator/">Zakat Calculator</a><a href="/bitcoin-dca-calculator/">Bitcoin DCA Calculator</a><a href="/crypto-profit-calculator/">Crypto Profit Calculator</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Disclaimer</a></nav>
     <p><strong>Information and education only, not financial advice.</strong> Nothing on this site is an instruction to buy, sell or hold. Make your own decisions and, if needed, speak to a licensed adviser.</p>
     <p>© 2026 MarketLights™ · Universum Media LLC. MarketLights™ is a trademark of Universum Media LLC.</p>
   </div>
