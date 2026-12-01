@@ -402,6 +402,16 @@ footer.band{padding-bottom:90px!important}
 @media(max-width:860px){.ratesgrid{grid-template-columns:minmax(0,1fr)}.rtiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.mnote{font-size:15px}.board a{font-size:13px;padding:5px 10px}}
 
+/* Price tile: live price is the big, bright one; daily close goes small underneath */
+.ptile .k2,.ptile .csmall{display:none}
+.ptile.haslive .k1,.ptile.haslive .cbig{display:none}
+.ptile.haslive .k2{display:inline}.ptile.haslive .csmall{display:block}
+.ptile .nowp{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px!important;margin-top:10px}
+.ptile .nowp[hidden]{display:none!important}
+.ptile .nowv{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ptile .nowpx{font-size:clamp(30px,3.4vw,42px);font-weight:800;padding:6px 14px;border-radius:12px;background:#ffe066!important;color:#14161a!important;box-shadow:0 0 18px rgba(255,224,102,.45);font-variant-numeric:tabular-nums;line-height:1.1}
+.ptile .nowch{font-size:14px;color:#c9ced4}
+
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
 .topnav a:hover{border-color:var(--amb)}
