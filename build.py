@@ -248,6 +248,50 @@ def debt_data():
     return out
 
 
+def load_fred_any(sid, since="1960-01-01"):
+    """A FRED series as {date: value}, keeping zero and negative values (yield spreads, stress indexes)."""
+    import csv as _c
+    out = {}
+    for r in _c.DictReader(open(B.D + f"fred_{sid}.csv")):
+        d = r.get("observation_date") or r.get("DATE"); v = (r.get(sid) or "").strip()
+        try:
+            x = float(v)
+        except ValueError:
+            continue
+        if d and d >= since:
+            out[d] = x
+    return out
+
+
+def recession_data():
+    """Recession watch (FRED): 10y-2y yield curve, Sahm-rule unemployment signal, St. Louis Fed financial stress index.
+    Monthly series from 1980 (month-end values) plus the latest readings and a light."""
+    try:
+        yc = load_fred_any("T10Y2Y", "1980-01-01"); sahm = load_fred_any("SAHMREALTIME", "1980-01-01"); st = load_fred_any("STLFSI4", "1993-01-01")
+    except Exception:
+        return None
+    def month_end(series):
+        m = {}
+        for d in sorted(series):
+            m[d[:7]] = series[d]
+        return m
+    ym, sm, tm = month_end(yc), month_end(sahm), month_end(st)
+    months = sorted(set(ym) | set(sm))
+    out = {"d": [k + "-01" for k in months], "yc": [ym.get(k) for k in months], "sahm": [sm.get(k) for k in months], "st": [round(tm[k], 2) if k in tm else None for k in months]}
+    if len(months) < 60:
+        return None
+    ycd, sd, td = max(yc), max(sahm), max(st)
+    y, s_, f = yc[ycd], sahm[sd], st[td]
+    sy = 2 if y < 0 else (1 if y < 0.5 else 0)
+    ss = 2 if s_ >= 0.5 else (1 if s_ >= 0.3 else 0)
+    sf = 2 if f > 1 else (1 if f > 0 else 0)
+    score = sy + ss + sf
+    light = "r" if (2 in (sy, ss, sf) or score >= 3) else ("a" if score >= 1 else "g")
+    out["now"] = {"yc": round(y, 2), "ycd": ycd, "ycs": sy, "sahm": round(s_, 2), "sahmd": sd, "sahms": ss,
+                  "st": round(f, 2), "std": td, "sts": sf, "light": light}
+    return out
+
+
 def rainbow_data(price):
     """Power-law fit of Bitcoin's whole daily history: log10(price) = a*log10(days since 3 Jan 2009) + b."""
     import math
@@ -454,6 +498,7 @@ def main():
     data["cot"] = cot_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
     data["liq"] = liquidity_data(PRICES["BTC"]) if "BTC" in PRICES else None
     data["debt"] = debt_data()
+    data["rec"] = recession_data()
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
