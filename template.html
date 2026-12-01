@@ -447,6 +447,10 @@ footer.band{padding-bottom:90px!important}
 .board .bd{display:inline-flex;align-items:center;gap:4px;font:600 12.5px Inter,sans-serif;color:#d6dade;margin-right:4px}
 .board .dots{gap:8px!important}
 .boardleg{font-size:13.5px;line-height:1.5;color:#a3a9b0;margin:10px 0 0;max-width:980px}.boardleg b{color:#e3e6ea}
+
+.rtag{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:2px solid;border-radius:999px;padding:3px 10px}
+#recwrap .msub{margin-top:26px}
+.debtgrid.rec4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.debtgrid.rec4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.debtgrid.rec4{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -525,6 +529,9 @@ footer.band{padding-bottom:90px!important}
       <div class="mhead"><h2 class="disp mtitle" style="--mc:#ff7a59" id="debt-title"></h2><p class="mnote" id="note-debt"></p></div>
       <div class="debtgrid" id="debt-tiles"></div>
       <div class="box cotbox" id="debtbox"><div class="bh" id="debt-h"></div><div id="debt-chart"></div><p class="cotsrc" id="debt-src"></p></div>
+      <div id="recwrap" hidden><h3 class="msub" id="rec-title"></h3><p class="mnote" id="note-rec"></p>
+      <div class="debtgrid rec4" id="rec-tiles"></div>
+      <div class="box cotbox" id="recbox"><div class="bh" id="rec-h"></div><div id="rec-chart"></div><p class="cotsrc" id="rec-src"></p></div></div>
     </div>
   </div>
 </section>
@@ -710,13 +717,15 @@ Object.entries(D.notes || {}).forEach(([k, t]) => { const el = document.getEleme
 { const SEC = [['crypto', 'Crypto'], ['stocks', 'Stocks'], ['metals', 'Metals', 'commodities'], ['energy', 'Energy', 'commodities']];
   const SHORT = {BTC: 'BTC', ETH: 'ETH', SOL: 'SOL', PAXG: t('Gold'), XAG: t('Silver'), XPT: t('Platinum'), XPD: t('Palladium'), SPX: 'S&P', NDQ: 'Nasdaq', DJI: 'Dow', BRENT: 'Brent', WTI: 'WTI', NGAS: t('Gas')};
   const dot = (a) => `<span class="bd" title="${esc(a.name)}: ${esc(a.light ? NAME[a.phase] : t('not rated'))}"><i style="background:${a.light ? PCOL[a.phase] : 'var(--off)'};color:${a.light ? PCOL[a.phase] : 'transparent'}"></i>${esc(SHORT[a.tick] || a.name)}</span>`;
-  let h = SEC.map(([k, lab, anc]) => { const as = D.assets.filter((a) => a.section === k); return as.length ? `<a href="#${anc || k}"><b>${t(lab)}</b><span class="dots">${as.map(dot).join('')}</span></a>` : ''; }).join('');
+  const SCOL = {crypto: 'var(--c-btc)', stocks: 'var(--c-spx)', metals: 'var(--c-gold)', energy: 'var(--c-brent)'};
+  let h = SEC.map(([k, lab, anc]) => { const as = D.assets.filter((a) => a.section === k); return as.length ? `<a href="#${anc || k}"><b style="color:${SCOL[k]}">${t(lab)}</b><span class="dots">${as.map(dot).join('')}</span></a>` : ''; }).join('');
   const RW = {cheap: T.rates_low || 'low', neutral: T.rates_normal || 'normal', expensive: T.rates_high || 'high'};
-  if (D.rates && D.rates.money) h += `<a href="#rates"><b>${t('Interest rates')}</b>${esc(RW[D.rates.money] || t(D.rates.money))}</a>`;
-  h += `<a href="#rates"><b>${t('US dollar')}</b>${t(D.dollar_strong ? 'strong' : 'weak')}</a>`;
+  const RC = {cheap: 'var(--grn)', neutral: 'var(--amb)', expensive: 'var(--red)'};
+  if (D.rates && D.rates.money) h += `<a href="#rates"><b>${t('Interest rates')}</b><span style="color:${RC[D.rates.money]}">${esc(RW[D.rates.money] || t(D.rates.money))}</span></a>`;
+  h += `<a href="#rates"><b>${t('US dollar')}</b><span style="color:${D.dollar_strong ? 'var(--red)' : 'var(--grn)'}">${t(D.dollar_strong ? 'strong' : 'weak')}</span></a>`;
   document.getElementById('board').innerHTML = h;
   const leg = document.createElement('p'); leg.className = 'boardleg'; leg.id = 'boardleg';
-  leg.innerHTML = t('<b>Dots</b> = each market\'s light (green good, amber caution, red danger). <b>Interest rates</b> = the US central bank rate minus inflation: low means cheap borrowing, high means expensive. <b>US dollar</b> = above or below its 200-day average; a strong dollar usually weighs on crypto and gold. <b>Liquidity</b> = money flowing into markets. <b>Bonds</b> = whether the bond market is worried about US debt.');
+  leg.innerHTML = t('<b>Dots</b> = each market\'s light (green good, amber caution, red danger). <b>Interest rates</b> = the US central bank rate minus inflation: low means cheap borrowing, high means expensive. <b>US dollar</b> = above or below its 200-day average; a strong dollar usually weighs on crypto and gold. <b>Liquidity</b> = money flowing into markets. <b>Bonds</b> = whether the bond market is worried about US debt. <b>Recession risk</b> = three warning signals (see Recession watch). Word colours: green = good for markets, amber = watch, red = headwind.');
   document.getElementById('board').after(leg); }
 {
   const sel = document.getElementById('cur');
@@ -848,7 +857,7 @@ if (D.liq && D.liq.d && D.liq.d.length > 30) {
     {label: t('Bitcoin price (log scale)'), short: 'Bitcoin', color: '#f7931a', v: Q.b, fmt: money, log: true}];
   if (Array.isArray(Q.m) && Q.m.filter((v) => v != null).length > 10) panels.push({label: t('US money supply M2 (trillion $)'), short: 'M2', color: '#4cc38a', v: Q.m, fmt: tr});
   panelChart(box, document.getElementById('liq-chart'), {d: Q.d, ranges: [[t('1 year'), 52], [t('3 years'), 156], [t('All'), 0]], panels});
-  const chip = document.createElement('a'); chip.href = '#liqbox'; chip.innerHTML = `<b>${esc(t('Liquidity'))}</b>${esc(dir)}`;
+  const chip = document.createElement('a'); chip.href = '#liqbox'; chip.innerHTML = `<b>${esc(t('Liquidity'))}</b><span style="color:${cT > 2 ? 'var(--grn)' : cT < -2 ? 'var(--red)' : 'var(--amb)'}">${esc(dir)}</span>`;
   document.getElementById('board').appendChild(chip);
 }
 if (D.debt && D.debt.now) {
@@ -878,7 +887,33 @@ if (D.debt && D.debt.now) {
     {label: t('Debt as % of the economy (GDP)'), short: t('Debt/GDP'), color: '#ff7a59', v: B.dg, fmt: pc1, ref: 100, refLabel: '100%'},
     {label: t('10-year yield (solid) vs growth + inflation (dashed)'), short: t('10-year yield'), short2: t('Growth + inflation'), color: '#5aa9ff', color2: '#4cc38a', v: B.y, v2: B.g, fmt: pc1},
     {label: t('Interest as % of government income'), short: t('Interest'), color: '#e8c45a', v: B.i, fmt: pc1}]});
-  const chip = document.createElement('a'); chip.href = '#debt'; chip.innerHTML = `<b>${esc(t('Bonds'))}</b>${esc(word.toLowerCase())}`;
+  const chip = document.createElement('a'); chip.href = '#debt'; chip.innerHTML = `<b>${esc(t('Bonds'))}</b><span style="color:${lcol}">${esc(word.toLowerCase())}</span>`;
+  document.getElementById('board').appendChild(chip);
+}
+if (D.rec && D.rec.now) {
+  const R = D.rec, N = R.now; document.getElementById('recwrap').hidden = false;
+  if (document.getElementById('debt').hidden) document.getElementById('debt').hidden = false;
+  const LC = {g: 'var(--grn)', a: 'var(--amb)', r: 'var(--red)'}, SC = ['var(--grn)', 'var(--amb)', 'var(--red)'];
+  const word = {g: t('Low'), a: t('Watch'), r: t('High')}[N.light];
+  const sw = (k) => [t('OK'), t('Watch'), t('Warning')][k];
+  const qtip = (x) => `<span class="qtip" tabindex="0" role="note" aria-label="${esc(x)}" data-tip="${esc(x)}">?</span>`;
+  const lamps = ['r', 'a', 'g'].map((k) => `<i class="${k === N.light ? 'on' : ''}" style="--lc:${LC[k]}"></i>`).join('');
+  document.getElementById('rec-title').textContent = t('Recession watch');
+  document.getElementById('note-rec').innerHTML = t('Three signals that have warned before most US recessions. Recession risk now: {w}.').replace('{w}', `<b style="color:${LC[N.light]}">${esc(word.toLowerCase())}</b>`);
+  const tile = (title, tip, val, k, txt) => `<div class="dtile"><div class="k">${title} ${qtip(tip)}</div><div class="dlight"><span class="dbig">${val}</span><span class="rtag" style="color:${SC[k]};border-color:${SC[k]}">${esc(sw(k))}</span></div><div class="s">${txt}</div></div>`;
+  document.getElementById('rec-tiles').innerHTML =
+    `<div class="dtile"><div class="k">${t('Recession risk')}</div><div class="dlight"><span class="tlmini">${lamps}</span><span class="dbig" style="color:${LC[N.light]}">${esc(word)}</span></div><div class="s">${t('Green: no signal. Amber: one signal on watch. Red: at least one clear warning.')}</div></div>` +
+    tile(t('Yield curve'), t('10-year minus 2-year US rate. Below zero (inverted) has come before most US recessions; the recession often starts after it turns positive again.'), (N.yc > 0 ? '+' : '') + N.yc.toFixed(2), N.ycs, t('10-year rate minus 2-year rate, in points ({d}).').replace('{d}', esc(day(N.ycd)))) +
+    tile(t('Jobs (Sahm rule)'), t('How far US unemployment (3-month average) has risen above its low of the past year. 0.5 points or more has marked the start of every US recession since 1970.'), N.sahm.toFixed(2), N.sahms, t('Rise in unemployment, in points ({d}). Warning at 0.5.').replace('{d}', esc(new Date(N.sahmd + 'T00:00:00Z').toLocaleDateString(LOC, {month: 'short', year: 'numeric', timeZone: 'UTC'})))) +
+    tile(t('Financial stress'), t('St. Louis Fed index of stress in markets (rates, spreads, volatility). Zero = normal; above zero = more stress than usual; above 1 = high stress, as in 2008 and 2020.'), (N.st > 0 ? '+' : '') + N.st.toFixed(2), N.sts, t('Zero is normal ({d}).').replace('{d}', esc(day(N.std))));
+  document.getElementById('rec-h').textContent = t('Recession signals since 1980');
+  document.getElementById('rec-src').textContent = t('Source: US Federal Reserve (FRED): 10-year minus 2-year Treasury rate, Sahm rule real-time indicator, St. Louis Fed Financial Stress Index. Monthly. Signals, not predictions; not financial advice.');
+  const f2 = (v) => (v > 0 ? '+' : '') + v.toFixed(2);
+  panelChart(document.getElementById('recbox'), document.getElementById('rec-chart'), {d: R.d, ranges: [[t('10 years'), 120], [t('30 years'), 360], [t('All'), 0]], panels: [
+    {label: t('Yield curve: 10-year minus 2-year (below 0 = inverted)'), short: t('Yield curve'), color: '#5aa9ff', v: R.yc, fmt: f2, ref: 0, refLabel: '0'},
+    {label: t('Jobs: Sahm rule (0.5 = recession signal)'), short: 'Sahm', color: '#e8c45a', v: R.sahm, fmt: f2, ref: 0.5, refLabel: '0.5'},
+    {label: t('Financial stress (0 = normal)'), short: t('Stress'), color: '#ff7a59', v: R.st, fmt: f2, ref: 0, refLabel: '0'}]});
+  const chip = document.createElement('a'); chip.href = '#recwrap'; chip.innerHTML = `<b>${esc(t('Recession risk'))}</b><span style="color:${LC[N.light]}">${esc(word.toLowerCase())}</span>`;
   document.getElementById('board').appendChild(chip);
 }
 if (D.vix) {
