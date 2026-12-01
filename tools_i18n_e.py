@@ -60,4 +60,5 @@ TR = [
 ("Free zakat calculator with today's gold and silver nisab in 29 currencies. Add cash, gold, silver, investments and debts to see the 2.5% zakat due.",
  "Calculadora de zakat gratis con el nisab de oro y plata de hoy en 29 monedas. Añade efectivo, oro, plata, inversiones y deudas para ver el zakat del 2.5% a pagar.",
  "Calculateur de zakat gratuit avec le nisab or et argent du jour dans 29 devises. Ajoutez liquidités, or, argent, placements et dettes pour voir la zakat de 2.5% due."),
+("Move the mouse or your finger over the chart to read the values.", "Pasa el ratón o el dedo por el gráfico para leer los valores.", "Passez la souris ou le doigt sur le graphique pour lire les valeurs."),
 ]

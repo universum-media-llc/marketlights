@@ -113,6 +113,7 @@ CALC_WIDGET = """
 .fcalc .fkeys .fn{color:#a3a9b0}.fcalc .fkeys .op{color:#8fb3ff;background:#1e2533}
 .fcalc .fkeys .eq{background:#8fb3ff;color:#0b1020;border-color:#8fb3ff}
 .fcalc .fhint{font-size:12px;color:#a3a9b0;margin:0}
+.chhint{display:flex;align-items:center;gap:8px;font:700 13px Inter,sans-serif;color:#ffd24a;margin:8px 0 0}.chhint::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23ffd24a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 11V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m-8-1.5a2 2 0 0 0-4 0V14a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0%27/%3E%3C/svg%3E") no-repeat center/contain}
 @media(max-width:600px){.fcalc{right:12px;left:12px;width:auto;bottom:78px}.fcalc-btn{right:12px;bottom:12px;padding:12px 16px 12px 14px;font-size:14px}}
 .res div,.val div,.tile .v,.lv b,.kr b{cursor:copy}
 </style>

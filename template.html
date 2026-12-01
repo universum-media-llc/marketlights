@@ -451,6 +451,31 @@ footer.band{padding-bottom:90px!important}
 .rtag{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:2px solid;border-radius:999px;padding:3px 10px}
 #recwrap .msub{margin-top:26px}
 .debtgrid.rec4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.debtgrid.rec4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.debtgrid.rec4{grid-template-columns:minmax(0,1fr)}}
+
+.board a{position:relative;transition:transform .12s,border-color .12s,background .12s;cursor:pointer}
+.board a::after{content:"";width:7px;height:7px;border-right:2px solid var(--gl);border-bottom:2px solid var(--gl);transform:rotate(45deg) translate(-2px,-2px);margin-left:4px;flex:none}
+.board a:hover,.board a:focus-visible{transform:translateY(-2px);border-color:#ffd24a!important;background:color-mix(in srgb,#ffd24a 10%,var(--bg))}
+.boardhint{display:flex;align-items:center;gap:8px;margin:12px 0 0;font:700 13px Inter,sans-serif;color:#ffd24a;letter-spacing:.02em}
+.boardhint svg{width:18px;height:18px;flex:none}
+
+/* make every interactive thing obvious */
+.chhint{display:flex!important;align-items:center;gap:8px;font:700 13px Inter,sans-serif!important;color:#ffd24a!important;margin:8px 0 0!important}
+.chhint::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23ffd24a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 11V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m-8-1.5a2 2 0 0 0-4 0V14a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0%27/%3E%3C/svg%3E") no-repeat center/contain}
+.info,.qtip{border:2px solid #ffd24a!important;color:#ffd24a!important;font-weight:800!important;cursor:pointer!important;transition:transform .12s,box-shadow .12s}
+.info:hover,.info:focus-visible,.qtip:hover,.qtip:focus{transform:scale(1.12);box-shadow:0 0 0 4px rgba(255,210,74,.2);background:rgba(255,210,74,.12)!important}
+.big-btn,.dchart-btn,.rbar button,.seg button{cursor:pointer}
+.big-btn:hover,.dchart-btn:hover{border-color:#ffd24a!important;color:#ffd24a!important}
+
+.rtile{border-color:color-mix(in srgb,var(--rc,#888) 45%,var(--line))!important;position:relative;overflow:hidden}
+.rtile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--rc,#888)}
+.rtile .rv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.rtile .rv .v{font:800 34px/1.1 Inter,sans-serif!important;margin:0!important}
+.rspark{display:block;width:100%;height:44px;margin:4px 0 0}
+.rsparkl{font-size:11px;color:#8a929c;margin:2px 0 8px}
+
+/* one size for every box title on the page */
+.bh,.tile .k,.mood .lbl.bh,.chip .lbl.bh,.rtile .k,.dtile .k,.ctop .k{font:800 16px/1.25 Inter,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;color:#f2f3f5!important}
+@media(max-width:600px){.bh,.tile .k,.mood .lbl.bh,.chip .lbl.bh,.rtile .k,.dtile .k,.ctop .k{font-size:15px!important}}
 </style>
 </head>
 <body>
@@ -724,8 +749,11 @@ Object.entries(D.notes || {}).forEach(([k, t]) => { const el = document.getEleme
   if (D.rates && D.rates.money) h += `<a href="#rates"><b>${t('Interest rates')}</b><span style="color:${RC[D.rates.money]}">${esc(RW[D.rates.money] || t(D.rates.money))}</span></a>`;
   h += `<a href="#rates"><b>${t('US dollar')}</b><span style="color:${D.dollar_strong ? 'var(--red)' : 'var(--grn)'}">${t(D.dollar_strong ? 'strong' : 'weak')}</span></a>`;
   document.getElementById('board').innerHTML = h;
+  const hint = document.createElement('p'); hint.className = 'boardhint';
+  hint.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m-8-1.5a2 2 0 0 0-4 0V14a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0"/></svg>${esc(t('Tap any button to jump to its section and see the details.'))}`;
+  document.getElementById('board').before(hint);
   const leg = document.createElement('p'); leg.className = 'boardleg'; leg.id = 'boardleg';
-  leg.innerHTML = t('<b>Dots</b> = each market\'s light (green good, amber caution, red danger). <b>Interest rates</b> = the US central bank rate minus inflation: low means cheap borrowing, high means expensive. <b>US dollar</b> = above or below its 200-day average; a strong dollar usually weighs on crypto and gold. <b>Liquidity</b> = money flowing into markets. <b>Bonds</b> = whether the bond market is worried about US debt. <b>Recession risk</b> = three warning signals (see Recession watch). Word colours: green = good for markets, amber = watch, red = headwind.');
+  leg.innerHTML = t('<b>Dots</b> = each market\'s light (green good, amber caution, red danger). <b>Interest rates</b> = the US central bank rate minus inflation: low means cheap borrowing, high means expensive. <b>US dollar</b> = above or below its 200-day average; a strong dollar usually weighs on crypto and gold. <b>Liquidity</b> = money flowing into markets. <b>Bonds</b> = whether the bond market is worried about US debt. <b>Recession risk</b> = three warning signals (see Recession watch). Word colours: green = good for markets, amber = watch, red = headwind. Gold circles <b>i</b> and <b>?</b> anywhere on the page: tap them for an explanation.');
   document.getElementById('board').after(leg); }
 {
   const sel = document.getElementById('cur');
@@ -923,9 +951,22 @@ if (D.vix) {
 } else document.getElementById('vixbox').hidden = true;
 { const R = D.rates || {}, rt = [];
   const arr = (up) => up ? '▲' : '▼';
-  if (R.y10) rt.push(`<div class="rtile"><div class="k">${t('US 10-Year Yield')}</div><div class="v">${R.y10.val.toFixed(2)}%</div><div class="s">${arr(R.y10.val >= R.y10.year_ago)} ${t('{dir} from {v}% a year ago.').replace('{dir}', t(R.y10.val >= R.y10.year_ago ? 'up' : 'down')).replace('{v}', R.y10.year_ago.toFixed(2))} ${t(R.y10.val > R.y10.avg200 ? 'Above its 200-day average: borrowing is getting dearer.' : 'Below its 200-day average: borrowing is getting cheaper.')}</div></div>`);
-  if (R.fed) rt.push(`<div class="rtile"><div class="k">${t('US Central Bank Rate')}</div><div class="v">${R.fed.val.toFixed(2)}%</div><div class="s">${t("The Federal Reserve's overnight rate, the base price of money.")} ${day(R.fed.date)}.</div></div>`);
-  if (R.cpi) rt.push(`<div class="rtile"><div class="k">${t('US Inflation')}</div><div class="v">${(R.cpi.yoy * 100).toFixed(1)}%</div><div class="s">${t('Prices in {m} vs a year earlier.').replace('{m}', new Date(R.cpi.date + 'T00:00:00Z').toLocaleDateString(LOC, {month: 'long', year: 'numeric', timeZone: 'UTC'}))}${R.money ? ` ${t('With the bank rate {pos} inflation, money is').replace('{pos}', t(R.real >= 0 ? 'above' : 'below'))} <b>${esc(t(R.money))}</b>.` : ''}</div></div>`);
+  const G = 'var(--grn)', A = 'var(--amb)', Rd = 'var(--red)';
+  const spark = (h, col, ref) => { if (!h || !h.v || h.v.length < 4) return '';
+    const v = h.v, W = 220, H = 44, lo0 = Math.min(...v, ref ?? Infinity), hi0 = Math.max(...v, ref ?? -Infinity), pad = (hi0 - lo0) * 0.12 || 0.5, lo = lo0 - pad, hi = hi0 + pad;
+    const X = (i) => 2 + i * (W - 8) / (v.length - 1), Y = (x) => H - 3 - (x - lo) / (hi - lo) * (H - 6);
+    const p = v.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1)).join('');
+    return `<svg class="rspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${ref != null ? `<line x1="0" x2="${W}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#9aa0a6" stroke-dasharray="3 3"/>` : ''}<path d="${p} L${X(v.length - 1)} ${H} L${X(0)} ${H}Z" fill="${col}" opacity=".14"/><path d="${p}" fill="none" stroke="${col}" stroke-width="2.4"/><circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="3.5" fill="${col}"/></svg><div class="rsparkl">${t('Last 2 years')}</div>`; };
+  const tile = (k, val, col, tag, txt, sp) => `<div class="rtile" style="--rc:${col}"><div class="k">${k}</div><div class="rv"><span class="v" style="color:${col}">${val}</span><span class="rtag" style="color:${col};border-color:${col}">${esc(tag)}</span></div>${sp}<div class="s">${txt}</div></div>`;
+  if (R.y10) { const up = R.y10.val >= R.y10.year_ago, hiA = R.y10.val > R.y10.avg200, col = up && hiA ? Rd : !up && !hiA ? G : A;
+    rt.push(tile(t('US 10-Year Yield'), R.y10.val.toFixed(2) + '%', col, t(col === Rd ? 'Rising' : col === G ? 'Falling' : 'Mixed'),
+      `${arr(up)} ${t('{dir} from {v}% a year ago.').replace('{dir}', t(up ? 'up' : 'down')).replace('{v}', R.y10.year_ago.toFixed(2))} ${t(hiA ? 'Above its 200-day average: borrowing is getting dearer.' : 'Below its 200-day average: borrowing is getting cheaper.')}`, spark(R.y10.hist, col))); }
+  if (R.fed) { const six = R.fed.six_ago, d = six == null ? 0 : R.fed.val - six, col = d < -0.1 ? G : d > 0.1 ? Rd : A;
+    rt.push(tile(t('US Central Bank Rate'), R.fed.val.toFixed(2) + '%', col, t(col === G ? 'Cutting' : col === Rd ? 'Hiking' : 'On hold'),
+      `${t("The Federal Reserve's overnight rate, the base price of money.")} ${six != null ? t('Six months ago: {v}%.').replace('{v}', six.toFixed(2)) : ''} ${day(R.fed.date)}.`, spark(R.fed.hist, col))); }
+  if (R.cpi) { const c = R.cpi.yoy * 100, col = c <= 2.5 ? G : c <= 3.5 ? A : Rd, MC = {cheap: G, neutral: A, expensive: Rd};
+    rt.push(tile(t('US Inflation'), c.toFixed(1) + '%', col, t(col === G ? 'Near target' : col === A ? 'Above target' : 'High'),
+      `${t('Prices in {m} vs a year earlier.').replace('{m}', new Date(R.cpi.date + 'T00:00:00Z').toLocaleDateString(LOC, {month: 'long', year: 'numeric', timeZone: 'UTC'}))} ${t('Target: 2% (dashed line).')}${R.money ? ` ${t('With the bank rate {pos} inflation, money is').replace('{pos}', t(R.real >= 0 ? 'above' : 'below'))} <b style="color:${MC[R.money]}">${esc(t(R.money))}</b>.` : ''}`, spark(R.cpi.hist, col, 2))); }
   document.getElementById('rtiles').innerHTML = rt.join(''); }
 {
   const box = document.getElementById('dollarbox'), dv = document.getElementById('dollar');
@@ -1034,6 +1075,7 @@ const cardHTML = (a, i) => {
         <div class="ctop"><div class="k">${t('Price Chart')}</div><span class="seg" role="group" aria-label="Chart period"><button type="button" data-mode="d" class="on">${t('Daily')}</button><button type="button" data-mode="w">${t('Weekly')}</button></span></div>
         <div class="lgv"></div>
         <div class="fig" data-i="${i}" data-mode="d"><svg></svg><button class="big-btn" type="button" data-big="${i}">⤢ ${t('Enlarge')}</button></div>
+        <p class="chhint">${esc(t('Move the mouse or your finger over the chart to read the values.'))}</p>
         <div class="lg sec"><span style="color:var(--up);font-weight:600"><i style="border-color:var(--up)"></i>${t('Price above 50-avg (uptrend)')}</span><span style="color:var(--dn);font-weight:600"><i style="border-color:var(--dn)"></i>${t('Price below 50-avg (downtrend)')}</span><span style="color:var(--ma50);font-weight:600"><i style="border-color:var(--ma50);border-top-style:dotted"></i>${t('50 average')}</span><span style="color:var(--ma200);font-weight:600"><i style="border-color:var(--ma200);border-top-style:dashed"></i>${t('200 average')}</span></div>
       </div>
     </div>
