@@ -601,6 +601,7 @@ RAINBOW_TOOL = """
     <div class="seg" role="group" aria-label="Chart range" style="margin:0 0 8px;justify-self:start"><button type="button" data-rr="all" class="on">2015 to 2030</button><button type="button" data-rr="5">Last 5 years</button></div>
     <div class="dfig" id="rb_chart" style="touch-action:pan-y"></div>
     <div id="rb_tip" class="rbtip" hidden></div>
+    <p class="chhint">Move the mouse or your finger over the chart to read the values.</p>
     <div class="dleg" id="rb_leg"></div>
   </div>
   <p class="note2">Weekly closing prices since 2015 (Coin Metrics), fitted to Bitcoin's full daily history since 2014. The coloured bands after today are where the model puts each band in the future; they are not a price forecast. Information only, not financial advice.</p>

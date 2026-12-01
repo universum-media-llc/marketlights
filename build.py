@@ -453,6 +453,26 @@ def main():
         real = rates["fed"]["val"] - rates["cpi"]["yoy"] * 100
         rates["real"] = real
         rates["money"] = "expensive" if real > 1 else "cheap" if real < 0 else "neutral"
+    # two years of monthly history for the small charts in the rate tiles
+    try:
+        def monthly(series, fn=lambda v: v):
+            m = {}
+            for d in sorted(series):
+                m.setdefault(d[:7], []).append(series[d])
+            ks = sorted(m)[-25:]
+            return {"m": ks, "v": [round(fn(sum(m[k]) / len(m[k])), 3) for k in ks]}
+        if "y10" in rates:
+            rates["y10"]["hist"] = monthly(load_fred("DGS10", "2023-01-01"))
+        if "fed" in rates:
+            fh = monthly(load_fred_any("DFF", "2023-01-01")); rates["fed"]["hist"] = fh
+            if len(fh["v"]) > 7:
+                rates["fed"]["six_ago"] = fh["v"][-7]
+        if "cpi" in rates:
+            cpi2 = load_fred("CPIAUCSL", "2022-01-01"); ck = sorted(cpi2)
+            yo = {ck[i][:7]: (cpi2[ck[i]] / cpi2[ck[i - 12]] - 1) * 100 for i in range(12, len(ck))}
+            ks = sorted(yo)[-25:]; rates["cpi"]["hist"] = {"m": ks, "v": [round(yo[k], 2) for k in ks]}
+    except Exception as e:
+        print("no rate history", e)
     # silver, platinum, palladium: live spot from gold-api.com (price only; we keep our own daily history)
     metals = []
     for sym, nm in (("XAG", "Silver"), ("XPT", "Platinum"), ("XPD", "Palladium")):
