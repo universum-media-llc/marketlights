@@ -71,6 +71,13 @@ EXTRA_CSS = """
 .val b{display:block;font:700 26px "Barlow Semi Condensed",Inter,sans-serif;color:var(--cc,var(--c-gold))}
 .val span{font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .note2{font-size:13px;color:var(--mute);margin:0}
+.note2{font-size:15.5px!important;color:#dfe3e7!important;line-height:1.55}
+.tgrp>span{font-size:14px!important}
+.tgrp a{font-size:14px!important}
+.prose p{font-size:17px;line-height:1.6}
+.prose h1 + p{color:#dfe3e7!important;font-size:18px!important}
+.fcalc .fhint{font-size:14px!important;color:#c3c8ce!important}
+.swipe{font-size:14px!important}
 .cdisp{border:2px solid var(--cc);border-radius:12px;background:var(--bg);padding:10px 14px;text-align:right;min-height:84px;display:grid;align-content:end}
 .cexpr{font:600 15px Inter,sans-serif;color:var(--mute);min-height:20px;word-break:break-all}
 .cout{display:block;font:700 38px/1.1 "Barlow Semi Condensed",Inter,sans-serif;color:var(--ink);word-break:break-all}

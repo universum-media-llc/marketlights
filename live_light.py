@@ -23,7 +23,7 @@ for f, url in GET.items():
     subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f), url], check=True)
 
 # Stock indexes and the 10-year US yield for the Compare page (US Federal Reserve FRED). Never fatal.
-for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF", "WALCL", "WTREGEN", "RRPONTSYD", "M2SL", "GFDEGDQ188S", "GFDEBTN", "GDP", "A091RC1Q027SBEA", "FGRECPT", "T10Y2Y", "SAHMREALTIME", "STLFSI4"):
+for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF", "WALCL", "WTREGEN", "RRPONTSYD", "M2SL", "GFDEGDQ188S", "GFDEBTN", "GDP", "A091RC1Q027SBEA", "FGRECPT", "T10Y2Y", "SAHMREALTIME", "STLFSI4", "POPTHM"):
     r = subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f"fred_{sid}.csv"), f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
     print("fred", sid, "ok" if r.returncode == 0 else "FAILED")
 
@@ -98,3 +98,14 @@ for name, f, use_fng, st in assets:
     L = r["latest"]
     rp = f"{L['realized_price']:,.0f}" if L["realized_price"] else "-"
     print(f"| {L['date']} | {name} | {L['phase']} | {L['price']:,.2f} | {L['rsi']:.0f} | {fng_today if use_fng else '-'} | {'strong' if dollar_today else 'weak'} | {rp} |")
+
+# US national debt to the penny (US Treasury, fiscaldata.treasury.gov, public domain, daily). Never fatal.
+try:
+    r = subprocess.run(["curl", "-s", "-m", "60", "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/debt_to_penny?sort=-record_date&page%5Bsize%5D=400&fields=record_date,tot_pub_debt_out_amt"], capture_output=True, text=True)
+    rows = [[x["record_date"], float(x["tot_pub_debt_out_amt"])] for x in __import__("json").loads(r.stdout)["data"]]
+    if len(rows) > 50:
+        with open(os.path.join(DATA, "debt_penny.json"), "w") as fh:
+            __import__("json").dump(rows, fh)
+    print("debt to the penny", len(rows))
+except Exception as e:
+    print("debt to the penny FAILED", e)

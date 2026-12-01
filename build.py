@@ -241,10 +241,40 @@ def debt_data():
     y_now = y10[yd]
     lastd = max(debt); lasti = max(k for k in intr if k in rec)
     gap = y_now - g_now
+    # live debt clock: latest Treasury "debt to the penny" figure and its growth per second over about a year
+    clock = None
+    try:
+        import json as _j
+        rows = sorted(_j.load(open(B.D + "debt_penny.json")))
+        dl, vl = rows[-1]
+        import datetime as _dt
+        target = (_dt.date.fromisoformat(dl) - _dt.timedelta(days=365)).isoformat()
+        old = [r for r in rows if r[0] <= target]
+        if old:
+            d0, v0 = old[-1]
+        else:
+            ks = sorted(debt); d0, v0 = ks[-5], debt[ks[-5]] * 1e6; dl2, vl2 = ks[-1], debt[ks[-1]] * 1e6
+        secs = (_dt.date.fromisoformat(dl) - _dt.date.fromisoformat(d0)).days * 86400 if old else (_dt.date.fromisoformat(dl2) - _dt.date.fromisoformat(d0)).days * 86400
+        rate = ((vl - v0) if old else (vl2 - v0)) / secs
+        clock = {"date": dl, "debt": round(vl), "per_sec": round(rate, 2), "src": "treasury"}
+    except Exception as e:
+        print("no debt clock from Treasury", e)
+        ks = sorted(debt)
+        if len(ks) > 5:
+            import datetime as _dt
+            secs = (_dt.date.fromisoformat(ks[-1]) - _dt.date.fromisoformat(ks[-5])).days * 86400
+            clock = {"date": ks[-1], "debt": round(debt[ks[-1]] * 1e6), "per_sec": round((debt[ks[-1]] - debt[ks[-5]]) * 1e6 / secs, 2), "src": "fred"}
+    try:
+        pop = load_fred("POPTHM", "2020-01-01"); clock and clock.update(pop=pop[max(pop)] * 1000)
+    except Exception:
+        pass
+    if clock:
+        clock["int_per_sec"] = round(intr[max(intr)] * 1e9 / (365.25 * 86400), 2)
     out["now"] = {"dg": round(dg[max(dg)], 1), "dgq": max(dg), "debt": round(debt[lastd] / 1e6, 2), "debtq": lastd,
                   "y10": round(y_now, 2), "y10d": yd, "g": round(g_now, 2), "gq": lastg, "gap": round(gap, 2),
                   "int": round(intr[lasti] / rec[lasti] * 100, 1), "intq": lasti,
                   "light": "g" if gap < -0.5 else ("a" if gap <= 0.5 else "r")}
+    out["clock"] = clock
     return out
 
 
