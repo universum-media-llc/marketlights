@@ -210,6 +210,44 @@ def liquidity_data(btc, since="2020-06-01"):
     return out
 
 
+def debt_data():
+    """US debt and bonds (FRED, quarterly): debt-to-GDP, total debt, 10-year yield vs nominal GDP growth,
+    and federal interest payments as a share of federal receipts."""
+    try:
+        dg = load_fred("GFDEGDQ188S", "1966-01-01"); debt = load_fred("GFDEBTN", "1966-01-01")
+        gdp = load_fred("GDP", "1965-01-01"); y10 = load_fred("DGS10", "1966-01-01")
+        intr = load_fred("A091RC1Q027SBEA", "1966-01-01"); rec = load_fred("FGRECPT", "1966-01-01")
+    except Exception:
+        return None
+    gk = sorted(gdp)
+    growth = {gk[i]: (gdp[gk[i]] / gdp[gk[i - 4]] - 1) * 100 for i in range(4, len(gk))}
+    def qavg(series, q):  # average of daily values inside the quarter starting at q
+        y, m = int(q[:4]), int(q[5:7]); m2 = m + 3; y2 = y + (m2 > 12); m2 = m2 - 12 if m2 > 12 else m2
+        end = f"{y2}-{m2:02d}-01"; v = [series[d] for d in series if q <= d < end]
+        return sum(v) / len(v) if v else None
+    out = {"q": [], "dg": [], "y": [], "g": [], "i": []}
+    for q in sorted(dg):
+        if q < "1970-01-01":
+            continue
+        yv = qavg(y10, q); gv = growth.get(q); iv = (intr[q] / rec[q] * 100) if q in intr and q in rec and rec[q] else None
+        out["q"].append(q); out["dg"].append(round(dg[q], 1)); out["y"].append(round(yv, 2) if yv is not None else None)
+        out["g"].append(round(gv, 2) if gv is not None else None); out["i"].append(round(iv, 1) if iv is not None else None)
+    if len(out["q"]) < 40:
+        return None
+    lastg = max(growth); ks = sorted(y10); yd = ks[-1]
+    # nominal growth: average of the last 4 quarters' year-on-year growth, so one odd quarter does not swing the light
+    gl = [growth[k] for k in sorted(growth)[-4:]]
+    g_now = sum(gl) / len(gl)
+    y_now = y10[yd]
+    lastd = max(debt); lasti = max(k for k in intr if k in rec)
+    gap = y_now - g_now
+    out["now"] = {"dg": round(dg[max(dg)], 1), "dgq": max(dg), "debt": round(debt[lastd] / 1e6, 2), "debtq": lastd,
+                  "y10": round(y_now, 2), "y10d": yd, "g": round(g_now, 2), "gq": lastg, "gap": round(gap, 2),
+                  "int": round(intr[lasti] / rec[lasti] * 100, 1), "intq": lasti,
+                  "light": "g" if gap < -0.5 else ("a" if gap <= 0.5 else "r")}
+    return out
+
+
 def rainbow_data(price):
     """Power-law fit of Bitcoin's whole daily history: log10(price) = a*log10(days since 3 Jan 2009) + b."""
     import math
@@ -415,6 +453,7 @@ def main():
     data["fx"], data["fx_date"] = fx_rates()
     data["cot"] = cot_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
     data["liq"] = liquidity_data(PRICES["BTC"]) if "BTC" in PRICES else None
+    data["debt"] = debt_data()
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
