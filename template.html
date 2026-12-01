@@ -476,6 +476,31 @@ footer.band{padding-bottom:90px!important}
 /* one size for every box title on the page */
 .bh,.tile .k,.mood .lbl.bh,.chip .lbl.bh,.rtile .k,.dtile .k,.ctop .k{font:800 16px/1.25 Inter,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;color:#f2f3f5!important}
 @media(max-width:600px){.bh,.tile .k,.mood .lbl.bh,.chip .lbl.bh,.rtile .k,.dtile .k,.ctop .k{font-size:15px!important}}
+
+/* readable text everywhere: bigger and brighter */
+.mnote{font:500 19px/1.5 Inter,sans-serif!important;color:#eef0f2!important}
+.mnote b{color:#fff}
+.cotlead{font-size:18px!important;color:#eef0f2}
+.cotsrc{font-size:15px!important;color:#c3c8ce!important;line-height:1.5!important}
+.tile .s,.rtile .s,.dtile .s{font-size:16px!important;color:#dfe3e7!important;line-height:1.5!important}
+.pxl small{font-size:14px!important;color:#c3c8ce!important}
+.unitnote{font-size:14px!important;color:#c3c8ce!important}
+.boardleg{font-size:15.5px!important;color:#c9ced4!important}
+.rsparkl{font-size:13px!important;color:#a9afb6!important}
+.chhint{font-size:15px!important}
+.sig .pxv b small{font-size:14px!important}
+@media(max-width:600px){.mnote{font-size:17px!important}.tile .s,.rtile .s,.dtile .s{font-size:15.5px!important}}
+
+.dclock{border:2px solid #ff7a59;border-radius:16px;padding:18px 20px;margin:0 0 14px;background:linear-gradient(180deg,rgba(255,122,89,.10),rgba(255,122,89,.02))}
+.dclock .k{font:800 16px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f2f3f5}
+.dnum{font:800 clamp(30px,5.4vw,58px)/1.1 Inter,sans-serif;color:#ff7a59;font-variant-numeric:tabular-nums;margin:8px 0 12px;letter-spacing:.01em}
+.dsub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dsub div{background:rgba(0,0,0,.25);border-radius:10px;padding:10px 12px}.dsub span{display:block;font-size:14px;color:#c3c8ce}.dsub b{font:800 22px Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.dsub{grid-template-columns:minmax(0,1fr)}}
+.boardhint{font-size:16px!important}
+
+.msub{font:800 21px/1.2 Inter,sans-serif!important;letter-spacing:.08em!important;color:#f2f3f5!important}
+.goldsrc{font-size:16px!important;color:#dfe3e7!important;line-height:1.5}
 </style>
 </head>
 <body>
@@ -552,6 +577,7 @@ footer.band{padding-bottom:90px!important}
     </div>
     <div class="msec" id="debt" hidden>
       <div class="mhead"><h2 class="disp mtitle" style="--mc:#ff7a59" id="debt-title"></h2><p class="mnote" id="note-debt"></p></div>
+      <div class="dclock" id="dclock" hidden></div>
       <div class="debtgrid" id="debt-tiles"></div>
       <div class="box cotbox" id="debtbox"><div class="bh" id="debt-h"></div><div id="debt-chart"></div><p class="cotsrc" id="debt-src"></p></div>
       <div id="recwrap" hidden><h3 class="msub" id="rec-title"></h3><p class="mnote" id="note-rec"></p>
@@ -908,6 +934,18 @@ if (D.debt && D.debt.now) {
       <div class="s">${t('10-year yield {y}% vs economy growth + inflation {g}%.').replace('{y}', '<b>' + N.y10.toFixed(2) + '</b>').replace('{g}', '<b>' + N.g.toFixed(1) + '</b>')}</div></div>
     <div class="dtile"><div class="k">${t('Interest bill')}</div><div class="dbig">${Math.round(N.int)}¢</div>
       <div class="s">${t('{c} cents of every dollar the US government takes in go to interest ({q}).').replace('{c}', '<b>' + Math.round(N.int) + '</b>').replace('{q}', qq(N.intq))}</div></div>`;
+  if (B.clock && B.clock.debt) {
+    const C = B.clock, el = document.getElementById('dclock'); el.hidden = false;
+    const t0 = Date.parse(C.date + 'T12:00:00Z'), opened = Date.now();
+    const usd = (v) => '$' + Math.round(v).toLocaleString('en-US');
+    el.innerHTML = `<div class="dck"><div class="k">${t('US national debt, right now')} <span class="qtip" tabindex="0" role="note" data-tip="${esc(t('Starts from the US Treasury figure of {d} and adds the average growth of the past year, second by second. An estimate between official updates.').replace('{d}', day(C.date)))}">?</span></div><div class="dnum" id="dnum"></div></div>
+      <div class="dsub"><div><span>${t('Per person in the US')}</span><b id="dpp"></b></div><div><span>${t('Growing by')}</span><b>${usd(C.per_sec)} ${t('a second')}</b></div><div><span>${t('Interest paid since you opened this page')}</span><b id="dint"></b></div></div>`;
+    const tick = () => { const now = Date.now(), v = C.debt + C.per_sec * (now - t0) / 1000;
+      document.getElementById('dnum').textContent = usd(v);
+      if (C.pop) document.getElementById('dpp').textContent = usd(v / C.pop);
+      document.getElementById('dint').textContent = usd(C.int_per_sec * (now - opened) / 1000); };
+    tick(); setInterval(() => { if (!document.hidden) tick(); }, 100);
+  }
   document.getElementById('debt-h').textContent = t('US debt and bonds since 1970');
   document.getElementById('debt-src').textContent = t('Source: US Federal Reserve (FRED): federal debt to GDP, nominal GDP, 10-year Treasury yield, federal interest payments and receipts. Quarterly; the latest figures are one to two quarters behind. Not financial advice.');
   const pc1 = (v) => v.toFixed(1) + '%';
