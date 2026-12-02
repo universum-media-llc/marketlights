@@ -73,7 +73,7 @@ EXTRA_CSS = """
 .note2{font-size:13px;color:var(--mute);margin:0}
 .note2{font-size:15.5px!important;color:#dfe3e7!important;line-height:1.55}
 .tgrp>span{font-size:14px!important}
-.tgrp a{font-size:14px!important}
+.tgrp a{font-size:14px!important} /* menus: bigger, they matter */ .topnav a{font-size:14.5px!important;padding:9px 10px!important;letter-spacing:.03em!important} .tgrp>span{font-size:15px!important} .tgrp a{font-size:15px!important;padding:8px 14px!important} @media(max-width:600px){.topnav a{font-size:14px!important;padding:9px 13px!important}.tgrp a{font-size:14px!important;padding:7px 12px!important}} 
 .prose p{font-size:17px;line-height:1.6}
 .prose h1 + p{color:#dfe3e7!important;font-size:18px!important}
 .fcalc .fhint{font-size:14px!important;color:#c3c8ce!important}

@@ -196,7 +196,7 @@ footer p{max-width:80ch;margin:0 0 10px}
 @media(max-width:600px){.tile .v{font-size:24px}.tile .v svg{width:24px;height:24px}.strip{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.sig .ph{font-size:22px}}
 
 
-.topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
 .topnav a:hover{border-color:var(--amb)}.topnav a.on{border-color:var(--amb);color:var(--amb)}
 .top{align-items:center!important}
@@ -505,6 +505,25 @@ footer.band{padding-bottom:90px!important}
 .fxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 16px}
 @media(max-width:860px){.fxgrid{grid-template-columns:minmax(0,1fr)}}
 #fxwrap .msub{margin-top:22px}
+
+/* ===== Heading system ===== */
+.l2{font:700 30px/1.15 "Barlow Semi Condensed",Inter,sans-serif!important;text-transform:uppercase!important;letter-spacing:.03em!important;color:var(--sc,#e3bb72)!important;
+  border:0!important;border-left:6px solid var(--sc,#e3bb72)!important;border-image:none!important;padding:2px 0 2px 14px!important;margin:34px 0 12px!important;width:auto!important;display:block!important;background:none!important;scroll-margin-top:16px}
+.cotbox > .l2{margin-top:0!important}
+#debtsub.l2{margin-top:6px!important}
+.chsec.l2{margin:40px 0 -6px!important}
+@media(max-width:600px){.l2{font-size:24px!important}}
+.subnav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 18px}
+.subnav span{font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c3c8ce;margin-right:4px}
+.subnav a{font:700 15px Inter,sans-serif;color:#f2f3f5;text-decoration:none;padding:7px 14px;border:2px solid var(--sc,#e3bb72);border-radius:999px;background:color-mix(in srgb,var(--sc,#e3bb72) 10%,transparent);transition:transform .12s}
+.subnav a::after{content:" ↓";color:var(--sc,#e3bb72)}
+.subnav a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--sc,#e3bb72) 22%,transparent)}
+
+/* menus: bigger, they matter */
+.topnav a{font-size:14.5px!important;padding:9px 10px!important;letter-spacing:.03em!important}
+.tgrp>span{font-size:15px!important}
+.tgrp a{font-size:15px!important;padding:8px 14px!important}
+@media(max-width:600px){.topnav a{font-size:14px!important;padding:9px 13px!important}.tgrp a{font-size:14px!important;padding:7px 12px!important}}
 </style>
 </head>
 <body>
@@ -583,6 +602,7 @@ footer.band{padding-bottom:90px!important}
     </div>
     <div class="msec" id="debt" hidden>
       <div class="mhead"><h2 class="disp mtitle" style="--mc:#ff7a59" id="debt-title"></h2><p class="mnote" id="note-debt"></p></div>
+      <h3 class="msub" id="debtsub"></h3>
       <div class="dclock" id="dclock" hidden></div>
       <div class="debtgrid" id="debt-tiles"></div>
       <div class="box cotbox" id="debtbox"><div class="bh" id="debt-h"></div><div id="debt-chart"></div><p class="cotsrc" id="debt-src"></p></div>
@@ -942,6 +962,7 @@ if (D.debt && D.debt.now) {
   const TIPB = t('If investors feared the US debt, they would demand a 10-year yield above the economy\'s growth plus inflation. Yield more than 0.5 points below = calm; within 0.5 points = watch; more than 0.5 points above = worried.');
   const qtip = (x) => `<span class="qtip" tabindex="0" role="note" aria-label="${esc(x)}" data-tip="${esc(x)}">?</span>`;
   document.getElementById('debt-title').textContent = t('Debt & Bonds');
+  document.getElementById('debtsub').textContent = t('US debt and bonds');
   document.getElementById('note-debt').innerHTML = t(N.gap < 0 ? 'US debt is {dg}% of the economy. The bond market is {w}: the 10-year yield is {gap} points below growth plus inflation.' : 'US debt is {dg}% of the economy. The bond market is {w}: the 10-year yield is {gap} points above growth plus inflation.')
     .replace('{dg}', '<b>' + N.dg.toFixed(0) + '</b>').replace('{w}', `<b style="color:${lcol}">${esc(word.toLowerCase())}</b>`).replace('{gap}', '<b>' + gapAbs + '</b>');
   const pos = Math.min(100, N.dg / 150 * 100);
@@ -1344,6 +1365,22 @@ metalTick(); setInterval(() => { if (!document.hidden) metalTick(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) liveTick(); });
 const ro = new ResizeObserver((es) => es.forEach((e) => drawSpark(e.target)));
 document.querySelectorAll('.fig').forEach((f) => ro.observe(f));
+
+/* One heading system: L1 section title, L2 topic title (same look everywhere, section colour), L3 box title.
+   Each section gets a row of links to its topics, so nothing is lost in the middle. */
+{ const SECCOL = {crypto: 'var(--c-btc)', stocks: 'var(--c-spx)', commodities: 'var(--c-gold)', rates: 'var(--usd)', debt: '#ff7a59'};
+  const DET = {crypto: ['crypto'], stocks: ['stocks'], commodities: ['metals', 'energy']};
+  document.querySelectorAll('.msec').forEach((sec) => {
+    if (sec.hidden) return;
+    const col = SECCOL[sec.id] || 'var(--gold)'; sec.style.setProperty('--sc', col);
+    const subs = [...sec.querySelectorAll('.msub, .cotbox:not(#debtbox):not(#recbox) > .bh')].filter((h) => !h.closest('[hidden]') && h.textContent.trim());
+    const links = subs.map((h, i) => { h.classList.add('l2'); const tgt = h.closest('.cotbox') || h; if (!tgt.id) tgt.id = sec.id + '-topic' + i; return `<a href="#${tgt.id}">${esc(h.textContent.trim())}</a>`; });
+    (DET[sec.id] || []).forEach((k) => { const d = document.getElementById(k + '-detail'); if (d) { d.style.setProperty('--sc', col); links.push(`<a href="#${d.id}">${esc(d.textContent.trim())}</a>`); } });
+    if (links.length) { const nav = document.createElement('nav'); nav.className = 'subnav'; nav.setAttribute('aria-label', 'Topics');
+      nav.innerHTML = `<span>${esc(t('In this section'))}</span>` + links.join(''); sec.querySelector('.mhead').after(nav); }
+  });
+  document.querySelectorAll('.chsec').forEach((h) => h.classList.add('l2'));
+}
 
 
 }
