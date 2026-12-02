@@ -372,7 +372,7 @@ footer.band{padding-bottom:90px!important}
 .langs span{font-size:15px;line-height:1}
 .kr .dist{white-space:normal}.kr>span:first-child{flex:1 1 auto;min-width:0}.kr>span:last-child{flex:0 1 auto;min-width:0}
 /* market sections */
-:root{--c-spx:#4f8df7;--c-ndq:#22c1dc;--c-dji:#9fb0c4;--c-brent:#d9894a;--c-wti:#b8743f;--c-ngas:#4fb3bf;--c-xag:#c9ced6;--c-xpt:#a9c6d9;--c-xpd:#c7b6e0}
+:root{--c-spx:#4f8df7;--c-ndq:#22c1dc;--c-dji:#9fb0c4;--c-brent:#d9894a;--c-wti:#b8743f;--c-ngas:#4fb3bf;--c-xag:#e6e9ee;--c-xpt:#4fd1e8;--c-xpd:#b58cff}
 .rbar{display:flex;gap:6px;margin:4px 0 10px}.rbar button{font:700 12.5px Inter,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--gl);background:transparent;color:var(--mute);cursor:pointer}.rbar button.on{color:var(--ink);background:rgba(201,162,39,.18)}
 .chwrap{position:relative}.chwrap svg{touch-action:pan-y;cursor:crosshair}.tip{position:absolute;top:6px;z-index:3;background:#0d0f11;border:1px solid var(--gl);border-radius:10px;padding:8px 10px;font:500 13px Inter,sans-serif;color:var(--ink);pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
 .tip .tipd{font-weight:800;margin-bottom:4px}.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chhint{font-size:12px;color:var(--mute);margin:6px 0 0}
@@ -424,8 +424,8 @@ footer.band{padding-bottom:90px!important}
 #row-metals .sig .ppill,#paxg .ppill{border-color:transparent!important;background:linear-gradient(#fff,#fff) padding-box,var(--mg) border-box!important}
 #row-metals .sig:nth-child(1),#paxg{--mg:linear-gradient(135deg,#fff3b0,#e0b93a 30%,#8a6a12 55%,#f5d76e 80%,#b8901f)}
 #row-metals .sig:nth-child(2){--mg:linear-gradient(135deg,#ffffff,#b8c0cc 30%,#59616d 55%,#eef1f5 80%,#8d95a1)}
-#row-metals .sig:nth-child(3){--mg:linear-gradient(135deg,#f2fbff,#8fc0d8 30%,#2f6177 55%,#d8eef7 80%,#5d8ea5)}
-#row-metals .sig:nth-child(4){--mg:linear-gradient(135deg,#fbf6ff,#c7a6f2 30%,#5e3d8f 55%,#eadcfd 80%,#9472c4)}
+#row-metals .sig:nth-child(3){--mg:linear-gradient(135deg,#e8fbff,#4fd1e8 30%,#0e6f86 55%,#bff2fb 80%,#2aa7c2)}
+#row-metals .sig:nth-child(4){--mg:linear-gradient(135deg,#f6efff,#b58cff 30%,#4b2a8a 55%,#e2d2ff 80%,#8a5ee0)}
 
 /* Debt & Bonds */
 .debtgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
@@ -524,6 +524,10 @@ footer.band{padding-bottom:90px!important}
 .tgrp>span{font-size:15px!important}
 .tgrp a{font-size:15px!important;padding:8px 14px!important}
 @media(max-width:600px){.topnav a{font-size:14px!important;padding:9px 13px!important}.tgrp a{font-size:14px!important;padding:7px 12px!important}}
+
+/* minimum readable size: nothing under 14px */
+.scale .ticks span,.tile .lab,.tile .zones span,.tile .lgv span,.thermo .lab,.seg button,.board a b,.mkstats small,th,.rel a,.dends span,.pxl small,.subnav span{font-size:14px!important}
+.board a b{letter-spacing:.04em!important}
 </style>
 </head>
 <body>
