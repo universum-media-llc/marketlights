@@ -181,6 +181,36 @@ def _pref(lang):
 from guides_extra import EXTRA as _EXTRA
 GUIDES += _EXTRA
 
+
+REL_T = {"en": "Live data for this guide", "es": "Datos en vivo de esta guía", "fr": "Données en direct pour ce guide"}
+REL_N = {"/track-record/": ("Track record of the lights", "Historial de los semáforos", "Historique des feux"), "/": ("All markets today", "Todos los mercados hoy", "Tous les marchés aujourd'hui"), "/bitcoin/": ("Bitcoin Today", "Bitcoin hoy", "Le Bitcoin aujourd'hui"),
+         "/gold/": ("Gold Today", "Oro hoy", "L'or aujourd'hui"), "/sp500/": ("S&P 500 Today", "S&P 500 hoy", "S&P 500 aujourd'hui"),
+         "/oil/": ("Oil Today", "Petróleo hoy", "Le pétrole aujourd'hui"), "/#rates": ("Dollar & Rates", "Dólar y tipos", "Dollar et taux"),
+         "/#debt": ("Debt & Recession", "Deuda y recesión", "Dette et récession"), "/gold-price-per-gram/": ("Gold Price per Gram", "Precio del oro por gramo", "Prix de l'or au gramme"),
+         "/bitcoin-rainbow-chart/": ("Bitcoin Rainbow Chart", "Gráfico arcoíris de Bitcoin", "Graphique arc-en-ciel du Bitcoin"),
+         "/bitcoin-signal-today/": ("Bitcoin Signal Today", "Señal de Bitcoin hoy", "Signal Bitcoin du jour"), "/currency-converter/": ("Currency Converter", "Conversor de divisas", "Convertisseur de devises")}
+REL = {"how-the-lights-work": ["/track-record/", "/", "/bitcoin/", "/gold/", "/sp500/"], "how-to-read-the-gold-price": ["/gold/", "/gold-price-per-gram/"],
+       "bitcoin-cycles-explained": ["/bitcoin/", "/bitcoin-rainbow-chart/", "/bitcoin-signal-today/"], "dollar-rates-and-markets": ["/#rates", "/sp500/", "/currency-converter/"],
+       "us-debt-and-bonds-explained": ["/#debt", "/gold/"], "recession-signals-explained": ["/#debt", "/sp500/"], "what-moves-the-gold-price": ["/gold/", "/oil/", "/#rates"]}
+LI3 = {"en": 0, "es": 1, "fr": 2}
+
+
+def _related(slug, lang):
+    links = REL.get(slug)
+    if not links:
+        return ""
+    a = "".join(f'<a href="{h}" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 13px;border:1px solid var(--gl);border-radius:999px;text-decoration:none;font-weight:700">{REL_N[h][LI3[lang]]}</a>' for h in links)
+    return f'<div style="margin-top:22px;padding:14px 16px;border:1px solid var(--gl);border-radius:14px;background:var(--panel)"><b style="display:block;margin-bottom:6px;color:#ffd24a">{REL_T[lang]}</b>{a}</div>'
+
+
+def _ld(gt, gd, lang, slug):
+    import json as _j
+    p = "" if lang == "en" else "/" + lang
+    return '<script type="application/ld+json">' + _j.dumps({"@context": "https://schema.org", "@type": "Article", "headline": gt, "description": gd, "inLanguage": lang,
+        "mainEntityOfPage": f"https://marketlights.net{p}/guides/{slug}/", "image": "https://marketlights.net/og.png",
+        "author": {"@type": "Organization", "name": "MarketLights", "url": "https://marketlights.net/"},
+        "publisher": {"@type": "Organization", "name": "Universum Media LLC"}}, ensure_ascii=False) + "</script>"
+
 def write_all(here, tpl, D, slugs):
     """Write /guides/ and /guides/<slug>/ in EN/ES/FR. Returns the list of URL paths."""
     import pages, page_i18n
@@ -195,7 +225,7 @@ def write_all(here, tpl, D, slugs):
         for g in GUIDES:
             gt, gd, gb = g[lang]
             others = "".join(f'<li><a href="{p}/guides/{o["slug"]}/">{o[lang][0]}</a></li>' for o in GUIDES if o is not g)
-            body = CSS + f'<article class="prose guide"><h1 class="disp">{gt}</h1>{gb}<p style="margin-top:26px;color:var(--mute)"><i>{NOTE[lang]}</i></p><h2 class="disp">{INDEX[lang][2]}</h2><ul>{others}</ul></article>'
+            body = CSS + f'<article class="prose guide"><h1 class="disp">{gt}</h1>{gb}{_related(g['slug'], lang)}<p style="margin-top:26px;color:var(--mute)"><i>{NOTE[lang]}</i></p><h2 class="disp">{INDEX[lang][2]}</h2><ul>{others}</ul></article>' + _ld(gt, gd, lang, g['slug'])
             pages_out.append((f"guides/{g['slug']}", f"{gt} · MarketLights", gd, body))
         for slug, t, d, b in pages_out:
             html = pages.shell(tpl, t, d, f"/{slug}/", b)

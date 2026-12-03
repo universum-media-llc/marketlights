@@ -28,7 +28,7 @@ HEAD = {
 STATIC = P(
     ("Overview", "Resumen", "Aperçu"), ("Crypto", "Cripto", "Crypto"), ("Stocks", "Bolsa", "Bourse"),
     ("Commodities", "Materias primas", "Matières premières"), ("Dollar &amp; Rates", "Dólar y tipos", "Dollar et taux"), ("Debt &amp; Recession", "Deuda y recesión", "Dette et récession"),
-    ("Compare", "Comparar", "Comparer"), ("Guides", "Guías", "Guides"), ("Gold Today", "Oro hoy", "L'or aujourd'hui"), ("About", "Quiénes somos", "À propos"), ("Contact", "Contacto", "Contact"),
+    ("Compare", "Comparar", "Comparer"), ("Guides", "Guías", "Guides"), ("Gold Today", "Oro hoy", "L'or aujourd'hui"), ("Bitcoin Today", "Bitcoin hoy", "Le Bitcoin aujourd'hui"), ("Ethereum Today", "Ethereum hoy", "L'Ethereum aujourd'hui"), ("S&P 500 Today", "S&P 500 hoy", "S&P 500 aujourd'hui"), ("Oil Today", "Petróleo hoy", "Le pétrole aujourd'hui"), ("Free Widget", "Widget gratis", "Widget gratuit"), ("Track Record", "Historial", "Historique"), ("S&amp;P 500 Today", "S&amp;P 500 hoy", "S&amp;P 500 aujourd'hui"), ("About", "Quiénes somos", "À propos"), ("Contact", "Contacto", "Contact"),
     ("Updated", "Actualizado", "Mis à jour"), ("Date &amp; time", "Fecha y hora", "Date et heure"), ("Last update", "Última actualización", "Dernière mise à jour"), ("Your time zone", "Tu zona horaria", "Votre fuseau horaire"),
     ("Lights &amp; charts", "Luces y gráficos", "Feux et graphiques"), ("Daily close", "Cierre diario", "Clôture du jour"),
     ("Next update", "Próxima actualización", "Prochaine mise à jour"), ("Every day 02:20 UTC", "Cada día 02:20 UTC", "Chaque jour 02:20 UTC"),
