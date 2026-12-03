@@ -178,6 +178,9 @@ def _pref(lang):
     return "" if lang == "en" else "/" + lang
 
 
+from guides_extra import EXTRA as _EXTRA
+GUIDES += _EXTRA
+
 def write_all(here, tpl, D, slugs):
     """Write /guides/ and /guides/<slug>/ in EN/ES/FR. Returns the list of URL paths."""
     import pages, page_i18n

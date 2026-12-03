@@ -8,7 +8,7 @@ import json, os, re
 COMPANY = "Universum Media LLC"
 ADDRESS = "30 N Gould St, STE R, Sheridan, WY 82801, USA"
 EMAIL = "contact@marketlights.net"
-UPDATED = "26 November 2026"
+UPDATED = "3 December 2026"
 
 TOOL_LINKS = [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/compare/", "Compare Markets"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/zakat-calculator/", "Zakat Calculator"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]
 import i18n as _I18N
@@ -463,10 +463,12 @@ PRIVACY = f"""
 <p><b>Saved settings on your device.</b> Your chosen currency and time zone are stored in your browser (local storage) so they are remembered next time. They never leave your device.</p>''')}
 {box("Services We Use", '''<ul>
 <li><b>Cloudflare</b> hosts and protects the site. Like any web host it processes technical data such as your IP address and browser type to deliver the page and stop attacks.</li>
+<li><b>Cloudflare Web Analytics</b> counts visits (pages viewed, country, device type) to help us improve the site. It uses no cookies and does not track you across other websites.</li>
 <li><b>Coinbase</b>: your browser asks Coinbase's public price service for the LIVE prices and exchange rates, so Coinbase receives your IP address.</li>
 <li><b>Gold-API</b>: on the converter page your browser asks gold-api.com for the live silver price, so it receives your IP address.</li>
 <li><b>Google Fonts</b>: the page fonts load from Google's servers, so Google receives your IP address.</li>
 <li><b>Google AdSense</b> (when ads are shown): Google and its partners may use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads at <a href="https://adssettings.google.com" rel="noopener">adssettings.google.com</a> and learn more at <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a>. Where the law requires it, you will be asked for consent first.</li>
+<li><b>Consent in Europe</b>: visitors from the EU, the UK and Switzerland see a consent message from Google (a certified consent tool) before any advertising cookies are used. You can accept, refuse, or choose purposes one by one, and change your choice at any time with the privacy link on the page.</li>
 </ul>''')}
 {box("Your Rights", '''<p>Depending on where you live (for example the EU, UK or California), you may have the right to access, correct or delete personal data about you and to object to its use. Because we hold almost no personal data, most requests are simple: write to us and we will answer within 30 days.</p>''')}
 {box("Children", '''<p>This site is not aimed at children under 16 and we do not knowingly collect their data.</p>''')}
