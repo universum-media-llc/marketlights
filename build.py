@@ -609,6 +609,8 @@ def main():
         h = tpl
         try:
             h = h.replace("<!--SHARE-->", _share.bar(lang, data["data_date"]))
+            import tour as _tour
+            h = h.replace("<!--PICKER-->", _tour.picker(lang))
             if lang in _shot:
                 h = h.replace("https://marketlights.net/og.png", f"https://marketlights.net/{_shot[lang]}?v={data['data_date']}")
         except Exception as e:
