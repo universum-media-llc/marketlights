@@ -33,7 +33,7 @@ TOOLBAR_CSS = """<style>
 def toolbar(path="/"):
     on = lambda h: ' class="on"' if h == path else ""
     rows = "".join(f'<div class="tgrp" style="--tc:{c}"><span>{n}</span>' + "".join(f'<a href="{h}"{on(h)}{" data-opencalc" if h.startswith("#") else ""}>{t}</a>' for h, t in links) + "</div>" for n, c, links in TOOL_GROUPS)
-    return TOOLBAR_CSS + f'<nav class="toolbar" aria-label="Free tools">{rows}</nav>'
+    return TOOLBAR_CSS + f'<nav class="toolbar" id="toolbar" aria-label="Free tools">{rows}</nav>'
 
 
 EXTRA_CSS = """
