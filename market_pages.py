@@ -172,3 +172,114 @@ def write_all(here, tpl, data, D, slugs):
         open(os.path.join(out, "index.html"), "w").write(html)
         made.append(("" if lang == "en" else "/" + lang) + "/gold/")
     return made
+
+
+# ---- More market pages (3 Dec 2026): Bitcoin, Ethereum, S&P 500, Brent oil. Same layout as /gold/. ----
+MKT = {
+ "BTC": {"slug": "bitcoin", "col": "#f7931a", "live": "BTC-USD",
+   "title": ("Bitcoin Price Today: Signal, Trend and Cycle", "Precio de Bitcoin hoy: señal, tendencia y ciclo", "Prix du Bitcoin aujourd'hui : signal, tendance et cycle"),
+   "desc": ("Today's Bitcoin price with a daily traffic light, its trend, distance from the record, a 2-year chart and the live price. Is Bitcoin going up or down? One clear reading.",
+            "El precio de Bitcoin hoy con un semáforo diario, su tendencia, la distancia al récord, un gráfico de 2 años y el precio en vivo. ¿Sube o baja Bitcoin? Una lectura clara.",
+            "Le prix du Bitcoin aujourd'hui avec un feu quotidien, sa tendance, l'écart avec le record, un graphique sur 2 ans et le prix en direct. Le Bitcoin monte-t-il ou baisse-t-il ? Une lecture claire."),
+   "h1": ("Bitcoin Price Today", "Precio de Bitcoin hoy", "Prix du Bitcoin aujourd'hui"),
+   "why": ("Bitcoin moves in cycles of roughly four years, tied to its halving, global money supply and the mood of the crowd. It tends to rise when money is cheap and the dollar weakens, and to fall hard after euphoria. Read the guide: <a href=\"/guides/bitcoin-cycles-explained/\">Bitcoin cycles explained</a>.",
+           "Bitcoin se mueve en ciclos de unos cuatro años, ligados a su halving, a la cantidad de dinero en el mundo y al ánimo del público. Suele subir cuando el dinero es barato y el dólar se debilita, y caer con fuerza después de la euforia. Lee la guía: <a href=\"/guides/bitcoin-cycles-explained/\">Los ciclos de Bitcoin explicados</a>.",
+           "Le Bitcoin évolue par cycles d'environ quatre ans, liés à son halving, à la masse monétaire mondiale et à l'humeur de la foule. Il monte souvent quand l'argent est bon marché et que le dollar faiblit, et chute fortement après l'euphorie. Lire le guide : <a href=\"/guides/bitcoin-cycles-explained/\">Les cycles du Bitcoin expliqués</a>."),
+   "tools": [("/bitcoin-signal-today/", ("Bitcoin Signal Today", "Señal de Bitcoin hoy", "Signal Bitcoin du jour")), ("/bitcoin-rainbow-chart/", ("Bitcoin Rainbow Chart", "Gráfico arcoíris de Bitcoin", "Graphique arc-en-ciel du Bitcoin")),
+             ("/bitcoin-dca-calculator/", ("Bitcoin DCA Calculator", "Calculadora DCA de Bitcoin", "Calculateur DCA Bitcoin")), ("/crypto-profit-calculator/", ("Crypto Profit Calculator", "Calculadora de ganancias cripto", "Calculateur de profits crypto")),
+             ("/ethereum/", ("Ethereum Today", "Ethereum hoy", "L'Ethereum aujourd'hui"))],
+   "src": ("Daily light and history: Coin Metrics. Live price: Coinbase.", "Luz diaria e historial: Coin Metrics. Precio en vivo: Coinbase.", "Feu quotidien et historique : Coin Metrics. Prix en direct : Coinbase.")},
+ "ETH": {"slug": "ethereum", "col": "#8c8cf7", "live": "ETH-USD",
+   "title": ("Ethereum Price Today: Signal, Trend and Cycle", "Precio de Ethereum hoy: señal, tendencia y ciclo", "Prix de l'Ethereum aujourd'hui : signal, tendance et cycle"),
+   "desc": ("Today's Ethereum price with a daily traffic light, its trend, distance from the record, a 2-year chart and the live price.",
+            "El precio de Ethereum hoy con un semáforo diario, su tendencia, la distancia al récord, un gráfico de 2 años y el precio en vivo.",
+            "Le prix de l'Ethereum aujourd'hui avec un feu quotidien, sa tendance, l'écart avec le record, un graphique sur 2 ans et le prix en direct."),
+   "h1": ("Ethereum Price Today", "Precio de Ethereum hoy", "Prix de l'Ethereum aujourd'hui"),
+   "why": ("Ethereum usually follows Bitcoin's cycle but swings harder both ways. It does best when crypto as a whole is rising and money is cheap. See <a href=\"/guides/bitcoin-cycles-explained/\">Bitcoin cycles explained</a>.",
+           "Ethereum suele seguir el ciclo de Bitcoin, pero se mueve con más fuerza en ambos sentidos. Le va mejor cuando todo el mercado cripto sube y el dinero es barato. Mira <a href=\"/guides/bitcoin-cycles-explained/\">Los ciclos de Bitcoin explicados</a>.",
+           "L'Ethereum suit souvent le cycle du Bitcoin mais varie plus fort dans les deux sens. Il réussit le mieux quand toute la crypto monte et que l'argent est bon marché. Voir <a href=\"/guides/bitcoin-cycles-explained/\">Les cycles du Bitcoin expliqués</a>."),
+   "tools": [("/bitcoin/", ("Bitcoin Today", "Bitcoin hoy", "Le Bitcoin aujourd'hui")), ("/crypto-profit-calculator/", ("Crypto Profit Calculator", "Calculadora de ganancias cripto", "Calculateur de profits crypto")), ("/compare/", ("Compare Markets", "Comparar mercados", "Comparer les marchés"))],
+   "src": ("Daily light and history: Coin Metrics. Live price: Coinbase.", "Luz diaria e historial: Coin Metrics. Precio en vivo: Coinbase.", "Feu quotidien et historique : Coin Metrics. Prix en direct : Coinbase.")},
+ "SPX": {"slug": "sp500", "col": "#4f8df7", "live": None,
+   "title": ("S&P 500 Today: Signal, Trend and Fear Index", "S&P 500 hoy: señal, tendencia e índice del miedo", "S&P 500 aujourd'hui : signal, tendance et indice de la peur"),
+   "desc": ("Today's S&P 500 with a daily traffic light, its trend, distance from the record and a 2-year chart. Is the stock market going up or down? One clear reading.",
+            "El S&P 500 hoy con un semáforo diario, su tendencia, la distancia al récord y un gráfico de 2 años. ¿Sube o baja la bolsa? Una lectura clara.",
+            "Le S&P 500 aujourd'hui avec un feu quotidien, sa tendance, l'écart avec le record et un graphique sur 2 ans. La Bourse monte-t-elle ou baisse-t-elle ? Une lecture claire."),
+   "h1": ("S&P 500 Today", "S&P 500 hoy", "S&P 500 aujourd'hui"),
+   "why": ("The S&P 500 holds 500 of the largest US companies. It rises with company profits and falls when interest rates jump, recessions arrive or fear spikes (watch the VIX). Read <a href=\"/guides/recession-signals-explained/\">Recession signals explained</a> and <a href=\"/guides/dollar-rates-and-markets/\">the dollar, rates and markets</a>.",
+           "El S&P 500 reúne 500 de las mayores empresas de EE. UU. Sube con los beneficios de las empresas y cae cuando suben los tipos de interés, llega una recesión o se dispara el miedo (mira el VIX). Lee <a href=\"/guides/recession-signals-explained/\">Señales de recesión explicadas</a> y <a href=\"/guides/dollar-rates-and-markets/\">el dólar, los tipos y los mercados</a>.",
+           "Le S&P 500 regroupe 500 des plus grandes entreprises américaines. Il monte avec les bénéfices et baisse quand les taux grimpent, qu'une récession arrive ou que la peur s'envole (regardez le VIX). Lire <a href=\"/guides/recession-signals-explained/\">Les signaux de récession expliqués</a> et <a href=\"/guides/dollar-rates-and-markets/\">le dollar, les taux et les marchés</a>."),
+   "tools": [("/compare/", ("Compare Markets", "Comparar mercados", "Comparer les marchés")), ("/percentage-calculator/", ("Percentage Calculator", "Calculadora de porcentajes", "Calculateur de pourcentage"))],
+   "src": ("Daily light and history: FRED (Federal Reserve Bank of St. Louis), one trading day behind.", "Luz diaria e historial: FRED (Reserva Federal de St. Louis), un día hábil de retraso.", "Feu quotidien et historique : FRED (Réserve fédérale de Saint-Louis), avec un jour de bourse de retard.")},
+ "BRENT": {"slug": "oil", "col": "#c58a5a", "live": None,
+   "title": ("Oil Price Today: Brent Signal and Trend", "Precio del petróleo hoy: señal y tendencia del Brent", "Prix du pétrole aujourd'hui : signal et tendance du Brent"),
+   "desc": ("Today's Brent oil price with a daily traffic light, its trend, distance from the record and a 2-year chart.",
+            "El precio del petróleo Brent hoy con un semáforo diario, su tendencia, la distancia al récord y un gráfico de 2 años.",
+            "Le prix du pétrole Brent aujourd'hui avec un feu quotidien, sa tendance, l'écart avec le record et un graphique sur 2 ans."),
+   "h1": ("Oil Price Today (Brent)", "Precio del petróleo hoy (Brent)", "Prix du pétrole aujourd'hui (Brent)"),
+   "why": ("Oil moves with world growth, OPEC+ supply decisions, wars and the dollar. Expensive oil feeds inflation, which can keep interest rates high. See <a href=\"/guides/dollar-rates-and-markets/\">the dollar, rates and markets</a>.",
+           "El petróleo se mueve con el crecimiento mundial, las decisiones de producción de la OPEP+, las guerras y el dólar. El petróleo caro alimenta la inflación, que puede mantener altos los tipos de interés. Mira <a href=\"/guides/dollar-rates-and-markets/\">el dólar, los tipos y los mercados</a>.",
+           "Le pétrole évolue avec la croissance mondiale, les décisions de production de l'OPEP+, les guerres et le dollar. Un pétrole cher nourrit l'inflation, ce qui peut maintenir les taux élevés. Voir <a href=\"/guides/dollar-rates-and-markets/\">le dollar, les taux et les marchés</a>."),
+   "tools": [("/compare/", ("Compare Markets", "Comparar mercados", "Comparer les marchés")), ("/currency-converter/", ("Currency Converter", "Conversor de divisas", "Convertisseur de devises"))],
+   "src": ("Daily light and history: FRED (Brent crude, US EIA), one trading day behind.", "Luz diaria e historial: FRED (crudo Brent, EIA de EE. UU.), un día hábil de retraso.", "Feu quotidien et historique : FRED (Brent, EIA américaine), avec un jour de bourse de retard.")},
+}
+MTX = {"intro": ("One clear daily reading, updated automatically. Information only, not financial advice.",
+                 "Una lectura diaria clara, actualizada sola. Solo información, no asesoramiento financiero.",
+                 "Une lecture quotidienne claire, mise à jour automatiquement. Information uniquement, pas un conseil financier."),
+       "chart": ("2 years (weekly close) with its 50-week average", "2 años (cierre semanal) con su media de 50 semanas", "2 ans (clôture hebdomadaire) avec sa moyenne sur 50 semaines"),
+       "why": ("What moves it", "Qué lo mueve", "Ce qui le fait bouger"), "tools": ("Related tools and pages", "Herramientas y páginas relacionadas", "Outils et pages liés"),
+       "live": ("Live price", "Precio en vivo", "Prix en direct"), "rsi": ("Momentum (RSI 14)", "Impulso (RSI 14)", "Élan (RSI 14)"),
+       "all": ("All markets on one page", "Todos los mercados en una página", "Tous les marchés sur une page"),
+       "track": ("Track record of the lights", "Historial de los semáforos", "Historique des feux")}
+
+
+def _live_js(prod):
+    if not prod:
+        return ""
+    return ("<script>(async function(){const el=document.getElementById('mklive');if(!el)return;const run=async()=>{try{const r=await fetch('https://api.exchange.coinbase.com/products/"
+            + prod + "/stats',{cache:'no-store'});const v=+(await r.json()).last;if(v>0)el.textContent='$'+v.toLocaleString('en-US',{maximumFractionDigits:v<100?2:0})+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}catch(e){}};run();setInterval(()=>{if(!document.hidden)run();},30000);})();</script>")
+
+
+def market_body(data, lang, tick):
+    i = LI[lang]; m = MKT[tick]
+    a = {x["tick"]: x for x in data["assets"]}[tick]
+    sent_en = a.get("sentence", "")
+    sent = sent_en if lang == "en" else (I.SENT.get(sent_en, (sent_en, sent_en))[i - 1])
+    tr = "up" if (a["price"] > a["sma50"] and a["price"] > a["sma200"]) else "down" if a["price"] < a["sma50"] and a["price"] < a["sma200"] else "side"
+    stats = (f'<div><small>{TX["close"][i]} · {_day(a["date"], lang)}</small><b>{_money(a["price"])}</b></div>'
+             + (f'<div><small>{MTX["live"][i]}</small><b id="mklive">…</b></div>' if m["live"] else "")
+             + f'<div><small>{TX["d7"][i]} / {TX["d30"][i]}</small><b>{_pct(a["chg7"])}</b> / <b>{_pct(a["chg30"])}</b></div>'
+             f'<div><small>{TX["rec"][i]}</small><b>{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
+             f'<div><small>{TX["range"][i]}</small><b>{_money(a["low365"])} – {_money(a["high365"])}</b></div>'
+             f'<div><small>{TX["trend"][i]}</small><b style="font-size:15px">{TRENDW[tr][i]}</b></div>'
+             + (f'<div><small>{MTX["rsi"][i]}</small><b>{a["rsi"]:.0f}</b></div>' if a.get("rsi") is not None else ""))
+    ph = a["phase"]
+    links = "".join(f'<a href="{h}">{t[i]}</a>' for h, t in m["tools"]) + f'<a href="/">{MTX["all"][i]}</a><a href="/track-record/">{MTX["track"][i]}</a>'
+    chart = _chart(a).replace("#e8c45a", m["col"]).replace('aria-label="gold 2y"', f'aria-label="{m["slug"]} 2y"')
+    return (CSS + f'<div class="prose mk"><h1 class="disp">{m["h1"][i]}</h1><p class="lead">{MTX["intro"][i]}</p></div>'
+            f'<section class="mkcard mk"><div class="bh">{TX["light"][i]}</div><div class="mklight" style="--pc:{COLV[ph]}"><b class="pill">{ACT[ph][i]}</b>'
+            f'<span style="font-weight:700">{PHASE[ph][i]} · {TX["since"][i]} {_day(a["since"], lang)}</span></div><p style="margin:10px 0 0">{sent}</p>'
+            f'<div class="mkstats">{stats}</div></section>'
+            f'<section class="mkcard mk"><div class="bh">{a["name"]} · {MTX["chart"][i]}</div>{chart}</section>'
+            f'<section class="prose mk" style="margin-top:26px"><h2 class="disp">{MTX["why"][i]}</h2><p>{m["why"][i]}</p></section>'
+            f'<section class="mkcard mk"><div class="bh">{MTX["tools"][i]}</div><div class="mklinks">{links}</div><p class="mksrc" style="margin-top:12px">{m["src"][i]}</p></section>')
+
+
+def write_more(here, tpl, data, D, slugs):
+    import pages, page_i18n
+    have = {x["tick"] for x in data.get("assets", [])}
+    dist = os.path.join(here, "dist"); made = []
+    for tick, m in MKT.items():
+        if tick not in have:
+            continue
+        for lang in ("en", "es", "fr"):
+            i = LI[lang]
+            html = pages.shell(tpl, m["title"][i] + " · MarketLights", m["desc"][i], f'/{m["slug"]}/', market_body(data, lang, tick), _live_js(m["live"]))
+            html = page_i18n.localize_page(html, m["slug"], lang, D, slugs)
+            if lang != "en":
+                html = html.replace('href="/#', f'href="/{lang}/#').replace('href="/guides/', f'href="/{lang}/guides/')
+            out = os.path.join(dist, *([lang] if lang != "en" else []), m["slug"])
+            os.makedirs(out, exist_ok=True)
+            open(os.path.join(out, "index.html"), "w").write(html)
+            made.append(("" if lang == "en" else "/" + lang) + f'/{m["slug"]}/')
+    return made

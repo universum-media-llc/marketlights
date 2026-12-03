@@ -598,8 +598,22 @@ def main():
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
     import pages as _pg
+    import share as _share
+    _shot = {}
+    for _lg in ("en", "es", "fr"):
+        try:
+            _shot[_lg] = _share.draw(HERE, data, _lg)
+        except Exception as e:
+            print("share picture FAILED", _lg, e)
     def page_html(d, lang):
-        h = (tpl.replace("/*DATA*/null", json.dumps(d).replace("</", "<\\/")).replace("</body>", _pg.CALC_WIDGET + "\n</body>")
+        h = tpl
+        try:
+            h = h.replace("<!--SHARE-->", _share.bar(lang, data["data_date"]))
+            if lang in _shot:
+                h = h.replace("https://marketlights.net/og.png", f"https://marketlights.net/{_shot[lang]}?v={data['data_date']}")
+        except Exception as e:
+            print("share bar FAILED", e)
+        h = (h.replace("/*DATA*/null", json.dumps(d).replace("</", "<\\/")).replace("</body>", _pg.CALC_WIDGET + "\n</body>")
              .replace("<!--TOOLBAR-->", _pg.toolbar("/")).replace("<!--LANGS-->", I18N.switcher(lang)).replace("</head>", I18N.hreflang() + "\n</head>", 1))
         if lang != "en":
             h = h.replace('<a href="/" class="on">Overview</a>', f'<a href="/{lang}/" class="on">Overview</a>', 1)
@@ -617,17 +631,31 @@ def main():
     try:  # Spanish and French copies of every tool page
         import page_i18n
         tslugs = [u.strip("/") for u in extra if u != "/"]
-        extra = list(extra) + page_i18n.translate_all(HERE, tslugs, tslugs + ["guides", "gold"])
+        extra = list(extra) + page_i18n.translate_all(HERE, tslugs, tslugs + ["guides", "gold", "bitcoin", "ethereum", "sp500", "oil", "widget", "track-record"])
         try:  # guide articles in three languages
             import guides
-            extra += guides.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), page_i18n.Dict(), tslugs + ["guides", "gold"])
+            extra += guides.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), page_i18n.Dict(), tslugs + ["guides", "gold", "bitcoin", "ethereum", "sp500", "oil", "widget", "track-record"])
             tslugs = tslugs + ["guides"]
         except Exception as e:
             print("guides FAILED", e)
         try:  # market pages (gold first), three languages
             import market_pages
-            extra += market_pages.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), data, page_i18n.Dict(), tslugs + ["gold"])
-            tslugs = tslugs + ["gold"]
+            MS = ["gold", "bitcoin", "ethereum", "sp500", "oil"]
+            extra += market_pages.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), data, page_i18n.Dict(), tslugs + MS + ["widget", "track-record"])
+            try:
+                extra += market_pages.write_more(HERE, open(os.path.join(HERE, "template.html")).read(), data, page_i18n.Dict(), tslugs + MS + ["widget", "track-record"])
+            except Exception as e:
+                print("more market pages FAILED", e)
+            tslugs = tslugs + MS
+            try:  # free widget for other websites
+                import widget
+                extra += widget.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), data, page_i18n.Dict(), tslugs + ["widget"])
+                tslugs = tslugs + ["widget"]
+                import track
+                extra += track.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), data, page_i18n.Dict(), tslugs + ["track-record"])
+                tslugs = tslugs + ["track-record"]
+            except Exception as e:
+                print("widget FAILED", e)
         except Exception as e:
             print("market pages FAILED", e)
         for lg in ("es", "fr"):  # the translated homepages link to the translated tool pages
@@ -645,7 +673,7 @@ def main():
         for fn in files:
             if fn.endswith(".html"):
                 fp = os.path.join(root, fn); h = open(fp).read()
-                if ADS_ID not in h and "</head>" in h:
+                if ADS_ID not in h and "</head>" in h and os.sep + "embed" not in root:  # no ads inside the widget shown on other sites
                     open(fp, "w").write(h.replace("</head>", ads_tag + "\n</head>", 1))
     try:  # social share picture (og.png, kept in the repository)
         import shutil
@@ -656,6 +684,11 @@ def main():
     open(os.path.join(HERE, "dist", "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: https://marketlights.net/sitemap.xml\n")
     import shutil as _sh  # the private Grinder no longer lives on this site: remove any old copy
     _sh.rmtree(os.path.join(HERE, "dist", "grinder"), ignore_errors=True)
+    try:  # install as an app: manifests, icons, service worker, "Install the app" strip on every page
+        import pwa
+        print("app strip on", pwa.apply(HERE), "pages")
+    except Exception as e:
+        print("app install FAILED", e)
     extra = list(extra) + ["/es/", "/fr/"]
     urls = "".join(f'<url><loc>https://marketlights.net{u}</loc><lastmod>{out[0]["date"]}</lastmod><changefreq>{"daily" if u in ("/", "/convert/", "/es/", "/fr/") else "monthly"}</changefreq></url>' for u in extra)
     open(os.path.join(HERE, "dist", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + '</urlset>\n')

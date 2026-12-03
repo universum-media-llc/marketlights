@@ -15,10 +15,10 @@ import i18n as _I18N
 NAV = [("/", "Overview"), ("/#crypto", "Crypto"), ("/#stocks", "Stocks"), ("/#commodities", "Commodities"), ("/#rates", "Dollar & Rates"), ("/#debt", "Debt & Recession"), ("/compare/", "Compare"), ("/guides/", "Guides"), ("/about/", "About"), ("/contact/", "Contact")]
 
 TOOL_GROUPS = [
-    ("Crypto", "var(--c-btc)", [("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),
-    ("Stocks", "#4f8df7", [("/compare/", "Compare Markets: Crypto vs Stocks vs Gold")]),
-    ("Metals", "var(--c-gold)", [("/gold/", "Gold Today"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
-    ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters"), ("#calculator", "Calculator")]),
+    ("Crypto", "var(--c-btc)", [("/bitcoin/", "Bitcoin Today"), ("/ethereum/", "Ethereum Today"), ("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),
+    ("Stocks", "#4f8df7", [("/sp500/", "S&P 500 Today"), ("/compare/", "Compare Markets: Crypto vs Stocks vs Gold")]),
+    ("Commodities", "var(--c-gold)", [("/gold/", "Gold Today"), ("/oil/", "Oil Today"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
+    ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters"), ("#calculator", "Calculator"), ("/widget/", "Free Widget")]),
 ]
 TOOLBAR_CSS = """<style>
 .toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:1px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
@@ -244,7 +244,7 @@ def shell(tpl, title, desc, path, body, script="", data=None):
 
 
 def footer():
-    links = "".join(f'<a href="{h}">{t}</a>' for h, t in [x for x in NAV if not x[0].startswith("#")] + TOOL_LINKS + [("/privacy/", "Privacy Policy"), ("/terms/", "Terms &amp; Disclaimer")])
+    links = "".join(f'<a href="{h}">{t}</a>' for h, t in [x for x in NAV if not x[0].startswith("#")] + TOOL_LINKS + [("/bitcoin/", "Bitcoin Today"), ("/ethereum/", "Ethereum Today"), ("/sp500/", "S&amp;P 500 Today"), ("/gold/", "Gold Today"), ("/oil/", "Oil Today"), ("/track-record/", "Track Record"), ("/widget/", "Free Widget"), ("/privacy/", "Privacy Policy"), ("/terms/", "Terms &amp; Disclaimer")])
     return f"""<footer class="band">
   <div class="wrap">
     <nav class="flinks" aria-label="Footer">{links}</nav>
