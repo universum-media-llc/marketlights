@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /grinder/
 Sitemap: https://marketlights.net/sitemap.xml
