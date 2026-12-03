@@ -1,0 +1,30 @@
+{
+ "name": "MarketLights",
+ "short_name": "MarketLights",
+ "description": "Daily traffic lights for crypto, stocks, gold, oil, the dollar and rates.",
+ "lang": "en",
+ "id": "/",
+ "start_url": "/?source=app",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#121416",
+ "theme_color": "#121416",
+ "icons": [
+  {
+   "src": "/app-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/app-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/app-icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
