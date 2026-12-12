@@ -18,9 +18,9 @@ PHASE = {
     "Overheated": ("Overheated", "Sobrecalentado", "En surchauffe"),
 }
 ACT = {"Falling": ("RED · Danger", "ROJO · Peligro", "ROUGE · Danger"), "Overheated": ("RED · Danger", "ROJO · Peligro", "ROUGE · Danger"),
-       "Bottoming": ("AMBER · Caution", "ÁMBAR · Precaución", "ORANGE · Prudence"), "Consolidating": ("AMBER · Caution", "ÁMBAR · Precaución", "ORANGE · Prudence"),
+       "Bottoming": ("RED · Possible bottom", "ROJO · Posible suelo", "ROUGE · Creux possible"), "Consolidating": ("AMBER · Caution", "ÁMBAR · Precaución", "ORANGE · Prudence"),
        "Rising": ("GREEN · Favourable", "VERDE · Favorable", "VERT · Favorable")}
-COLV = {"Falling": "var(--red)", "Overheated": "var(--red)", "Bottoming": "var(--amb)", "Consolidating": "var(--amb)", "Rising": "var(--grn)"}
+COLV = {"Falling": "var(--red)", "Overheated": "var(--red)", "Bottoming": "var(--red)", "Consolidating": "var(--amb)", "Rising": "var(--grn)"}
 LI = {"en": 0, "es": 1, "fr": 2}
 
 TX = {

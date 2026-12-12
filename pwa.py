@@ -71,7 +71,7 @@ JS = """<script>
   var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var K = 'ml_app_closed', ev = null;
-  function closedRecently(){ try { var v = +localStorage.getItem(K); return v && (Date.now() - v) < 30 * 864e5; } catch (e) { return false; } }
+  function closedRecently(){ try { if ((+localStorage.getItem('ml_views') || 0) < 2) return true; var v = +localStorage.getItem(K); return v && (Date.now() - v) < 30 * 864e5; } catch (e) { return false; } }
   if (standalone) return;
   var bar = document.createElement('div'); bar.id = 'mlapp';
   bar.innerHTML = '<img src="/app-icon-192.png" alt=""><span class="l">' + t.bar + '</span><span class="s">' + t.short + '</span><button class="go" type="button">' + t.btn + '</button><button class="x" type="button" aria-label="' + t.close + '">×</button>';

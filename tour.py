@@ -69,7 +69,7 @@ CSS = """<style>
 #tourtip .tb{display:flex;gap:8px;align-items:center}#tourtip .tb span{margin-right:auto;color:#9aa3ad;font-size:13.5px}
 #tourtip button{font:800 14px Inter,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid #3a3f46;background:none;color:#e9edf1}
 #tourtip .tn{background:#34d37a;color:#0c1410;border-color:#34d37a}
-#touroffer{position:fixed;left:16px;bottom:16px;z-index:9000;display:none;gap:10px;align-items:center;background:#1b1e22;border:1px solid #c9a24a;border-radius:14px;padding:10px 12px;color:#e9edf1;font:600 14.5px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(max-width:760px){#touroffer{bottom:92px!important;right:12px;left:12px!important}}#touroffer{position:fixed;left:16px;bottom:16px;z-index:9000;display:none;gap:10px;align-items:center;background:#1b1e22;border:1px solid #c9a24a;border-radius:14px;padding:10px 12px;color:#e9edf1;font:600 14.5px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #touroffer.on{display:flex}#touroffer button{font:800 14px Inter,sans-serif;border-radius:999px;padding:7px 13px;cursor:pointer;border:0}
 #touroffer .go{background:#34d37a;color:#0c1410}#touroffer .x{background:none;color:#9aa3ad;font-size:19px;padding:2px 6px}
 @media(max-width:600px){#tourtip{max-width:calc(100vw - 24px)}#touroffer{left:10px;right:90px;bottom:12px;font-size:13.5px}}
@@ -105,7 +105,7 @@ def script(lang):
             "hl=document.createElement('div');hl.id='tourhl';tip=document.createElement('div');tip.id='tourtip';document.body.appendChild(hl);document.body.appendChild(tip);show(0);}"
             "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tip)end();});"
             "document.addEventListener('click',function(e){if(e.target.closest('[data-tour]')){e.preventDefault();start();}});"
-            "window.addEventListener('load',function(){var s;try{s=localStorage.getItem(K)}catch(e){s='1'}if(s)return;"
+            "window.addEventListener('load',function(){var s;try{s=localStorage.getItem(K)}catch(e){s='1'}if(s)return;var v=0;try{v=+localStorage.getItem('ml_views')||0}catch(e){}if(v<2)return;"
             "var o=document.createElement('div');o.id='touroffer';o.innerHTML='<span>🧭 '+X.offer+'</span><button type=\"button\" class=\"go\">'+X.offer_go+'</button><button type=\"button\" class=\"x\" aria-label=\"'+X.skip+'\">×</button>';"
             "document.body.appendChild(o);o.querySelector('.go').onclick=start;o.querySelector('.x').onclick=function(){o.classList.remove('on');seen();};setTimeout(function(){o.classList.add('on')},2500);});"
             "})();</script>")
