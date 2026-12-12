@@ -492,7 +492,7 @@ def main():
             "bt_period": per, "bt_bottom_up90": S["Bottoming"].get("up90"), "bt_all_up90": S["All days"].get("up90"),
             "bt_tool": st["tool_growth"], "bt_hold": st["hold_growth"], "bt_tool_dd": st["tool_drawdown"], "bt_hold_dd": st["hold_drawdown"],
         })
-    COL = {"Falling": "red", "Overheated": "red", "Bottoming": "amber", "Consolidating": "amber", "Rising": "green"}
+    COL = {"Falling": "red", "Overheated": "red", "Bottoming": "red", "Consolidating": "amber", "Rising": "green"}
     SECTIONS = [("crypto", "Crypto"), ("stocks", "Stocks"), ("metals", "Metals"), ("energy", "Energy")]
     parts = []
     for key, label in SECTIONS:
@@ -608,9 +608,9 @@ def main():
     def page_html(d, lang):
         h = tpl
         try:
-            h = h.replace("<!--SHARE-->", _share.bar(lang, data["data_date"]))
-            import tour as _tour
-            h = h.replace("<!--PICKER-->", _tour.picker(lang))
+            import tour as _tour, home as _home
+            h = h.replace("<!--SHARE-->", "")
+            h = h.replace("<!--PICKER-->", _tour.picker(lang) + _home.block(lang, d, _share.bar(lang, data["data_date"])))
             if lang in _shot:
                 h = h.replace("https://marketlights.net/og.png", f"https://marketlights.net/{_shot[lang]}?v={data['data_date']}")
         except Exception as e:
@@ -691,6 +691,11 @@ def main():
         print("app strip on", pwa.apply(HERE), "pages")
     except Exception as e:
         print("app install FAILED", e)
+    try:  # phone tab bar on every page
+        import home
+        home.apply(HERE)
+    except Exception as e:
+        print("tab bar FAILED", e)
     extra = list(extra) + ["/es/", "/fr/"]
     urls = "".join(f'<url><loc>https://marketlights.net{u}</loc><lastmod>{out[0]["date"]}</lastmod><changefreq>{"daily" if u in ("/", "/convert/", "/es/", "/fr/") else "monthly"}</changefreq></url>' for u in extra)
     open(os.path.join(HERE, "dist", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + '</urlset>\n')

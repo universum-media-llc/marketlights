@@ -12,7 +12,7 @@ import sys
 PHASE = {"Falling": ("Falling", "Cayendo", "En baisse"), "Bottoming": ("Possible bottom", "Posible suelo", "Creux possible"),
          "Consolidating": ("Sideways", "Lateral", "Latéral"), "Rising": ("Rising", "Subiendo", "En hausse"),
          "Overheated": ("Overheated", "Sobrecalentado", "En surchauffe")}
-COL = {"Falling": (255, 92, 92), "Overheated": (255, 92, 92), "Bottoming": (255, 176, 0), "Consolidating": (255, 176, 0), "Rising": (52, 211, 122)}
+COL = {"Falling": (255, 92, 92), "Overheated": (255, 92, 92), "Bottoming": (255, 92, 92), "Consolidating": (255, 176, 0), "Rising": (52, 211, 122)}
 LI = {"en": 0, "es": 1, "fr": 2}
 MON = {"en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
        "es": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"],
@@ -35,7 +35,7 @@ def _pil():
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pillow"], check=False)
 
 
-NAMES = {"Gold": ("Oro", "Or"), "Brent Oil": ("Petróleo Brent", "Pétrole Brent"), "WTI Oil": ("Petróleo WTI", "Pétrole WTI"),
+NAMES = {"Gold": ("Oro", "Or"), "Silver": ("Plata", "Argent"), "Platinum": ("Platino", "Platine"), "Palladium": ("Paladio", "Palladium"), "Brent Oil": ("Petróleo Brent", "Pétrole Brent"), "WTI Oil": ("Petróleo WTI", "Pétrole WTI"),
          "Natural Gas": ("Gas natural", "Gaz naturel")}
 
 

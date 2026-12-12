@@ -569,8 +569,8 @@ footer.band{padding-bottom:90px!important}
   <div class="wrap">
     <div class="key">
       <div class="kb" style="--k:var(--grn)"><b></b><span><strong>Green: Favourable</strong><span data-hl>rising</span></span></div>
-      <div class="kb" style="--k:var(--amb)"><b></b><span><strong>Amber: Caution</strong><span data-hl>possible bottom or sideways: wait for confirmation</span></span></div>
-      <div class="kb" style="--k:var(--red)"><b></b><span><strong>Red: Danger</strong><span data-hl>falling or overheated</span></span></div>
+      <div class="kb" style="--k:var(--amb)"><b></b><span><strong>Amber: Caution</strong><span data-hl>sideways: wait for confirmation</span></span></div>
+      <div class="kb" style="--k:var(--red)"><b></b><span><strong>Red: Danger</strong><span data-hl>falling, possible bottom or overheated</span></span></div>
     </div>
     <p class="kguide"><a href="#colours">Full Colour Guide ↓</a></p>
     <div class="msec" id="crypto">
@@ -635,7 +635,7 @@ footer.band{padding-bottom:90px!important}
     <div class="guide">
       <div class="gcard" style="--gh:linear-gradient(90deg,var(--grn),var(--amb),var(--red))"><h4><i><b style="background:var(--grn)"></b><b style="background:var(--amb)"></b><b style="background:var(--red)"></b></i>Traffic Light</h4><div class="gb">
         <div class="gr"><span class="sw dot" style="background:var(--grn)"></span><span><b style="color:var(--grn)">Green: favourable</b>. Rising.</span></div>
-        <div class="gr"><span class="sw dot" style="background:var(--amb)"></span><span><b style="color:var(--amb)">Amber: caution</b>. Possible bottom or sideways; wait for confirmation.</span></div>
+        <div class="gr"><span class="sw dot" style="background:var(--amb)"></span><span><b style="color:var(--amb)">Amber: caution</b>. Sideways; wait for confirmation. (A possible bottom is still a downtrend, so it shows red.)</span></div>
         <div class="gr"><span class="sw dot" style="background:var(--red)"></span><span><b style="color:var(--red)">Red: danger</b>. Falling or overheated.</span></div>
         <div class="gr"><span class="sw dot" style="background:none;border:2px dashed #6b7178"></span><span><b>Grey dashed: not rated</b>. Too volatile for a signal.</span></div>
       </div>
@@ -679,15 +679,15 @@ footer.band{padding-bottom:90px!important}
 const D = JSON.parse(document.getElementById('data').textContent);
 const T = D.T || {}, t = (s) => T[s] || s, LOC = D.locale || 'en-GB';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LAMPS = {Falling:['r'], Bottoming:['a'], Consolidating:['a'], Rising:['g'], Overheated:['r']};
+const LAMPS = {Falling:['r'], Bottoming:['r'], Consolidating:['a'], Rising:['g'], Overheated:['r']};
 const NAME = {Falling:'Falling', Bottoming:'Possible bottom', Consolidating:'Sideways', Rising:'Rising', Overheated:'Overheated'};
 const COIN = {BTC:['₿','#f7931a'], ETH:['Ξ','#627eea'], PAXG:['Au','linear-gradient(135deg,#f3d77a,#c9a227 55%,#8f6d12)'], SOL:['◎','#7b52e0'],
   SPX:['SP','#4f8df7'], NDQ:['NQ','#22c1dc'], DJI:['DJ','#9fb0c4'], BRENT:['BR','#d9894a'], WTI:['WT','#b8743f'], NGAS:['NG','#4fb3bf'],
   XAG:['Ag','linear-gradient(135deg,#f4f6f8,#b9c0c8 55%,#7d858e)'], XPT:['Pt','linear-gradient(135deg,#eef4f8,#a9c6d9 55%,#6f8796)'], XPD:['Pd','linear-gradient(135deg,#f2eefa,#c7b6e0 55%,#857399)']};
 const coin = (t) => t !== 'PAXG' && D.logos && D.logos[t] ? `<img class="coin" alt="" src="${D.logos[t]}">` : `<span class="coin" aria-hidden="true" style="background:${COIN[t][1]}${COIN[t][0].length > 1 && !/^(Au|Ag|Pt|Pd)$/.test(COIN[t][0]) ? ';font-size:14px;letter-spacing:-.02em;color:#0b0d10' : ''}">${COIN[t][0]}</span>`;
-const ACT = {Falling:'Danger', Overheated:'Danger', Bottoming:'Caution', Consolidating:'Caution', Rising:'Favourable'};
+const ACT = {Falling:'Danger', Overheated:'Danger', Bottoming:'Danger', Consolidating:'Caution', Rising:'Favourable'};
 [NAME, ACT].forEach((o) => Object.keys(o).forEach((k) => { o[k] = t(o[k]); }));
-const PCOL = {Falling:'var(--red)', Bottoming:'var(--amb)', Consolidating:'var(--amb)', Rising:'var(--grn)', Overheated:'var(--red)'};
+const PCOL = {Falling:'var(--red)', Bottoming:'var(--red)', Consolidating:'var(--amb)', Rising:'var(--grn)', Overheated:'var(--red)'};
 const CURS = [['USD','US dollar'],['EUR','Euro'],['GBP','British pound'],['THB','Thai baht'],['JPY','Japanese yen'],['KRW','Korean won'],['CNY','Chinese yuan'],['INR','Indian rupee'],['RUB','Russian ruble'],['BRL','Brazilian real'],['MXN','Mexican peso'],['CAD','Canadian dollar'],['AUD','Australian dollar'],['CHF','Swiss franc'],['SGD','Singapore dollar']];
 const FX = (() => {
   let code = 'USD', rates = Object.assign({USD: 1}, D.fx || {}), src = D.fx_date ? 'Federal Reserve, ' + D.fx_date : '';
@@ -1375,7 +1375,7 @@ document.querySelectorAll('.fig').forEach((f) => ro.observe(f));
 
 /* One heading system: L1 section title, L2 topic title (same look everywhere, section colour), L3 box title.
    Each section gets a row of links to its topics, so nothing is lost in the middle. */
-{ const SECCOL = {crypto: 'var(--c-btc)', stocks: 'var(--c-spx)', commodities: 'var(--c-gold)', rates: 'var(--usd)', debt: '#ff7a59'};
+{ const SECCOL = {crypto: '#A855F7', stocks: '#38BDF8', commodities: '#F5C542', rates: '#94a3b8', debt: '#94a3b8'};
   const DET = {crypto: ['crypto'], stocks: ['stocks'], commodities: ['metals', 'energy']};
   document.querySelectorAll('.msec').forEach((sec) => {
     if (sec.hidden) return;
