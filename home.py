@@ -91,12 +91,13 @@ def card(a, lang, pre):
     href = (pre + href) if href.startswith("/") else href
     ar = lambda v: "▲" if v > 0 else "▼" if v < 0 else "■"
     c7c = "#3ddc84" if c7 > 0.5 else "#ff5c6a" if c7 < -0.5 else "#c9cfd8"
-    return (f'<a class="mcard" href="{href}" style="--cc:{CAT[a["section"]]}"><span class="mh">{logo(a["tick"])}<span><b>{nm}</b><small>{SHOWT.get(a["tick"], a["tick"])}</small></span></span>'
+    return (f'<a class="mcard" href="{href}" data-tick="{a["tick"].lower()}" style="--cc:{CAT[a["section"]]}"><span class="mh">{logo(a["tick"])}<span><b>{nm}</b><small>{SHOWT.get(a["tick"], a["tick"])}</small></span></span>'
             f'<span class="mp">{_price(a)}</span>'
             f'<span class="mc" style="color:{col}">{ar(c30)} {abs(c30):.1f}% <em>{tr("d30", lang)}</em></span>'
             f'<span class="m7" style="color:{c7c}">{ar(c7)} {abs(c7):.1f}% <em>{tr("d7", lang)}</em></span>'
             f'<span class="mpill" style="color:{col};background:{bg}">● {tr(d, lang)}</span>'
-            + (f'<span class="mtag">{tag}</span>' if tag else "") + "</a>")
+            + (f'<span class="mtag">{tag}</span>' if tag else "")
+            + f'<span class="chh">{_fi("chart-line-up", 18, "currentColor")}{("See chart", "Ver gráfico", "Voir le graphique")[LI[lang]]}</span></a>')
 
 def _tile(bg, inner): return f'<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="{bg}"/>{inner}</svg>'
 def _coin(cx, cy, r, c1, c2, t, tc):
@@ -190,6 +191,28 @@ def _rows(A, lang, pre):
                    f'<span class="tv"><b>{_price(a)}</b><small style="color:{col}">{"▲" if c30 > 0 else "▼"} {abs(c30):.1f}% · {tr("d30", lang)}</small></span></a>')
     return "".join(out)
 
+PIC = {"en": ("Today's picture", "Download today's picture", "Every market in one image. Save it or share it."),
+       "es": ("Imagen del día", "Descargar la imagen del día", "Todos los mercados en una imagen. Guárdala o compártela."),
+       "fr": ("Image du jour", "Télécharger l'image du jour", "Tous les marchés en une image. Enregistrez-la ou partagez-la.")}
+PIC_CSS = """<style>
+.mcard .chh{display:flex;align-items:center;gap:6px;margin-top:10px;font:800 15px Inter,sans-serif;color:#ffd24a}
+.pcard{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:center;margin:0 0 16px;padding:14px;border-radius:20px;
+ background:linear-gradient(135deg,rgba(255,210,74,.16),rgba(255,210,74,.04));border:2px solid #ffd24a;text-decoration:none;color:#fff;scroll-margin-top:20px}
+.pcard img{width:260px;height:auto;border-radius:12px;border:1px solid #3a3f4a;background:#0f1115}
+.pcard b{display:block;font:800 24px/1.2 Inter,sans-serif;color:#ffd24a;margin-bottom:6px}
+.pcard small{display:block;font:600 17px/1.4 Inter,sans-serif;color:#dfe3ea;margin-bottom:12px}
+.pcard .pbtn{display:inline-flex;align-items:center;gap:10px;background:#ffd24a;color:#15161a;font:800 18px Inter,sans-serif;padding:12px 18px;border-radius:14px}
+@media(max-width:520px){.pcard{grid-template-columns:1fr}.pcard img{width:100%;height:auto}.pcard .pbtn{width:100%;justify-content:center}}
+</style>"""
+def picture_card(lang, pic, date):
+    t = PIC[lang]
+    return (PIC_CSS + '''<script>
+document.addEventListener('click',function(e){var c=e.target.closest('.mcard[data-tick]');if(!c)return;
+ var b=document.querySelector('#'+c.dataset.tick+' [data-big]');if(!b)return;e.preventDefault();b.click();});
+</script>''' + f'<a class="pcard" id="picture" href="{pic}?v={date}" download="marketlights-{date}.png">'
+            f'<img src="{pic}?v={date}" alt="{t[0]}" loading="lazy"><span><b>{t[0]}</b><small>{t[2]}</small>'
+            f'<span class="pbtn">{_fi("download-simple", 22, "currentColor")}{t[1]}</span></span></a>')
+
 SH = {"en": ("Share", "Copy link", "Download picture", "Link copied"), "es": ("Compartir", "Copiar enlace", "Descargar imagen", "Enlace copiado"),
       "fr": ("Partager", "Copier le lien", "Télécharger l'image", "Lien copié")}
 def _share(lang, pic, date):
@@ -200,7 +223,7 @@ def _share(lang, pic, date):
     return (f'<div class="tsh"><span>{s[0]}</span>' + b(f"https://wa.me/?text={q}", "whatsapp-logo", "WhatsApp") + b(f"https://t.me/share/url?url={q}", "telegram-logo", "Telegram")
             + b(f"https://x.com/intent/post?url={q}", "x-logo", "X")
             + f'<button type="button" class="shi" aria-label="{s[1]}" title="{s[1]}" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'{u}\');this.title=\'{s[3]}\';this.classList.add(\'ok\')">{_fi("link", 20, "currentColor")}</button>'
-            + f'<a class="shi" href="{pic}?v={date}" download aria-label="{s[2]}" title="{s[2]}">{_fi("download-simple", 20, "currentColor")}</a></div>')
+            + '</div>')
 
 MON = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", "es": "ene feb mar abr may jun jul ago sep oct nov dic", "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc."}
 def _date(s, lang):
@@ -215,7 +238,7 @@ def block(lang, data, share_bar=""):
     pic = "/today.png" if lang == "en" else f"/today-{lang}.png"
     date = data.get("data_date", "")
     cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
-    h = [CSS, '<section class="hm" id="markets">',
+    h = [CSS, '<section class="hm" id="markets">', picture_card(lang, pic, date),
          f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{_date(date, lang)}</div><div class="cnt">{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
@@ -234,7 +257,7 @@ TAB_CSS = """<style>
 @media(max-width:760px){
  body{padding-bottom:84px}
  #toolbar,.topnav,#qpick{display:none!important}
- .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,17,21,.97);border-top:1px solid #2c3039;
+ .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,17,21,.97);border-top:1px solid #2c3039;
   padding:7px 2px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12px Inter,sans-serif;color:#aab3c0;text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
  .tabbar .on{color:#ffd24a}
@@ -258,12 +281,12 @@ def tabbar(lang, path):
     is_home = path in ("/", f"/{lang}/")
     more = "".join(f'<a href="{pre + h}">{n[L]}</a>' for h, n in MORE)
     langs = '<div class="lg"><a href="/">English</a><a href="/es/">Español</a><a href="/fr/">Français</a></div>'
-    return (TAB_CSS + "<script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script>" + '<nav class="tabbar" aria-label="Menu">' + t("house", tr("tab_today", lang), home, is_home)
+    return (TAB_CSS + "<script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script>" + '<nav class="tabbar" aria-label="Menu">' + t("image", PIC[lang][0].replace("Today's picture","Picture").replace("Imagen del día","Imagen").replace("Image du jour","Image"), home + "#picture") + t("house", tr("tab_today", lang), home, is_home)
             + t("chart-bar", tr("markets", lang), home + "#markets") + t("wrench", tr("tab_tools", lang), home + "#tools")
             + t("book-open", tr("tab_guides", lang), pre + "/guides/", path.endswith("/guides/"))
             + f'<button type="button" onclick="document.getElementById(\'msheet\').classList.add(\'open\')">{_fi("dots-three-outline", 24, "currentColor")}{tr("tab_more", lang)}</button></nav>'
             + f'<div class="msheet" id="msheet" onclick="if(event.target===this)this.classList.remove(\'open\')"><div><button type="button" class="x" onclick="this.closest(\'.msheet\').classList.remove(\'open\')">{tr("close", lang)}</button>'
-            + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
+            + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="{home}#picture" style="color:#ffd24a">{PIC[lang][1]}</a>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
 
 SKIN = """<style id="mlskin">
 #toolbar,#qpick{display:none!important}
@@ -304,6 +327,9 @@ def apply(root):
             gl = f'<a href="{pre}/guides/"'
             for x in ("about", "contact"):
                 h = re.sub(r'(<nav class="topnav"[^>]*>.*?)<a href="' + pre + '/' + x + r'/"[^>]*>[^<]*</a>', r'\1', h, count=1, flags=re.S)
+            m = re.search(r'<nav class="topnav"[^>]*>', h)
+            if m and 'id="navpic"' not in h:
+                h = h[:m.end()] + f'<a id="navpic" href="{pre}/#picture" style="color:#ffd24a!important">{PIC[lang][0]}</a>' + h[m.end():]
             if 'class="topnav"' in h and gl in h:
                 h = h.replace(gl, f'<a href="{pre}/#tools">{TOOLS_LINK[lang]}</a>' + gl, 1)
             open(p, "w").write(h); n += 1

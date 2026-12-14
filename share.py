@@ -50,7 +50,8 @@ def draw(here, data, lang):
     i = LI[lang]
     fb = os.path.join(here, "share-font-bold.otf"); fr = os.path.join(here, "share-font-regular.otf")
     F = lambda p, s: ImageFont.truetype(p, s) if os.path.exists(p) else ImageFont.load_default(s)
-    W, H = 1200, 630
+    assets = data["assets"]; per = (len(assets) + 1) // 2
+    W, H = 1200, 172 + per * 78 + 60
     im = Image.new("RGB", (W, H), (18, 20, 22)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 8], fill=(201, 162, 74))
     # little traffic light logo
@@ -62,10 +63,9 @@ def draw(here, data, lang):
     day = f"{int(dd)} {MON[lang][int(m) - 1]} {y}"
     d.text((W - 48, 46), day, font=F(fr, 28), fill=(170, 178, 188), anchor="ra")
     d.text((48, 108), TX["title"][i], font=F(fb, 36), fill=(255, 210, 74))
-    assets = data["assets"][:10]
     colw, top, rowh = (W - 96 - 40) // 2, 172, 78
     for k, a in enumerate(assets):
-        cx = 48 + (k // 5) * (colw + 40); cy = top + (k % 5) * rowh
+        cx = 48 + (k // per) * (colw + 40); cy = top + (k % per) * rowh
         c = COL.get(a["phase"], (170, 178, 188))
         d.rounded_rectangle([cx, cy, cx + colw, cy + rowh - 12], radius=14, fill=(30, 33, 37), outline=(58, 63, 70), width=2)
         d.ellipse([cx + 16, cy + 17, cx + 48, cy + 49], fill=c)

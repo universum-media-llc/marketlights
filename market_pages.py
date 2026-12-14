@@ -100,6 +100,69 @@ def _chart(a):
             f'<path d="{line}" fill="none" stroke="#e8c45a" stroke-width="2.2"/><circle cx="{X(L):.1f}" cy="{Y(w[-1]):.1f}" r="4" fill="#e8c45a"/></svg>')
 
 
+UPC, DNC, SDC = "#3ddc84", "#ff5c6a", "#ffb020"
+def _cpct(x):
+    c = UPC if x > 0.005 else DNC if x < -0.005 else "#c9cfd8"
+    return f'<b style="color:{c}">{_pct(x)}</b>'
+
+def _dircol(a):
+    ph = a.get("phase")
+    return DNC if ph in ("Falling", "Bottoming") else UPC if ph in ("Rising", "Overheated") else SDC
+
+def _svgline(vals, dates, avgs, col, W=680, H=380):
+    pts = [v for v in vals if v is not None]
+    allv = pts + [v for av in avgs for v in av if v is not None]
+    lo, hi = min(allv), max(allv); pad = (hi - lo) * 0.06 or 1; lo -= pad; hi += pad
+    L = len(vals) - 1
+    X = lambda i: 8 + i * (W - 150) / L
+    Y = lambda v: 14 + (hi - v) / (hi - lo) * (H - 56)
+    line = "".join(("M" if i == 0 else "L") + f"{X(i):.1f} {Y(v):.1f}" for i, v in enumerate(vals))
+    area = line + f"L{X(L):.1f} {H - 42}L{X(0):.1f} {H - 42}Z"
+    grid = ""
+    for k in range(5):
+        v = lo + (hi - lo) * k / 4
+        grid += f'<line x1="8" x2="{W - 142}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="rgba(255,255,255,.07)"/><text x="{W - 136}" y="{Y(v) + 9:.1f}" fill="#c9cfd8" font-size="24" font-weight="700">{_money(v)}</text>'
+    seen = set(); xt = ""
+    for i, d in enumerate(dates):
+        key = d[:7] if L < 200 else d[:4]
+        if key in seen: continue
+        seen.add(key)
+        if i == 0: continue
+        lab = MONTHS["en"][int(d[5:7]) - 1][:3] if L < 200 else d[:4]
+        xt += f'<text x="{X(i):.1f}" y="{H - 4}" fill="#c9cfd8" font-size="24" font-weight="700" text-anchor="middle">{lab}</text>'
+    avl = ""
+    for av, c in zip(avgs, ("#d98cf0", "#c9cfd8")):
+        d = "".join(("M" if (i == 0 or av[i - 1] is None) else "L") + f"{X(i):.1f} {Y(v):.1f}" for i, v in enumerate(av) if v is not None)
+        avl += f'<path d="{d}" fill="none" stroke="{c}" stroke-width="2" stroke-dasharray="6 5" opacity=".85"/>'
+    gid = "g" + str(abs(hash((col, L))) % 10**6)
+    return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="price chart"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{col}" stop-opacity=".35"/><stop offset="1" stop-color="{col}" stop-opacity="0"/></linearGradient></defs>'
+            f'{grid}{xt}<path d="{area}" fill="url(#{gid})"/>{avl}<path d="{line}" fill="none" stroke="{col}" stroke-width="3.2" stroke-linejoin="round"/>'
+            f'<circle cx="{X(L):.1f}" cy="{Y(vals[-1]):.1f}" r="6" fill="{col}" stroke="#111" stroke-width="2"/></svg>')
+
+CHTX = {"t": ("Price chart", "Gráfico de precio", "Graphique du prix"), "d": ("120 days", "120 días", "120 jours"), "w": ("2 years", "2 años", "2 ans"),
+        "l": ("Price", "Precio", "Prix"), "a50": ("50 average", "Media 50", "Moyenne 50"), "a200": ("200 average", "Media 200", "Moyenne 200"),
+        "pic": ("Download today's picture of all markets", "Descargar la imagen del día de todos los mercados", "Télécharger l'image du jour de tous les marchés")}
+BIGCSS = """<style>.mkchart .tabs{display:flex;gap:8px;margin:4px 0 10px}.mkchart .tabs button{font:800 16px Inter,sans-serif;padding:10px 18px;border-radius:12px;border:2px solid var(--gl);background:none;color:var(--ink);cursor:pointer}
+.mkchart .tabs button.on{background:#ffd24a;border-color:#ffd24a;color:#15161a}.mkchart .lg{display:flex;flex-wrap:wrap;gap:14px;font:700 14px Inter,sans-serif;color:#c9cfd8;margin-top:8px}.mkchart .lg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.mkstats{grid-template-columns:1fr 1fr!important}.mkstats b{font-size:22px!important}.mkpic{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:14px;border:2px solid #ffd24a;background:rgba(255,210,74,.08);color:#ffd24a;font:800 17px Inter,sans-serif;text-decoration:none}
+@media(max-width:420px){.mkstats{grid-template-columns:1fr!important}}</style>"""
+
+def bigchart(a, lang):
+    i = LI[lang]; col = _dircol(a)
+    d = _svgline(a["spark"], a["spark_dates"], [a.get("avg50") or [], a.get("avg200") or []], col)
+    w = _svgline(a["wspark"], a["wdates"], [a.get("wavg50") or [], a.get("wavg200") or []], col)
+    t = lambda k: CHTX[k][i]
+    return (BIGCSS + f'<section class="mkcard mk mkchart"><div class="bh">{t("t")}</div>'
+            f'<div class="tabs"><button type="button" class="on" data-v="d">{t("d")}</button><button type="button" data-v="w">{t("w")}</button></div>'
+            f'<div data-p="d">{d}</div><div data-p="w" hidden>{w}</div>'
+            f'<div class="lg"><span><i style="background:{col}"></i>{t("l")}</span><span><i style="background:#d98cf0"></i>{t("a50")}</span><span><i style="background:#c9cfd8"></i>{t("a200")}</span></div>'
+            '<script>document.currentScript.parentNode.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){var s=b.closest(".mkchart");s.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});s.querySelectorAll("[data-p]").forEach(function(p){p.hidden=p.dataset.p!==b.dataset.v})}})</script></section>')
+
+def picbtn(lang):
+    pre = "" if lang == "en" else "/" + lang
+    return f'<a class="mkpic" href="{pre}/#picture">⬇ {CHTX["pic"][LI[lang]]}</a>'
+
+
 def _cot_sentence(cot, lang):
     if not cot or len(cot.get("d", [])) < 20:
         return ""
@@ -138,18 +201,17 @@ def gold_body(data, lang):
     ratio = f'<div><small>{tx("ratio")}</small><b>{a["price"] / xag["price"]:.0f}</b><br><span class="mksrc">{tx("ratio_s")}</span></div>' if xag else ""
     stats = (f'<div><small>{tx("close")} · {_day(a["date"], lang)}</small><b>{_money(a["price"])}</b><br><span class="mksrc">{tx("per")}</span></div>'
              f'<div><small>{tx("live")}</small><b id="mklive">…</b></div>'
-             f'<div><small>{tx("d7")} / {tx("d30")}</small><b>{_pct(a["chg7"])}</b> / <b>{_pct(a["chg30"])}</b></div>'
-             f'<div><small>{tx("rec")}</small><b>{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
+             f'<div><small>{tx("d7")} / {tx("d30")}</small>{_cpct(a["chg7"])} / {_cpct(a["chg30"])}</div>'
+             f'<div><small>{tx("rec")}</small><b style="color:#ff5c6a">{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
              f'<div><small>{tx("range")}</small><b>{_money(a["low365"])} – {_money(a["high365"])}</b></div>'
-             f'<div><small>{tx("trend")}</small><b style="font-size:15px">{TRENDW[tr][i]}</b></div>' + ratio)
+             f'<div><small>{tx("trend")}</small><b style="font-size:17px;color:{ {'up':UPC,'down':DNC,'side':SDC}[tr] }">{TRENDW[tr][i]}</b></div>' + ratio)
     ph = a["phase"]
     cot = _cot_sentence(data.get("cot"), lang)
     links = "".join(f'<a href="{h}">{t[i]}</a>' for h, t in TOOLS)
     return (CSS + f'<div class="prose mk"><h1 class="disp">{tx("h1")}</h1><p class="lead">{tx("intro")}</p></div>'
             f'<section class="mkcard mk"><div class="bh">{tx("light")}</div><div class="mklight" style="--pc:{COLV[ph]}"><b class="pill">{ACT[ph][i]}</b>'
-            f'<span style="font-weight:700">{PHASE[ph][i]} · {tx("since")} {_day(a["since"], lang)}</span></div><p style="margin:10px 0 0">{sent}</p>'
-            f'<div class="mkstats">{stats}</div></section>'
-            f'<section class="mkcard mk"><div class="bh">{tx("chart")}</div>{_chart(a)}</section>'
+            f'<span style="font-weight:700">{PHASE[ph][i]} · {tx("since")} {_day(a["since"], lang)}</span></div><p style="margin:10px 0 0">{sent}</p>' + picbtn(lang) + '</section>'
+            + bigchart(a, lang) + f'<section class="mkcard mk"><div class="mkstats">{stats}</div></section>'
             + (f'<section class="mkcard mk"><div class="bh">{tx("who")}</div><p>{cot}</p><p><a href="/#commodities">→ {tx("who")}</a></p></section>' if cot else "")
             + f'<section class="prose mk" style="margin-top:26px"><h2 class="disp">{tx("why")}</h2><p>{tx("why_t")}</p></section>'
             f'<section class="mkcard mk"><div class="bh">{tx("tools")}</div><div class="mklinks">{links}</div><p class="mksrc" style="margin-top:12px">{tx("src")}</p></section>')
@@ -248,19 +310,18 @@ def market_body(data, lang, tick):
     tr = "up" if (a["price"] > a["sma50"] and a["price"] > a["sma200"]) else "down" if a["price"] < a["sma50"] and a["price"] < a["sma200"] else "side"
     stats = (f'<div><small>{TX["close"][i]} · {_day(a["date"], lang)}</small><b>{_money(a["price"])}</b></div>'
              + (f'<div><small>{MTX["live"][i]}</small><b id="mklive">…</b></div>' if m["live"] else "")
-             + f'<div><small>{TX["d7"][i]} / {TX["d30"][i]}</small><b>{_pct(a["chg7"])}</b> / <b>{_pct(a["chg30"])}</b></div>'
-             f'<div><small>{TX["rec"][i]}</small><b>{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
+             + f'<div><small>{TX["d7"][i]} / {TX["d30"][i]}</small>{_cpct(a["chg7"])} / {_cpct(a["chg30"])}</div>'
+             f'<div><small>{TX["rec"][i]}</small><b style="color:#ff5c6a">{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
              f'<div><small>{TX["range"][i]}</small><b>{_money(a["low365"])} – {_money(a["high365"])}</b></div>'
-             f'<div><small>{TX["trend"][i]}</small><b style="font-size:15px">{TRENDW[tr][i]}</b></div>'
+             f'<div><small>{TX["trend"][i]}</small><b style="font-size:17px;color:{ {'up':UPC,'down':DNC,'side':SDC}[tr] }">{TRENDW[tr][i]}</b></div>'
              + (f'<div><small>{MTX["rsi"][i]}</small><b>{a["rsi"]:.0f}</b></div>' if a.get("rsi") is not None else ""))
     ph = a["phase"]
     links = "".join(f'<a href="{h}">{t[i]}</a>' for h, t in m["tools"]) + f'<a href="/">{MTX["all"][i]}</a><a href="/track-record/">{MTX["track"][i]}</a>'
     chart = _chart(a).replace("#e8c45a", m["col"]).replace('aria-label="gold 2y"', f'aria-label="{m["slug"]} 2y"')
     return (CSS + f'<div class="prose mk"><h1 class="disp">{m["h1"][i]}</h1><p class="lead">{MTX["intro"][i]}</p></div>'
             f'<section class="mkcard mk"><div class="bh">{TX["light"][i]}</div><div class="mklight" style="--pc:{COLV[ph]}"><b class="pill">{ACT[ph][i]}</b>'
-            f'<span style="font-weight:700">{PHASE[ph][i]} · {TX["since"][i]} {_day(a["since"], lang)}</span></div><p style="margin:10px 0 0">{sent}</p>'
-            f'<div class="mkstats">{stats}</div></section>'
-            f'<section class="mkcard mk"><div class="bh">{a["name"]} · {MTX["chart"][i]}</div>{chart}</section>'
+            f'<span style="font-weight:700">{PHASE[ph][i]} · {TX["since"][i]} {_day(a["since"], lang)}</span></div><p style="margin:10px 0 0">{sent}</p>' + picbtn(lang) + '</section>'
+            + bigchart(a, lang) + f'<section class="mkcard mk"><div class="mkstats">{stats}</div></section>'
             f'<section class="prose mk" style="margin-top:26px"><h2 class="disp">{MTX["why"][i]}</h2><p>{m["why"][i]}</p></section>'
             f'<section class="mkcard mk"><div class="bh">{MTX["tools"][i]}</div><div class="mklinks">{links}</div><p class="mksrc" style="margin-top:12px">{m["src"][i]}</p></section>')
 
