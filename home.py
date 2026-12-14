@@ -123,6 +123,7 @@ def tool_cards(lang, pre):
            '<text x="32" y="42" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="11" fill="#5a3d00">1 g</text>')
     kg = ('<text x="32" y="28" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="16" fill="#fff">kg</text>'
           '<text x="32" y="52" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="16" fill="#E8C25A">lb</text><path d="M14 36 h36 M44 32 l6 4 -6 4" stroke="#9aa3b2" stroke-width="2.5" fill="none"/>')
+    sbar = bar.replace('gbar', 'sbar').replace('#fff0a0', '#ffffff').replace('#c9930e', '#8e99a8').replace('#8a6508', '#5b6573').replace('#ffe98f', '#e8edf3').replace('#5a3d00', '#2b323c')
     items = [("/bitcoin-dca-calculator/", _tile("#2a1d0b", btc(36, 6, 6) + cal), ("DCA calculator", "Calculadora DCA", "Calculateur DCA"), ("Buy a little every month", "Compra un poco cada mes", "Acheter un peu chaque mois")),
              ("/crypto-profit-calculator/", _tile("#0f2a1b", _place(_fi("chart-line-up", 44, "#3ddc84"), 10, 10, 44)), ("Profit calculator", "Calculadora de ganancias", "Calculateur de profit"), ("Did I win or lose?", "¿Gané o perdí?", "Gagné ou perdu ?")),
              ("/bitcoin-rainbow-chart/", _tile("#1a1d2b", rain + btc(18, 23, 34)), ("Rainbow chart", "Gráfico arcoíris", "Graphique arc-en-ciel"), ("Is Bitcoin cheap or dear?", "¿Bitcoin está barato o caro?", "Bitcoin est-il cher ?")),
@@ -130,7 +131,15 @@ def tool_cards(lang, pre):
              ("/currency-converter/", _tile("#12233a", _coin(25, 30, 15, "#3ddc84", "#1f8a52", "$", "#06351c") + _coin(40, 38, 15, "#60a5fa", "#2563eb", "€", "#0b2a66")), ("Currency converter", "Conversor de divisas", "Convertisseur de devises"), ("$ € £ and 160 more", "$ € £ y 160 más", "$ € £ et 160 autres")),
              ("/gold-price-per-gram/", _tile("#2a2410", bar), ("Gold per gram", "Oro por gramo", "Or au gramme"), ("Price of 1 g of gold", "Precio de 1 g de oro", "Prix d'1 g d'or")),
              ("/zakat-calculator/", _tile("#0f2a22", _place(_fi("hand-coins", 46, "#5fd3a6"), 9, 9, 46)), ("Zakat calculator", "Calculadora de zakat", "Calculateur de zakat"), ("2.5% on gold and savings", "2,5 % sobre oro y ahorros", "2,5 % sur l'or et l'épargne")),
-             ("/convert/", _tile("#1f2430", kg), ("Unit converter", "Conversor de unidades", "Convertisseur d'unités"), ("kg ⇄ lb, cm ⇄ in and more", "kg ⇄ lb, cm ⇄ in y más", "kg ⇄ lb, cm ⇄ in et plus"))]
+             ("/convert/", _tile("#1f2430", kg), ("Unit converter", "Conversor de unidades", "Convertisseur d'unités"), ("kg ⇄ lb, cm ⇄ in and more", "kg ⇄ lb, cm ⇄ in y más", "kg ⇄ lb, cm ⇄ in et plus")),
+             ("/silver-price-per-gram/", _tile("#20252d", sbar), ("Silver per gram", "Plata por gramo", "Argent au gramme"), ("Price of 1 g of silver", "Precio de 1 g de plata", "Prix d'1 g d'argent")),
+             ("/troy-ounce-to-grams/", _tile("#2a2410", _place(_fi("scales", 44, "#F5C542"), 10, 10, 44)), ("Troy ounce to grams", "Onza troy a gramos", "Once troy en grammes"), ("1 oz t = 31.1 g", "1 oz t = 31,1 g", "1 oz t = 31,1 g")),
+             ("/kg-to-lbs/", _tile("#1f2430", _place(_fi("barbell", 44, "#c3cad4"), 10, 10, 44)), ("Kg to lbs", "Kg a libras", "Kg en livres"), ("Body weight and more", "Peso corporal y más", "Poids et plus")),
+             ("/percentage-calculator/", _tile("#2a1530", _place(_fi("percent", 44, "#e58cf5"), 10, 10, 44)), ("Percentage calculator", "Calculadora de porcentajes", "Calculateur de pourcentage"), ("% of, % change, % off", "% de, % de cambio, descuento", "% de, variation, remise")),
+             ("/rule-of-three-calculator/", _tile("#12233a", _place(_fi("equals", 44, "#7cb8ff"), 10, 10, 44)), ("Rule of three", "Regla de tres", "Règle de trois"), ("If A is B, then C is?", "Si A es B, ¿C es?", "Si A vaut B, C vaut ?")),
+             ("/compare/", _tile("#0f2530", _place(_fi("chart-bar", 44, "#38BDF8"), 10, 10, 44)), ("Compare markets", "Comparar mercados", "Comparer les marchés"), ("Which one did best?", "¿Cuál fue mejor?", "Lequel a fait mieux ?")),
+             ("/track-record/", _tile("#0f2a1b", _place(_fi("seal-check", 44, "#3ddc84"), 10, 10, 44)), ("Track record", "Historial", "Historique"), ("How right were our lights?", "¿Acertaron nuestras luces?", "Nos feux avaient-ils raison ?")),
+             ("/widget/", _tile("#1f2430", _place(_fi("code", 44, "#ffd24a"), 10, 10, 44)), ("Free widget", "Widget gratis", "Widget gratuit"), ("Put the lights on your site", "Pon las luces en tu web", "Les feux sur votre site"))]
     return "".join(f'<a class="scard" href="{pre + h}" style="--cc:{CAT["tools"]}">{ic}<b>{n[L]}</b><small>{d[L]}</small></a>' for h, ic, n, d in items)
 
 CSS = """<style>
@@ -167,7 +176,13 @@ CSS = """<style>
 .mpill{align-self:flex-start;margin-top:10px;font:800 14px Inter,sans-serif;border-radius:999px;padding:5px 11px}
 .mtag{font:600 13.5px Inter,sans-serif;color:#c9cfd8;margin-top:7px}
 .scard{gap:6px;padding:16px 14px}.scard svg{margin-bottom:6px}.scard b{font:800 17.5px Inter,sans-serif;line-height:1.2}.scard small{font:600 14.5px Inter,sans-serif;color:#b9c1cc;line-height:1.3}
-body.home #toolbar,body.home #qpick,body.home #board{display:none!important}
+body.home #toolbar,body.home #qpick,body.home #board,body.home .boardhint,body.home .boardleg{display:none!important}
+.mltop{margin:18px 0 8px}.mltop .notebox{margin:0 0 14px!important}.mltop .key{margin:0 0 14px!important}.mltop .kguide{margin:-4px 0 12px;text-align:center}.mltop .infobar{margin-top:0}
+@media(max-width:760px){.mltop .infobar{grid-template-columns:1fr!important;gap:10px!important}
+ .mltop .key{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ .mltop .kb{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 6px!important}.mltop .kb>span>span{display:none}.mltop .kb strong{font-size:14px;line-height:1.2}
+ .mltop .bigcal,.mltop .minis,.mltop .infobar .box>.mini2{display:none!important}
+ .mltop .update{font-size:20px!important}.mltop .notebox h1{font-size:26px!important}}
 .topnav a{border:0!important;background:transparent!important;text-transform:none!important;letter-spacing:0!important;font:800 20px Inter,sans-serif!important;padding:6px 7px!important}
 .topnav a:hover,.topnav a.on{color:#ffd24a!important}
 @media(max-width:980px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -342,6 +357,19 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
 </style>"""
 TOOLS_LINK = {"en": "Free tools", "es": "Herramientas", "fr": "Outils"}
 
+def reorder_home(h):
+    """Verdict, colour key, date/time and currency go right after the picture, before the markets."""
+    a = h.find('<div class="box notebox"'); b = h.find('<div class="infobar">', a); c = h.find('\n\n  </div>\n</header>', b)
+    k = h.find('<div class="key">'); kg = h.find('<p class="kguide">', k); ke = h.find('</p>', kg) + 4
+    m = h.find('<section class="hm" id="markets">')
+    if min(a, b, c, k, kg, m) < 0 or not (a < b < c < k) or m > a:
+        return h
+    note, info, key = h[a:b], h[b:c], h[k:ke]
+    h = h[:k] + h[ke:]
+    h = h[:a] + h[c:]
+    return h[:m] + '<div class="mltop">' + note + key + info + '</div>' + h[m:]
+
+
 def apply(root):
     dist = os.path.join(root, "dist")
     n = 0
@@ -363,6 +391,8 @@ def apply(root):
             rel = "/" if rel == "/" else rel + "/"
             lang = rel.split("/")[1] if rel.split("/")[1] in ("es", "fr") else "en"
             h = h.replace("</body>", tabbar(lang, rel) + (econ_js() if rel in ("/", "/es/", "/fr/") else "") + "\n</body>", 1)
+            if rel in ("/", "/es/", "/fr/"):
+                h = reorder_home(h)
             tk = "/" + "/".join(rel.strip("/").split("/")[1:] if lang != "en" else rel.strip("/").split("/")) + "/"
             if tk in TICONS:
                 h = re.sub(r'(<h1[^>]*>)', lambda m: m.group(1) + '<span class="ttl-ic big">' + TICONS[tk] + '</span>', h, count=1)
