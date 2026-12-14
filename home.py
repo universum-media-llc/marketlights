@@ -105,11 +105,11 @@ def _place(svg, x, y, size): return re.sub(r"<svg ", f'<svg x="{x}" y="{y}" ', r
 
 def econ_cards(lang, pre):
     L = LI[lang]
-    items = [("#rates", _tile("#0f2a1b", _coin(32, 32, 22, "#3ddc84", "#1f8a52", "$", "#06351c")), ("US dollar", "Dólar", "Dollar US"), ("Is the $ strong or weak?", "¿El $ está fuerte o débil?", "Le $ est-il fort ou faible ?")),
-             ("#rates", _tile("#22173d", _place(_fi("percent", 44, "#c4b5fd"), 10, 10, 44)), ("Interest rates", "Tipos de interés", "Taux d'intérêt"), ("What money costs today", "Lo que cuesta el dinero hoy", "Le prix de l'argent aujourd'hui")),
-             ("#debt", _tile("#2d1416", _place(_fi("trend-down", 46, "#ff6b6b"), 9, 9, 46)), ("Recession risk", "Riesgo de recesión", "Risque de récession"), ("The warning signs", "Las señales de alarma", "Les signaux d'alerte")),
-             ("#debt", _tile("#16213a", _place(_fi("bank", 42, "#e5e7eb"), 11, 10, 42)), ("US debt", "Deuda de EE. UU.", "Dette US"), ("How big, how fast", "Cuánta y a qué ritmo", "Combien, et à quel rythme")),
-             ("#rates", _tile("#0d2a33", _place(_fi("waves", 46, "#4dd0e1"), 9, 9, 46)), ("Liquidity", "Liquidez", "Liquidité"), ("Money in the system", "Dinero en el sistema", "L'argent dans le système"))]
+    items = [("#dollarbox", _tile("#0f2a1b", _coin(32, 32, 22, "#3ddc84", "#1f8a52", "$", "#06351c")), ("US dollar", "Dólar", "Dollar US"), ("Is the $ strong or weak?", "¿El $ está fuerte o débil?", "Le $ est-il fort ou faible ?")),
+             ("#ratebox", _tile("#22173d", _place(_fi("percent", 44, "#c4b5fd"), 10, 10, 44)), ("Interest rates", "Tipos de interés", "Taux d'intérêt"), ("What money costs today", "Lo que cuesta el dinero hoy", "Le prix de l'argent aujourd'hui")),
+             ("#recwrap", _tile("#2d1416", _place(_fi("trend-down", 46, "#ff6b6b"), 9, 9, 46)), ("Recession risk", "Riesgo de recesión", "Risque de récession"), ("The warning signs", "Las señales de alarma", "Les signaux d'alerte")),
+             ("#debtbox", _tile("#16213a", _place(_fi("bank", 42, "#e5e7eb"), 11, 10, 42)), ("US debt", "Deuda de EE. UU.", "Dette US"), ("How big, how fast", "Cuánta y a qué ritmo", "Combien, et à quel rythme")),
+             ("#liqbox", _tile("#0d2a33", _place(_fi("waves", 46, "#4dd0e1"), 9, 9, 46)), ("Liquidity", "Liquidez", "Liquidité"), ("Money in the system", "Dinero en el sistema", "L'argent dans le système"))]
     return "".join(f'<a class="scard" href="{h}" style="--cc:{CAT["econ"]}">{ic}<b>{n[L]}</b><small>{d[L]}</small></a>' for h, ic, n, d in items)
 
 def tool_cards(lang, pre):
@@ -226,6 +226,19 @@ def _date(s, lang):
         y, m, d = s.split("-"); return f"{int(d)} {MON[lang].split()[int(m)-1]} {y}"
     except Exception: return s
 
+
+def _card_icons(html):
+    return {h: ic for h, ic in re.findall(r'<a class="scard" href="([^"]+)"[^>]*>(<svg.*?</svg>)<b>', html, flags=re.S)}
+
+def econ_js():
+    import json as _j
+    I = _card_icons(econ_cards("en", ""))
+    return ("<script>(function(){var I=" + _j.dumps(I) + ";function add(t,k){if(!t||t.querySelector('.ttl-ic'))return;var s=document.createElement('span');s.className='ttl-ic';s.innerHTML=I[k];t.prepend(s)}"
+            "function go(){var r=document.querySelectorAll('#rates .rtile');if(r[1]){r[1].id='ratebox';add(r[1].querySelector('.k'),'#ratebox')}"
+            "add(document.querySelector('#dollarbox .bh'),'#dollarbox');add(document.querySelector('#recwrap > h3'),'#recwrap');"
+            "add(document.querySelector('#debtbox .bh'),'#debtbox');add(document.querySelector('#liqbox .bh'),'#liqbox')}"
+            "go();setTimeout(go,1500);if(location.hash){var e=document.querySelector(location.hash);if(e)setTimeout(function(){e.scrollIntoView()},200)}})()</script>")
+
 def logos_js(data):
     import json as _j
     return "<script>window.MLLOGO=" + _j.dumps({t: logo(t) for t in ("BTC","ETH","SOL","SPX","NDQ","DJI","PAXG","XAG","XPT","XPD","BRENT","WTI","NGAS")}) + ";</script>"
@@ -287,13 +300,14 @@ def tabbar(lang, path):
             + f'<div class="msheet" id="msheet" onclick="if(event.target===this)this.classList.remove(\'open\')"><div><button type="button" class="x" onclick="this.closest(\'.msheet\').classList.remove(\'open\')">{tr("close", lang)}</button>'
             + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="{home}#picture" style="color:#ffd24a">{PIC[lang][1]}</a>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
 
-SKIN = """
+SKIN = """<style id="mlskin">
 .coin.coinx{background:none!important;overflow:visible}.coin.coinx .hlg{width:100%!important;height:100%!important}.coin.coinx svg{width:100%!important;height:100%!important}
+.ttl-ic{display:inline-flex;vertical-align:middle;width:34px;height:34px;margin-right:10px;flex:none}.ttl-ic svg{width:100%!important;height:100%!important;display:block}.ttl-ic.big{width:52px;height:52px;margin-right:14px}
 .cntl{display:block;width:100%;font:800 18px Inter,sans-serif;color:#f2f3f5;margin:6px 0 2px}
 html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-status="filled"])){display:none!important}
 .mkstats small{font-size:15px!important;color:#eef0f2!important;font-weight:800!important}
 .dtile .k,.rtile .k,.tile .k,.bh{font-size:17px!important}
-<style id="mlskin">
+
 #toolbar,#qpick{display:none!important}
 .subnav{gap:6px 18px!important;margin:0 0 18px!important}
 .subnav span{font:800 13px Inter,sans-serif!important;color:#9aa3b2!important}
@@ -317,6 +331,8 @@ TOOLS_LINK = {"en": "Free tools", "es": "Herramientas", "fr": "Outils"}
 def apply(root):
     dist = os.path.join(root, "dist")
     n = 0
+    global TICONS
+    TICONS = _card_icons(tool_cards("en", ""))
     try:
         import json as _j
         LJS = logos_js(_j.load(open(os.path.join(dist, "data.json"))))
@@ -331,7 +347,10 @@ def apply(root):
             rel = "/" + os.path.relpath(dp, dist).replace(os.sep, "/").strip(".").strip("/")
             rel = "/" if rel == "/" else rel + "/"
             lang = rel.split("/")[1] if rel.split("/")[1] in ("es", "fr") else "en"
-            h = h.replace("</body>", tabbar(lang, rel) + "\n</body>", 1)
+            h = h.replace("</body>", tabbar(lang, rel) + (econ_js() if rel in ("/", "/es/", "/fr/") else "") + "\n</body>", 1)
+            tk = "/" + "/".join(rel.strip("/").split("/")[1:] if lang != "en" else rel.strip("/").split("/")) + "/"
+            if tk in TICONS:
+                h = re.sub(r'(<h1[^>]*>)', lambda m: m.group(1) + '<span class="ttl-ic big">' + TICONS[tk] + '</span>', h, count=1)
             h = h.replace("</head>", SKIN + ("" if "window.MLLOGO" in h else LJS) + "</head>", 1)
             pre = "" if lang == "en" else "/" + lang
             gl = f'<a href="{pre}/guides/"'
