@@ -333,6 +333,7 @@ def apply(root):
     n = 0
     global TICONS
     TICONS = _card_icons(tool_cards("en", ""))
+    TICONS.update({"/bitcoin/": logo("BTC"), "/ethereum/": logo("ETH"), "/sp500/": logo("SPX"), "/gold/": logo("PAXG"), "/oil/": logo("BRENT"), "/silver-price-per-gram/": logo("XAG")})
     try:
         import json as _j
         LJS = logos_js(_j.load(open(os.path.join(dist, "data.json"))))
