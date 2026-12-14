@@ -177,7 +177,9 @@ CSS = """<style>
 .mtag{font:600 13.5px Inter,sans-serif;color:#c9cfd8;margin-top:7px}
 .scard{gap:6px;padding:16px 14px}.scard svg{margin-bottom:6px}.scard b{font:800 17.5px Inter,sans-serif;line-height:1.2}.scard small{font:600 14.5px Inter,sans-serif;color:#b9c1cc;line-height:1.3}
 body.home #toolbar,body.home #qpick,body.home #board,body.home .boardhint,body.home .boardleg{display:none!important}
-.mltop{margin:18px 0 8px}.mltop .notebox{margin:0 0 14px!important}.mltop .key{margin:0 0 14px!important}.mltop .kguide{margin:-4px 0 12px;text-align:center}.mltop .infobar{margin-top:0}
+.verd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:2px 0 14px}.vline{display:flex;align-items:center;gap:10px;background:#111317;border:1px solid #2c3039;border-left:4px solid var(--vc);border-radius:12px;padding:10px 12px;min-width:0}.vline i{width:12px;height:12px;border-radius:50%;background:var(--vc);flex:none}.vline b{font:800 17px Inter,sans-serif;color:#fff}.vline em{font:700 16px Inter,sans-serif;font-style:normal;color:var(--vc);margin-left:auto;text-align:right}
+@media(max-width:600px){.verd{grid-template-columns:1fr}}
+.mltop{margin:18px 0 8px}.mltop .notebox{display:none!important}.mltop .key{margin:0 0 14px!important}.mltop .kguide{margin:-4px 0 12px;text-align:center}.mltop .infobar{margin-top:0}
 @media(max-width:760px){.mltop .infobar{grid-template-columns:1fr!important;gap:10px!important}
  .mltop .key{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  .mltop .kb{flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:10px 6px!important}.mltop .kb>span>span{display:none}.mltop .kb strong{font-size:14px;line-height:1.2}
@@ -258,6 +260,22 @@ def logos_js(data):
     import json as _j
     return "<script>window.MLLOGO=" + _j.dumps({t: logo(t) for t in ("BTC","ETH","SOL","SPX","NDQ","DJI","PAXG","XAG","XPT","XPD","BRENT","WTI","NGAS")}) + ";</script>"
 
+def verdict(lang, A):
+    """One line per market group, same words and colours as the cards."""
+    L = LI[lang]; out = []
+    for sec in ("crypto", "stocks", "metals", "energy"):
+        g = [a for a in A if a.get("section") == sec]
+        if not g: continue
+        ds = [direction(a) for a in g]
+        d = max(("falling", "side", "rising"), key=lambda k: (ds.count(k), k == "side"))
+        lab = tr(d, lang)
+        if sum(a.get("phase") == "Bottoming" for a in g) * 2 > len(g): lab += " · " + tr("bottom", lang).split(" · ")[-1]
+        elif sum(a.get("phase") == "Overheated" for a in g) * 2 > len(g): lab += " · " + tr("hot", lang).lower()
+        c = DCOL[d][0]
+        out.append(f'<div class="vline" style="--vc:{c}"><i></i><b>{CATN[sec][L]}</b><em>{lab}</em></div>')
+    return '<div class="verd">' + "".join(out) + '</div>'
+
+
 def block(lang, data, share_bar=""):
     L = LI[lang]; pre = "" if lang == "en" else f"/{lang}"
     A = data["assets"]
@@ -266,7 +284,7 @@ def block(lang, data, share_bar=""):
     date = data.get("data_date", "")
     cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
     h = [CSS, logos_js(data), '<section class="hm">', picture_card(lang, pic, date), '</section><section class="hm" id="markets">',
-         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
+         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div>{verdict(lang, A)}<div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
     for sec in ("crypto", "stocks", "metals", "energy"):
@@ -367,7 +385,10 @@ def reorder_home(h):
     note, info, key = h[a:b], h[b:c], h[k:ke]
     h = h[:k] + h[ke:]
     h = h[:a] + h[c:]
-    return h[:m] + '<div class="mltop">' + note + key + info + '</div>' + h[m:]
+    t = h.find('<p class="lgd"', m)
+    if t < 0:
+        return h[:m] + '<div class="mltop">' + note + key + info + '</div>' + h[m:]
+    return h[:t] + '<div class="mltop">' + note + key + info + '</div>' + h[t:]
 
 
 def apply(root):
