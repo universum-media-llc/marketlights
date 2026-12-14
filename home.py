@@ -60,9 +60,9 @@ def logo(tick):
     return _disc("", "#333")
 
 SHOWT = {"PAXG": "XAU", "NDQ": "NDX", "NGAS": "NG"}
-LINK = {"BTC": "/bitcoin/", "ETH": "/ethereum/", "SOL": "#crypto", "SPX": "/sp500/", "NDQ": "#stocks", "DJI": "#stocks",
-        "PAXG": "/gold/", "XAG": "/silver-price-per-gram/", "XPT": "#commodities", "XPD": "#commodities",
-        "BRENT": "/oil/", "WTI": "/oil/", "NGAS": "#commodities"}
+LINK = {"BTC": "/bitcoin/", "ETH": "/ethereum/", "SOL": "#sol", "SPX": "/sp500/", "NDQ": "#ndq", "DJI": "#dji",
+        "PAXG": "/gold/", "XAG": "#xag", "XPT": "#xpt", "XPD": "#xpd",
+        "BRENT": "/oil/", "WTI": "/oil/", "NGAS": "#ngas"}
 NAMES = {"Brent Oil": ("Brent oil", "Petróleo Brent", "Pétrole Brent"), "WTI Oil": ("WTI oil", "Petróleo WTI", "Pétrole WTI"),
          "Natural Gas": ("Natural gas", "Gas natural", "Gaz naturel"), "Gold": ("Gold", "Oro", "Or"), "Silver": ("Silver", "Plata", "Argent"),
          "Platinum": ("Platinum", "Platino", "Platine"), "Palladium": ("Palladium", "Paladio", "Palladium")}
@@ -207,7 +207,7 @@ PIC_CSS = """<style>
 def picture_card(lang, pic, date):
     t = PIC[lang]
     return (PIC_CSS + '''<script>
-document.addEventListener('click',function(e){var c=e.target.closest('.mcard[data-tick]');if(!c)return;
+document.addEventListener('click',function(e){var h=e.target.closest('.chh');if(!h)return;var c=h.closest('.mcard[data-tick]');if(!c)return;
  var b=document.querySelector('#'+c.dataset.tick+' [data-big]');if(!b)return;e.preventDefault();b.click();});
 </script>''' + f'<a class="pcard" id="picture" href="{pic}?v={date}" download="marketlights-{date}.png">'
             f'<img src="{pic}?v={date}" alt="{t[0]}" loading="lazy"><span><b>{t[0]}</b><small>{t[2]}</small>'
@@ -239,7 +239,7 @@ def block(lang, data, share_bar=""):
     date = data.get("data_date", "")
     cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
     h = [CSS, '<section class="hm" id="markets">', picture_card(lang, pic, date),
-         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{_date(date, lang)}</div><div class="cnt">{cnt}</div></div>'
+         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt">{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
     for sec in ("crypto", "stocks", "metals", "energy"):

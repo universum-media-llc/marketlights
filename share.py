@@ -60,7 +60,7 @@ def draw(here, data, lang):
         d.ellipse([60 + j * 28, 51, 84 + j * 28, 75], fill=c)
     d.text((166, 36), "MarketLights", font=F(fb, 44), fill=(240, 242, 245))
     y, m, dd = data["data_date"].split("-")
-    day = f"{int(dd)} {MON[lang][int(m) - 1]} {y}"
+    day = ("Close of ", "Cierre del ", "Clôture du ")[i] + f"{int(dd)} {MON[lang][int(m) - 1]} {y}"
     d.text((W - 48, 46), day, font=F(fr, 28), fill=(170, 178, 188), anchor="ra")
     d.text((48, 108), TX["title"][i], font=F(fb, 36), fill=(255, 210, 74))
     colw, top, rowh = (W - 96 - 40) // 2, 172, 78
