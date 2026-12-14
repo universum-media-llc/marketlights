@@ -162,7 +162,11 @@ CSS = """<style>
 .tcard .sharebar>*:last-child{grid-column:span 2}.tcard .sharebar svg{width:18px!important;height:18px!important;flex:none}
 .tcard h2{font:800 32px/1.15 Inter,sans-serif;margin:0;color:#ffd24a;text-transform:none;letter-spacing:0}
 .tcard .td{color:#c3cad4;font:700 18px Inter,sans-serif;margin:4px 0 14px}
-.tcard .cnt{display:flex;flex-wrap:wrap;gap:8px}.tcard .cnt span{font:800 17px Inter,sans-serif;border-radius:999px;padding:7px 14px}
+.tcard .cnt{display:flex;flex-direction:column;gap:8px}.tcard .cnt .cntl{margin-bottom:2px}
+.crow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;background:#111317;border:1px solid #2c3039;border-left:4px solid var(--vc);border-radius:12px;padding:10px 12px}
+.cpill{font:800 17px Inter,sans-serif;color:var(--vc);white-space:nowrap}
+.cnames{font:700 16px/1.45 Inter,sans-serif;color:#eef0f2}.cnames a{color:#eef0f2;text-decoration:none;border-bottom:1px dotted #5b6270}.cnames small{display:block;font-size:15px;color:var(--vc);font-weight:700;margin-top:2px}.cnames i{color:#9aa3b2;font-style:normal}
+@media(max-width:600px){.crow{grid-template-columns:1fr;gap:4px}}
 .tcard img{width:100%;height:auto;border-radius:14px;border:1px solid #2c3039;display:block}
 .tcard .sharebar{border-top:0;padding-top:0;margin-top:14px}
 .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -282,9 +286,22 @@ def block(lang, data, share_bar=""):
     n = {k: sum(1 for a in A if direction(a) == k) for k in ("rising", "side", "falling")}
     pic = "/today.png" if lang == "en" else f"/today-{lang}.png"
     date = data.get("data_date", "")
-    cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
+    def _nm(a):
+        return f'<a href="#{a["tick"].lower()}">{NAMES.get(a["name"], (a["name"],) * 3)[L]}</a>'
+    none = ("none today", "ninguno hoy", "aucun aujourd'hui")[L]
+    def _row(k):
+        g = [a for a in A if direction(a) == k]
+        names = " · ".join(_nm(a) for a in g) or f"<i>{none}</i>"
+        note = ""
+        for ph, word in (("Bottoming", tr("bottom", lang)), ("Overheated", tr("hot", lang))):
+            b = [a for a in g if a.get("phase") == ph]
+            if b:
+                who = ("all", "todos", "tous")[L] if len(b) == len(g) and len(g) > 1 else ", ".join(NAMES.get(a["name"], (a["name"],) * 3)[L] for a in b)
+                note += f"<small>{who[0].upper() + who[1:]}: {word.lower()}</small>"
+        return f'<div class="crow" style="--vc:{DCOL[k][0]};--vb:{DCOL[k][1]}"><span class="cpill">● {len(g)} {tr(k, lang)}</span><span class="cnames">{names}{note}</span></div>'
+    cnt = "".join(_row(k) for k in ("rising", "side", "falling"))
     h = [CSS, logos_js(data), '<section class="hm">', picture_card(lang, pic, date), '</section><section class="hm" id="markets">',
-         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div>{verdict(lang, A)}<div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
+         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
     for sec in ("crypto", "stocks", "metals", "energy"):
