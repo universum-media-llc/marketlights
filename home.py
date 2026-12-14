@@ -226,6 +226,10 @@ def _date(s, lang):
         y, m, d = s.split("-"); return f"{int(d)} {MON[lang].split()[int(m)-1]} {y}"
     except Exception: return s
 
+def logos_js(data):
+    import json as _j
+    return "<script>window.MLLOGO=" + _j.dumps({t: logo(t) for t in ("BTC","ETH","SOL","SPX","NDQ","DJI","PAXG","XAG","XPT","XPD","BRENT","WTI","NGAS")}) + ";</script>"
+
 def block(lang, data, share_bar=""):
     L = LI[lang]; pre = "" if lang == "en" else f"/{lang}"
     A = data["assets"]
@@ -233,7 +237,7 @@ def block(lang, data, share_bar=""):
     pic = "/today.png" if lang == "en" else f"/today-{lang}.png"
     date = data.get("data_date", "")
     cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
-    h = [CSS, '<section class="hm" id="markets">', picture_card(lang, pic, date),
+    h = [CSS, logos_js(data), '<section class="hm" id="markets">', picture_card(lang, pic, date),
          f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
@@ -284,6 +288,7 @@ def tabbar(lang, path):
             + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="{home}#picture" style="color:#ffd24a">{PIC[lang][1]}</a>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
 
 SKIN = """
+.coin.coinx{background:none!important;overflow:visible}.coin.coinx .hlg{width:100%!important;height:100%!important}.coin.coinx svg{width:100%!important;height:100%!important}
 .cntl{display:block;width:100%;font:800 18px Inter,sans-serif;color:#f2f3f5;margin:6px 0 2px}
 html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-status="filled"])){display:none!important}
 .mkstats small{font-size:15px!important;color:#eef0f2!important;font-weight:800!important}
@@ -312,6 +317,11 @@ TOOLS_LINK = {"en": "Free tools", "es": "Herramientas", "fr": "Outils"}
 def apply(root):
     dist = os.path.join(root, "dist")
     n = 0
+    try:
+        import json as _j
+        LJS = logos_js(_j.load(open(os.path.join(dist, "data.json"))))
+    except Exception:
+        LJS = ""
     for dp, _, fs in os.walk(dist):
         if os.sep + "embed" in dp: continue
         for f in fs:
@@ -322,7 +332,7 @@ def apply(root):
             rel = "/" if rel == "/" else rel + "/"
             lang = rel.split("/")[1] if rel.split("/")[1] in ("es", "fr") else "en"
             h = h.replace("</body>", tabbar(lang, rel) + "\n</body>", 1)
-            h = h.replace("</head>", SKIN + "</head>", 1)
+            h = h.replace("</head>", SKIN + ("" if "window.MLLOGO" in h else LJS) + "</head>", 1)
             pre = "" if lang == "en" else "/" + lang
             gl = f'<a href="{pre}/guides/"'
             for x in ("about", "contact"):

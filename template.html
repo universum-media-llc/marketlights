@@ -684,7 +684,7 @@ const NAME = {Falling:'Falling', Bottoming:'Possible bottom', Consolidating:'Sid
 const COIN = {BTC:['₿','#f7931a'], ETH:['Ξ','#627eea'], PAXG:['Au','linear-gradient(135deg,#f3d77a,#c9a227 55%,#8f6d12)'], SOL:['◎','#7b52e0'],
   SPX:['SP','#4f8df7'], NDQ:['NQ','#22c1dc'], DJI:['DJ','#9fb0c4'], BRENT:['BR','#d9894a'], WTI:['WT','#b8743f'], NGAS:['NG','#4fb3bf'],
   XAG:['Ag','linear-gradient(135deg,#f4f6f8,#b9c0c8 55%,#7d858e)'], XPT:['Pt','linear-gradient(135deg,#eef4f8,#a9c6d9 55%,#6f8796)'], XPD:['Pd','linear-gradient(135deg,#f2eefa,#c7b6e0 55%,#857399)']};
-const coin = (t) => t !== 'PAXG' && D.logos && D.logos[t] ? `<img class="coin" alt="" src="${D.logos[t]}">` : `<span class="coin" aria-hidden="true" style="background:${COIN[t][1]}${COIN[t][0].length > 1 && !/^(Au|Ag|Pt|Pd)$/.test(COIN[t][0]) ? ';font-size:14px;letter-spacing:-.02em;color:#0b0d10' : ''}">${COIN[t][0]}</span>`;
+const coin = (t) => (window.MLLOGO && MLLOGO[t]) ? `<span class="coin coinx" aria-hidden="true">${MLLOGO[t]}</span>` : t !== 'PAXG' && D.logos && D.logos[t] ? `<img class="coin" alt="" src="${D.logos[t]}">` : `<span class="coin" aria-hidden="true" style="background:${COIN[t][1]}${COIN[t][0].length > 1 && !/^(Au|Ag|Pt|Pd)$/.test(COIN[t][0]) ? ';font-size:14px;letter-spacing:-.02em;color:#0b0d10' : ''}">${COIN[t][0]}</span>`;
 const ACT = {Falling:'Danger', Overheated:'Danger', Bottoming:'Danger', Consolidating:'Caution', Rising:'Favourable'};
 [NAME, ACT].forEach((o) => Object.keys(o).forEach((k) => { o[k] = t(o[k]); }));
 const PCOL = {Falling:'var(--red)', Bottoming:'var(--red)', Consolidating:'var(--amb)', Rising:'var(--grn)', Overheated:'var(--red)'};
