@@ -63,7 +63,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:
 .sig .px{font-variant-numeric:tabular-nums;color:#c9ced4;font-size:15px}
 .cards{display:grid;gap:20px}
 .card{border:1px solid var(--gl);border-radius:14px;padding:clamp(16px,2.5vw,28px);display:grid;grid-template-columns:86px minmax(0,1.1fr) minmax(0,1fr);gap:24px}
-.thermo{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute);text-align:center}
+.thermo{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:14px;color:var(--mute);text-align:center}
 .thermo .tube{position:relative;flex:1;width:14px;min-height:260px;border-radius:7px;background:linear-gradient(0deg,#e4dcf2,#5b2a8c)}
 .thermo .pm{position:absolute;left:50%;transform:translate(-50%,50%);white-space:nowrap}
 .thermo .pm span{display:inline-block;color:#fff;font-weight:700;font-size:13px;padding:2px 7px;border-radius:6px;border:2px solid var(--bg)}
@@ -139,7 +139,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:
 .wl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0}
 .wl em{font-style:normal;font-weight:700;font-size:13px;padding:3px 9px;border-radius:6px;white-space:nowrap}
 .wl .p{background:var(--up);color:#1d1600}.wl .n{background:var(--dn);color:#0b1020}
-.zones{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:2px}
+.zones{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:2px}
 .mini{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
 .mini b{display:block;height:100%;background:var(--ink);border-radius:4px}
 .scale{position:relative;padding-top:38px;margin:4px 0 2px}
@@ -147,7 +147,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:
 .scale .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;pointer-events:none}
 .scale .mk span{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;padding:2px 9px;border-radius:6px;font-size:15px;white-space:nowrap}
 .scale .mk i{display:block;width:0;height:0;margin:0 auto;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
-.ticks{position:relative;height:20px;font-size:12px;color:var(--mute);margin-top:4px}
+.ticks{position:relative;height:20px;font-size:14px;color:var(--mute);margin-top:4px}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .key{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-bottom:clamp(20px,3vw,36px);font-size:16px;color:#eef0f2}
 .key span{display:flex;align-items:center;gap:8px}
@@ -168,7 +168,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:
 .box{border:2px solid var(--gl);border-radius:12px;background:var(--panel);padding:12px 16px}
 .bh,.tile .k,.mood .lbl,.chip .lbl.bh{font-size:13px!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.07em;color:var(--ink)!important;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .tile .s{color:light-dark(#3d4349,#c9ced4)!important;font-size:14px!important}
-.lab{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--lc,#6b7178);background:color-mix(in srgb,var(--lc,#8a9099) 16%,transparent);color:var(--lc,var(--ink));font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12px;line-height:20px;white-space:nowrap;vertical-align:middle}
+.lab{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--lc,#6b7178);background:color-mix(in srgb,var(--lc,#8a9099) 16%,transparent);color:var(--lc,var(--ink));font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:14px;line-height:20px;white-space:nowrap;vertical-align:middle}
 .tile .k,.bh{width:fit-content;max-width:100%;padding:0 0 5px;margin-bottom:10px;background:none;border:0;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--grn),var(--amb),var(--red)) 1;font-size:14px!important;line-height:1.25}
 .live[hidden]{display:none!important}
 .ppill.sm{font-size:1em;padding:0 7px;border-radius:6px;font-weight:700;display:inline-block}
@@ -206,12 +206,12 @@ footer p{max-width:80ch;margin:0 0 10px}
 .bigcal{display:grid;grid-template-rows:22px 1fr 18px;width:92px;height:100px;border:2px solid var(--gl);border-radius:14px;overflow:hidden;text-align:center;background:var(--bg);flex:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .bigcal span{background:#b8352f;color:#fff;font:800 13px/22px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .bigcal b{font:700 44px/58px "Barlow Semi Condensed",Inter,sans-serif;color:var(--ink)!important}
-.bigcal i{font:800 12.5px/15px Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.bigcal i{font:800 14px/15px Inter,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
 .update{font:700 clamp(28px,3.4vw,40px)/1.05 "Barlow Semi Condensed",Inter,sans-serif;color:var(--ink)}
 .uptime{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;font:700 clamp(20px,2.2vw,26px) "Barlow Semi Condensed",Inter,sans-serif;color:var(--amb)}
 .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .mini2{border:1px solid var(--gl);border-radius:10px;background:var(--bg);padding:9px 12px;display:grid;gap:3px}
-.mini2>span{font:800 12.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px}
+.mini2>span{font:800 14px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px}
 .mini2>b{font-size:14px;color:var(--ink)}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--grn);display:inline-block}
 @media(max-width:860px){.infobar{grid-template-columns:minmax(0,1fr)!important}}
@@ -239,17 +239,17 @@ footer p{max-width:80ch;margin:0 0 10px}
 .lv{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .tile .k+.lv{border-top:0}
 .lv b{font:700 22px "Barlow Semi Condensed",Inter,sans-serif}
-.dist{margin-left:auto;color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.dist{margin-left:auto;color:var(--mute);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 .kr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .tile .k+.kr{border-top:0}
 .kr>span:last-child{text-align:right}.kr b{font-size:16px}.kr .dist{display:block;margin:0}
 .ol{margin:0;font-size:15px}
 .ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .seg{display:inline-flex;border:1px solid var(--gl);border-radius:8px;overflow:hidden}
-.seg button{font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--mute);border:0;padding:6px 12px;cursor:pointer}
+.seg button{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--mute);border:0;padding:6px 12px;cursor:pointer}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .lgv{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
-.lgv span{font:800 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:6px;border:1px solid currentColor}
+.lgv span{font:800 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:6px;border:1px solid currentColor}
 .chartbox .fig{min-height:360px}
 
 .nav{display:flex;gap:8px;flex-wrap:wrap}
@@ -334,25 +334,25 @@ body:has(.modal) .fcalc-btn{display:none}
 .sig .pxrow.live{display:grid!important;margin-top:10px}
 .sig .pxrow.live[hidden]{display:none!important}
 .sig .pxl{display:flex;flex-direction:column;align-items:center;gap:3px}
-.sig .pxl small{font:600 12.5px Inter,sans-serif;color:var(--mute)}
-.sig .pxl .lab{font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px}
+.sig .pxl small{font:600 14px Inter,sans-serif;color:var(--mute)}
+.sig .pxl .lab{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px}
 .sig .pxv{display:flex;flex-direction:column;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
 .sig{display:flex!important;flex-direction:column;align-items:center}
 .sig .pxrow:not(.live){margin-top:auto}
 .sig .pxl{min-height:40px;justify-content:flex-start}
 .sig .pxv b{font:700 16px Inter,sans-serif;white-space:nowrap}
-.sig .pxv b small{font-size:12.5px;font-weight:600;color:var(--mute)}
+.sig .pxv b small{font-size:14px;font-weight:600;color:var(--mute)}
 .ppill.big{font:700 23px/1.15 "Barlow Semi Condensed",Inter,sans-serif;padding:3px 12px;border-radius:9px;display:inline-block;letter-spacing:.01em}
-@media(max-width:600px){.ppill.big{font-size:21px}.sig span.coin{font-size:11px!important;letter-spacing:0}}
+@media(max-width:600px){.ppill.big{font-size:21px}.sig span.coin{font-size:14px!important;letter-spacing:0}}
 footer.band{padding-bottom:90px!important}
-.kw,.asset{font-size:max(.86em,12.5px)!important}.term{font-size:max(.92em,12.5px)!important}.dist{font-size:12.5px!important}
+.kw,.asset{font-size:max(.86em,12.5px)!important}.term{font-size:max(.92em,12.5px)!important}.dist{font-size:14px!important}
 /* ad spaces: reserved, fixed height (no jumping); hidden until ads are switched on; preview with ?ads=1 */
 .adslot{display:none;margin:0 auto;width:100%;max-width:970px;box-sizing:border-box;border-radius:14px;text-align:center}
 .adslot.lead{min-height:100px}.adslot.rect{min-height:280px;max-width:728px}
 .ads-on .adslot,.ads-preview .adslot{display:grid;place-items:center}
 .ads-preview .adslot{border:2px dashed #ffb000;background:repeating-linear-gradient(135deg,#1a1d20 0 14px,#16191c 14px 28px)}
 .ads-preview .adslot::before{content:"AD SPACE · " attr(data-size);font:800 15px Inter,sans-serif;letter-spacing:.08em;color:#ffb000}
-.adlbl{display:none;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a9199;text-align:center;margin:0 0 6px}
+.adlbl{display:none;font:700 14px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a9199;text-align:center;margin:0 0 6px}
 .ads-on .adlbl,.ads-preview .adlbl{display:block}
 .adwrap{margin:28px 0}
 @media(max-width:600px){.adslot.lead{min-height:100px;max-width:336px}.adslot.rect{min-height:280px;max-width:336px}}
@@ -374,10 +374,10 @@ footer.band{padding-bottom:90px!important}
 .kr .dist{white-space:normal}.kr>span:first-child{flex:1 1 auto;min-width:0}.kr>span:last-child{flex:0 1 auto;min-width:0}
 /* market sections */
 :root{--c-spx:#4f8df7;--c-ndq:#22c1dc;--c-dji:#9fb0c4;--c-brent:#d9894a;--c-wti:#b8743f;--c-ngas:#4fb3bf;--c-xag:#e6e9ee;--c-xpt:#4fd1e8;--c-xpd:#b58cff}
-.rbar{display:flex;gap:6px;margin:4px 0 10px}.rbar button{font:700 12.5px Inter,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--gl);background:transparent;color:var(--mute);cursor:pointer}.rbar button.on{color:var(--ink);background:rgba(201,162,39,.18)}
+.rbar{display:flex;gap:6px;margin:4px 0 10px}.rbar button{font:700 14px Inter,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--gl);background:transparent;color:var(--mute);cursor:pointer}.rbar button.on{color:var(--ink);background:rgba(201,162,39,.18)}
 .chwrap{position:relative}.chwrap svg{touch-action:pan-y;cursor:crosshair}.tip{position:absolute;top:6px;z-index:3;background:#0d0f11;border:1px solid var(--gl);border-radius:10px;padding:8px 10px;font:500 13px Inter,sans-serif;color:var(--ink);pointer-events:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.tip .tipd{font-weight:800;margin-bottom:4px}.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chhint{font-size:12px;color:var(--mute);margin:6px 0 0}
-.cotbox{margin-top:16px}.cotlead{font-size:16px;line-height:1.5;margin:6px 0 10px}.cotsrc{font-size:12.5px;color:var(--muted,#9aa3ad);margin:8px 0 0;line-height:1.45}
+.tip .tipd{font-weight:800;margin-bottom:4px}.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chhint{font-size:14px;color:var(--mute);margin:6px 0 0}
+.cotbox{margin-top:16px}.cotlead{font-size:16px;line-height:1.5;margin:6px 0 10px}.cotsrc{font-size:14px;color:var(--muted,#9aa3ad);margin:8px 0 0;line-height:1.45}
 #cot-chart svg{width:100%;height:auto;display:block}
 .msec{margin-top:clamp(40px,5vw,64px);scroll-margin-top:16px}
 .msec:first-of-type{margin-top:8px}
@@ -390,13 +390,13 @@ footer.band{padding-bottom:90px!important}
 .ratesgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;align-items:stretch}
 .rtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .rtile{border:1px solid var(--gl);border-radius:12px;background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.rtile .k{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rtile .k{font:800 14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .rtile .v{font:700 30px/1.1 "Barlow Semi Condensed",Inter,sans-serif}
 .rtile .s{font-size:14px;color:#c9ced4;line-height:1.45}
-.unitnote{font-size:12px;color:var(--mute);margin-top:-6px;letter-spacing:.02em}
+.unitnote{font-size:14px;color:var(--mute);margin-top:-6px;letter-spacing:.02em}
 .board{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:14px}
 .board a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--gl);border-radius:999px;padding:6px 12px;background:var(--bg);font:700 14px Inter,sans-serif}
-.board a b{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.board a b{font:800 14px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .board i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 6px currentColor}
 .board .dots{display:inline-flex;gap:4px}
 .mcard .price-only{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -418,7 +418,7 @@ footer.band{padding-bottom:90px!important}
 
 /* live first and highlighted; close smaller below */
 .sig:has(.pxrow.live.on) .pxrow:not(.live) .ppill{font-size:17px!important;border-width:5px!important;padding:2px 12px!important;box-shadow:none!important}
-.qtip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #9aa0a6;color:#d6dade;font:700 11px/1 Inter,sans-serif;cursor:help;position:relative;vertical-align:1px;margin-left:3px}
+.qtip{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;border:1.5px solid #9aa0a6;color:#d6dade;font:700 14px/1 Inter,sans-serif;cursor:help;position:relative;vertical-align:1px;margin-left:3px}
 .qtip:hover::after,.qtip:focus::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:240px;background:#f2f3f5;color:#14161a;font:500 13px/1.45 Inter,sans-serif;text-transform:none;letter-spacing:0;text-align:left;padding:10px 12px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:50;white-space:normal}
 .qtip:focus{outline:none;border-color:#fff}
 /* metals: polished-metal edges */
@@ -438,14 +438,14 @@ footer.band{padding-bottom:90px!important}
 .dgauge{position:relative;height:12px;border-radius:6px;background:#2a2e33;margin:6px 0 4px}
 .dgauge span{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#4cc38a,#e3bb72 55%,#ff5c5c)}
 .dgauge b{position:absolute;top:-4px;bottom:-4px;width:2px;background:#ff5c5c}
-.dends{display:flex;justify-content:space-between;font-size:11.5px;color:#8a929c;margin-bottom:8px}
+.dends{display:flex;justify-content:space-between;font-size:14px;color:#8a929c;margin-bottom:8px}
 .dlight{display:flex;align-items:center;gap:14px}.dlight .dbig{font-size:32px}
 .dlight .tlmini{display:inline-flex;flex-direction:column;gap:5px;background:#0a0b0c;border:3px solid #3a3f45;border-radius:12px;padding:6px}
 .dlight .tlmini i{display:block;width:18px;height:18px;border-radius:50%;background:var(--off,#2a2e33)}
 .dlight .tlmini i.on{background:var(--lc);box-shadow:0 0 10px var(--lc)}
 
 .board a{border-width:2px!important}
-.board .bd{display:inline-flex;align-items:center;gap:4px;font:600 12.5px Inter,sans-serif;color:#d6dade;margin-right:4px}
+.board .bd{display:inline-flex;align-items:center;gap:4px;font:600 14px Inter,sans-serif;color:#d6dade;margin-right:4px}
 .board .dots{gap:8px!important}
 .boardleg{font-size:13.5px;line-height:1.5;color:#a3a9b0;margin:10px 0 0;max-width:980px}.boardleg b{color:#e3e6ea}
 
@@ -472,7 +472,7 @@ footer.band{padding-bottom:90px!important}
 .rtile .rv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
 .rtile .rv .v{font:800 34px/1.1 Inter,sans-serif!important;margin:0!important}
 .rspark{display:block;width:100%;height:44px;margin:4px 0 0}
-.rsparkl{font-size:11px;color:#8a929c;margin:2px 0 8px}
+.rsparkl{font-size:14px;color:#8a929c;margin:2px 0 8px}
 
 /* one size for every box title on the page */
 .bh,.tile .k,.mood .lbl.bh,.chip .lbl.bh,.rtile .k,.dtile .k,.ctop .k{font:800 16px/1.25 Inter,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;color:#f2f3f5!important}
@@ -557,12 +557,12 @@ footer.band{padding-bottom:90px!important}
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .res div{border:1px solid var(--gl);border-radius:10px;background:var(--panel);padding:10px 12px}
 .res b{display:block;font:700 22px "Barlow Semi Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums;word-break:break-all}
-.res span{font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.res span{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .res div.src{border-color:var(--cc)}
 .val{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .val div{border:2px solid var(--cc,var(--c-gold));border-radius:10px;background:color-mix(in srgb,var(--cc,var(--c-gold)) 10%,var(--panel));padding:12px 14px}
 .val b{display:block;font:700 26px "Barlow Semi Condensed",Inter,sans-serif;color:var(--cc,var(--c-gold))}
-.val span{font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.val span{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .note2{font-size:13px;color:var(--mute);margin:0}
 .note2{font-size:15.5px!important;color:#dfe3e7!important;line-height:1.55}
 .tgrp>span{font-size:14px!important}
@@ -582,7 +582,7 @@ footer.band{padding-bottom:90px!important}
 .res div{cursor:copy}
 .r3g{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
 .r3g span{font-weight:800;font-size:20px;padding-bottom:10px;color:var(--amb)}
-.r3g label{display:grid;gap:4px;font:800 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute)}
+.r3g label{display:grid;gap:4px;font:800 14px Inter,sans-serif;letter-spacing:.06em;color:var(--mute)}
 .r3g input,.pl input{font:700 18px Inter,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--gl);border-radius:10px;padding:10px 12px;width:100%}
 .r3g output{display:block;font:700 24px "Barlow Semi Condensed",Inter,sans-serif;border:2px solid var(--amb);border-radius:10px;padding:7px 12px;background:color-mix(in srgb,var(--amb) 10%,var(--panel));color:var(--amb)}
 .pl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700}
@@ -618,6 +618,20 @@ footer.band{padding-bottom:90px!important}
 #mlappm button{font:800 14.5px Inter,system-ui,sans-serif;background:#34d37a;color:#0c1410;border:0;border-radius:999px;padding:9px 18px;cursor:pointer}
 </style>
 <style id="mlskin">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}body{overflow-x:hidden}
+img,svg,iframe,video,canvas,ins,table{max-width:100%}
+.ticks span:first-child{transform:none!important}.ticks span:last-child{transform:translateX(-100%)!important}
+.zones{display:grid!important;grid-template-columns:auto 1fr auto;gap:6px;margin-top:6px!important}
+.zones span{min-width:0;white-space:nowrap;letter-spacing:0!important}.zones span:nth-child(2){text-align:center}.zones span:last-child{text-align:right}
+@media(max-width:400px){.tile .zones span{font-size:13px!important}}
+.thermo b{font-size:17px!important}.disp{line-height:1.18!important}sup.tm{font-size:.6em}.term,.asset{font-size:max(1em,14px)!important}small{font-size:max(14px,.85em)}.thermo .lab{font-size:15px!important}
+.dnum{font-size:clamp(24px,7.6vw,58px)!important;overflow-wrap:anywhere}
+@media(max-width:860px){
+ .thermo{display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"lo hi" "tube tube";row-gap:30px;align-items:start;padding:14px 14px 24px!important}
+ .thermo>div:first-child{grid-area:lo;text-align:left}.thermo>div:last-child{grid-area:hi;text-align:right}
+ .thermo>.tube{grid-area:tube;width:100%!important}
+}
+@media(max-width:760px){.fcalc-btn{bottom:calc(84px + env(safe-area-inset-bottom))!important}.fcalc{bottom:calc(140px + env(safe-area-inset-bottom))!important}.tabbar a,.tabbar button{font-size:13px!important}}
 .coin.coinx{background:none!important;overflow:visible}.coin.coinx .hlg{width:100%!important;height:100%!important}.coin.coinx svg{width:100%!important;height:100%!important}
 .ttl-ic{display:inline-flex;vertical-align:middle;width:34px;height:34px;margin-right:10px;flex:none}.ttl-ic svg{width:100%!important;height:100%!important;display:block}.ttl-ic.big{width:52px;height:52px;margin-right:14px}
 .cntl{display:block;width:100%;font:800 18px Inter,sans-serif;color:#f2f3f5;margin:6px 0 2px}
@@ -654,16 +668,16 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
     <style>
 .toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:1px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
 .toolbar .tgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.toolbar .tgrp>span{font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc);min-width:118px}
+.toolbar .tgrp>span{font:800 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc);min-width:118px}
 .toolbar .tgrp a{font:700 13px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:6px 11px;border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--tc) 8%,transparent);white-space:nowrap}
 .toolbar .tgrp a:hover,.toolbar .tgrp a.on{border-color:var(--tc);color:var(--tc)}
-@media(max-width:600px){.toolbar{padding:10px}.toolbar .tgrp>span{min-width:100%;margin-bottom:-1px}.toolbar .tgrp a{font-size:12.5px;padding:6px 10px}}
+@media(max-width:600px){.toolbar{padding:10px}.toolbar .tgrp>span{min-width:100%;margin-bottom:-1px}.toolbar .tgrp a{font-size:14px;padding:6px 10px}}
 </style><nav class="toolbar" id="toolbar" aria-label="Free tools"><div class="tgrp" style="--tc:var(--c-btc)"><span>Crypto</span><a href="/bitcoin/">Bitcoin Today</a><a href="/ethereum/">Ethereum Today</a><a href="/bitcoin-rainbow-chart/">Bitcoin Rainbow Chart</a><a href="/bitcoin-signal-today/">Bitcoin Signal Today</a><a href="/bitcoin-dca-calculator/">Bitcoin DCA Calculator</a><a href="/crypto-profit-calculator/">Crypto Profit Calculator</a></div><div class="tgrp" style="--tc:#4f8df7"><span>Stocks</span><a href="/sp500/">S&P 500 Today</a><a href="/compare/">Compare Markets: Crypto vs Stocks vs Gold</a></div><div class="tgrp" style="--tc:var(--c-gold)"><span>Commodities</span><a href="/gold/">Gold Today</a><a href="/oil/">Oil Today</a><a href="/gold-price-per-gram/">Gold Price per Gram</a><a href="/silver-price-per-gram/">Silver Price per Gram</a><a href="/zakat-calculator/">Zakat Calculator</a><a href="/troy-ounce-to-grams/">Troy Ounce to Grams</a></div><div class="tgrp" style="--tc:#4fa3ff"><span>Everyday</span><a href="/currency-converter/">Currency Converter</a><a href="/percentage-calculator/">Percentage Calculator</a><a href="/rule-of-three-calculator/">Rule of Three</a><a href="/kg-to-lbs/">Kg to Lbs</a><a href="/convert/">All Unit Converters</a><a href="#calculator" data-opencalc>Calculator</a><a href="/widget/">Free Widget</a></div></nav>
   </div>
 </header>
 <main class="band">
   <div class="wrap">
-<style>.tr{max-width:980px}.trt{width:100%;border-collapse:collapse;font-size:15px}.trt th,.trt td{padding:9px 10px;border-bottom:1px solid var(--gl);text-align:left;vertical-align:top}.trt th{font-size:13.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.trw{overflow-x:auto;border:1px solid var(--gl);border-radius:16px;background:var(--panel);padding:8px 12px;margin-top:18px}</style><div class="prose tr"><h1 class="disp">Track record: how the lights did</h1><p class="lead">We tested the lights on past data with one simple rule: stay invested on every day the light is not red, and step out on red days. Then we compared that with simply buying and holding. Here are all the results, good and bad.</p><p style="font-size:19px;font-weight:700">Following the lights beat buy-and-hold in 5 of 13 markets, and cut the worst fall in 8 of 13.</p></div><div class="trw tr"><table class="trt"><thead><tr><th>Market</th><th>Period</th><th colspan="2">Following the lights<br>$1 became · worst fall</th><th colspan="2">Buy and hold<br>$1 became · worst fall</th><th>Up 90 days after a 'possible bottom' <span style="text-transform:none">vs any day</span></th></tr></thead><tbody><tr><td><b>Bitcoin</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$5.99</td><td style="color:#34d37a;font-weight:800">-65%</td><td>$3.54</td><td>-81%</td><td>68% <span style="color:var(--mute)">/ 53%</span></td></tr><tr><td><b>Ethereum</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$3.33</td><td style="color:#34d37a;font-weight:800">-86%</td><td>$1.95</td><td>-94%</td><td>61% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>Solana</b></td><td>2021–2026</td><td>$10.37</td><td style="color:#34d37a;font-weight:800">-76%</td><td>$31.20</td><td>-96%</td><td>43% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>S&P 500</b></td><td>2018–2026</td><td>$2.28</td><td>-34%</td><td>$2.62</td><td>-34%</td><td>72% <span style="color:var(--mute)">/ 74%</span></td></tr><tr><td><b>Nasdaq</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$4.15</td><td style="color:#34d37a;font-weight:800">-30%</td><td>$3.37</td><td>-36%</td><td>62% <span style="color:var(--mute)">/ 73%</span></td></tr><tr><td><b>Dow Jones</b></td><td>2018–2026</td><td>$1.40</td><td>-37%</td><td>$1.97</td><td>-37%</td><td>85% <span style="color:var(--mute)">/ 73%</span></td></tr><tr><td><b>Gold</b></td><td>2020–2026</td><td style="color:#34d37a;font-weight:800">$2.40</td><td style="color:#34d37a;font-weight:800">-25%</td><td>$1.87</td><td>-36%</td><td>47% <span style="color:var(--mute)">/ 63%</span></td></tr><tr><td><b>Silver</b></td><td>2018–2026</td><td>$2.15</td><td style="color:#34d37a;font-weight:800">-47%</td><td>$2.48</td><td>-65%</td><td>65% <span style="color:var(--mute)">/ 58%</span></td></tr><tr><td><b>Platinum</b></td><td>2018–2026</td><td>$1.05</td><td>-60%</td><td>$1.36</td><td>-56%</td><td>44% <span style="color:var(--mute)">/ 51%</span></td></tr><tr><td><b>Palladium</b></td><td>2018–2026</td><td>$0.43</td><td>-89%</td><td>$0.81</td><td>-72%</td><td>53% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>Brent Oil</b></td><td>2018–2026</td><td>$1.12</td><td style="color:#34d37a;font-weight:800">-78%</td><td>$1.52</td><td>-89%</td><td>81% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>WTI Oil</b></td><td>2018–2026</td><td>$1.14</td><td style="color:#34d37a;font-weight:800">-81%</td><td>$1.39</td><td>-88%</td><td>72% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>Natural Gas</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$9.20</td><td>-97%</td><td>$0.50</td><td>-95%</td><td>0% <span style="color:var(--mute)">/ 51%</span></td></tr></tbody></table></div><section class="prose tr" style="margin-top:26px"><h2 class="disp">How to read this</h2><p><b>$1 became</b> shows what one dollar grew to over the period. <b>Worst fall</b> is the biggest drop from a peak along the way: smaller is easier to live with. Green marks where the lights did better. The lights shine most at avoiding deep crashes; in steady bull markets (like US stocks) simply holding often did better. Past results do not guarantee future ones. No fees or taxes included. Information only, not financial advice.</p><p><a href="/guides/how-the-lights-work/">→ How the lights work</a></p></section>
+<style>.tr{max-width:980px}.trt{width:100%;border-collapse:collapse;font-size:15px}.trt th,.trt td{padding:9px 10px;border-bottom:1px solid var(--gl);text-align:left;vertical-align:top}.trt th{font-size:13.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.trw{overflow-x:auto;border:1px solid var(--gl);border-radius:16px;background:var(--panel);padding:8px 12px;margin-top:18px}</style><div class="prose tr"><h1 class="disp">Track record: how the lights did</h1><p class="lead">We tested the lights on past data with one simple rule: stay invested on every day the light is not red, and step out on red days. Then we compared that with simply buying and holding. Here are all the results, good and bad.</p><p style="font-size:19px;font-weight:700">Following the lights beat buy-and-hold in 5 of 13 markets, and cut the worst fall in 8 of 13.</p></div><div class="trw tr"><table class="trt"><thead><tr><th>Market</th><th>Period</th><th colspan="2">Following the lights<br>$1 became · worst fall</th><th colspan="2">Buy and hold<br>$1 became · worst fall</th><th>Up 90 days after a 'possible bottom' <span style="text-transform:none">vs any day</span></th></tr></thead><tbody><tr><td><b>Bitcoin</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$5.99</td><td style="color:#34d37a;font-weight:800">-65%</td><td>$3.54</td><td>-81%</td><td>68% <span style="color:var(--mute)">/ 53%</span></td></tr><tr><td><b>Ethereum</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$3.33</td><td style="color:#34d37a;font-weight:800">-86%</td><td>$1.95</td><td>-94%</td><td>61% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>Solana</b></td><td>2021–2026</td><td>$10.37</td><td style="color:#34d37a;font-weight:800">-76%</td><td>$31.20</td><td>-96%</td><td>43% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>S&P 500</b></td><td>2018–2026</td><td>$2.28</td><td>-34%</td><td>$2.62</td><td>-34%</td><td>72% <span style="color:var(--mute)">/ 74%</span></td></tr><tr><td><b>Nasdaq</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$4.15</td><td style="color:#34d37a;font-weight:800">-30%</td><td>$3.37</td><td>-36%</td><td>62% <span style="color:var(--mute)">/ 73%</span></td></tr><tr><td><b>Dow Jones</b></td><td>2018–2026</td><td>$1.40</td><td>-37%</td><td>$1.97</td><td>-37%</td><td>85% <span style="color:var(--mute)">/ 73%</span></td></tr><tr><td><b>Gold</b></td><td>2020–2026</td><td style="color:#34d37a;font-weight:800">$2.40</td><td style="color:#34d37a;font-weight:800">-25%</td><td>$1.87</td><td>-36%</td><td>47% <span style="color:var(--mute)">/ 63%</span></td></tr><tr><td><b>Silver</b></td><td>2018–2026</td><td>$2.15</td><td style="color:#34d37a;font-weight:800">-47%</td><td>$2.47</td><td>-65%</td><td>65% <span style="color:var(--mute)">/ 58%</span></td></tr><tr><td><b>Platinum</b></td><td>2018–2026</td><td>$1.05</td><td>-60%</td><td>$1.37</td><td>-56%</td><td>44% <span style="color:var(--mute)">/ 51%</span></td></tr><tr><td><b>Palladium</b></td><td>2018–2026</td><td>$0.43</td><td>-89%</td><td>$0.82</td><td>-72%</td><td>53% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>Brent Oil</b></td><td>2018–2026</td><td>$1.12</td><td style="color:#34d37a;font-weight:800">-78%</td><td>$1.52</td><td>-89%</td><td>81% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>WTI Oil</b></td><td>2018–2026</td><td>$1.14</td><td style="color:#34d37a;font-weight:800">-81%</td><td>$1.39</td><td>-88%</td><td>72% <span style="color:var(--mute)">/ 52%</span></td></tr><tr><td><b>Natural Gas</b></td><td>2018–2026</td><td style="color:#34d37a;font-weight:800">$9.20</td><td>-97%</td><td>$0.50</td><td>-95%</td><td>0% <span style="color:var(--mute)">/ 51%</span></td></tr></tbody></table></div><section class="prose tr" style="margin-top:26px"><h2 class="disp">How to read this</h2><p><b>$1 became</b> shows what one dollar grew to over the period. <b>Worst fall</b> is the biggest drop from a peak along the way: smaller is easier to live with. Green marks where the lights did better. The lights shine most at avoiding deep crashes; in steady bull markets (like US stocks) simply holding often did better. Past results do not guarantee future ones. No fees or taxes included. Information only, not financial advice.</p><p><a href="/guides/how-the-lights-work/">→ How the lights work</a></p></section>
   <div style="margin-top:40px"><div class="adwrap"><p class="adlbl">Advertisement</p><div class="adslot rect" data-ad="track-record-bottom" data-size="responsive · up to 728×280"></div></div></div>
   </div>
 </main>
@@ -695,7 +709,7 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
 .fcalc .fkeys button:hover{border-color:#8fb3ff}
 .fcalc .fkeys .fn{color:#a3a9b0}.fcalc .fkeys .op{color:#8fb3ff;background:#1e2533}
 .fcalc .fkeys .eq{background:#8fb3ff;color:#0b1020;border-color:#8fb3ff}
-.fcalc .fhint{font-size:12px;color:#a3a9b0;margin:0}
+.fcalc .fhint{font-size:14px;color:#a3a9b0;margin:0}
 .chhint{display:flex;align-items:center;gap:8px;font:700 13px Inter,sans-serif;color:#ffd24a;margin:8px 0 0}.chhint::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23ffd24a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 11V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m-8-1.5a2 2 0 0 0-4 0V14a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0%27/%3E%3C/svg%3E") no-repeat center/contain}
 @media(max-width:600px){.fcalc{right:12px;left:12px;width:auto;bottom:78px}.fcalc-btn{right:12px;bottom:12px;padding:12px 16px 12px 14px;font-size:14px}}
 .res div,.val div,.tile .v,.lv b,.kr b{cursor:copy}
@@ -816,9 +830,9 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
 @media(max-width:760px){
  body{padding-bottom:84px}
  #toolbar,.topnav,#qpick{display:none!important}
- .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,17,21,.97);border-top:1px solid #2c3039;
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,17,21,.97);border-top:1px solid #2c3039;
   padding:7px 2px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
- .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12px Inter,sans-serif;color:#aab3c0;text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 14px Inter,sans-serif;color:#aab3c0;text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
  .tabbar .on{color:#ffd24a}
  .msheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none}
  .msheet.open{display:block}
@@ -827,6 +841,6 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
  .msheet .lg{display:flex;gap:10px;margin-top:14px}.msheet .lg a{border:2px solid #2c3039;border-radius:12px;padding:9px 14px;font-size:16px}
  .msheet .x{float:right;font:800 15px Inter,sans-serif;color:#ffd24a;background:none;border:0}
 }
-</style><script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script><nav class="tabbar" aria-label="Menu"><a href="/#picture"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM156,88a12,12,0,1,1-12,12A12,12,0,0,1,156,88Zm60,112H40V160.69l46.34-46.35a8,8,0,0,1,11.32,0h0L165,181.66a8,8,0,0,0,11.32-11.32l-17.66-17.65L173,138.34a8,8,0,0,1,11.31,0L216,170.07V200Z"/></svg>Picture</a><a href="/"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></svg>Today</a><a href="/#markets"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16h8V136a8,8,0,0,1,8-8H72a8,8,0,0,1,8,8v64H96V88a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8V200h16V40a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8V200h8A8,8,0,0,1,232,208Z"/></svg>Markets</a><a href="/#tools"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></svg>Tools</a><a href="/guides/"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></svg>Guides</a><button type="button" onclick="document.getElementById('msheet').classList.add('open')"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M156,128a28,28,0,1,1-28-28A28,28,0,0,1,156,128ZM48,100a28,28,0,1,0,28,28A28,28,0,0,0,48,100Zm160,0a28,28,0,1,0,28,28A28,28,0,0,0,208,100Z"/></svg>More</button></nav><div class="msheet" id="msheet" onclick="if(event.target===this)this.classList.remove('open')"><div><button type="button" class="x" onclick="this.closest('.msheet').classList.remove('open')">Close</button><b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="/#picture" style="color:#ffd24a">Download today's picture</a><a href="/compare/">Compare markets</a><a href="/track-record/">Track record</a><a href="/widget/">Free widget</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">Language</b><div class="lg"><a href="/">English</a><a href="/es/">Español</a><a href="/fr/">Français</a></div></div></div>
+</style><script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script><nav class="tabbar" aria-label="Menu"><a href="/"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></svg>Today</a><a href="/#markets"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1,0-16h8V136a8,8,0,0,1,8-8H72a8,8,0,0,1,8,8v64H96V88a8,8,0,0,1,8-8h32a8,8,0,0,1,8,8V200h16V40a8,8,0,0,1,8-8h40a8,8,0,0,1,8,8V200h8A8,8,0,0,1,232,208Z"/></svg>Markets</a><a href="/#tools"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,96a72,72,0,0,1-100.94,66L79,222.22c-.12.14-.26.29-.39.42a32,32,0,0,1-45.26-45.26c.14-.13.28-.27.43-.39L94,124.94a72.07,72.07,0,0,1,83.54-98.78,8,8,0,0,1,3.93,13.19L144,80l5.66,26.35L176,112l40.65-37.52a8,8,0,0,1,13.19,3.93A72.6,72.6,0,0,1,232,96Z"/></svg>Tools</a><a href="/guides/"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/></svg>Guides</a><button type="button" onclick="document.getElementById('msheet').classList.add('open')"><svg width="24" height="24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M156,128a28,28,0,1,1-28-28A28,28,0,0,1,156,128ZM48,100a28,28,0,1,0,28,28A28,28,0,0,0,48,100Zm160,0a28,28,0,1,0,28,28A28,28,0,0,0,208,100Z"/></svg>More</button></nav><div class="msheet" id="msheet" onclick="if(event.target===this)this.classList.remove('open')"><div><button type="button" class="x" onclick="this.closest('.msheet').classList.remove('open')">Close</button><b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="/#picture" style="color:#ffd24a">Download today's picture</a><a href="/compare/">Compare markets</a><a href="/track-record/">Track record</a><a href="/widget/">Free widget</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">Language</b><div class="lg"><a href="/">English</a><a href="/es/">Español</a><a href="/fr/">Français</a></div></div></div>
 </body>
 </html>
