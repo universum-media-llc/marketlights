@@ -66,9 +66,9 @@ TOOLS = [("/gold-price-per-gram/", ("Gold Price per Gram", "Precio del oro por g
 CSS = """<style>.mk{max-width:860px}.mk .lead{color:var(--mute)}.mkcard{border:1px solid var(--gl);border-radius:16px;background:var(--panel);padding:18px 20px;margin-top:18px}
 .mklight{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mklight b.pill{font:800 15px Inter,sans-serif;letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:2px solid var(--pc);color:var(--pc)}
 .mkstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.mkstats div{border:1px solid var(--gl);border-radius:12px;padding:10px 12px}
-.mkstats small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.mkstats b{font-size:20px}
+.mkstats small{display:block;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}.mkstats b{font-size:20px}
 .mkcard svg{width:100%;height:auto;display:block}.mklinks{display:flex;flex-wrap:wrap;gap:8px}.mklinks a{padding:7px 12px;border:1px solid var(--gl);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
-.mksrc{font-size:12.5px;color:var(--mute)}</style>"""
+.mksrc{font-size:14px;color:var(--mute)}</style>"""
 
 
 def _day(d, lang):

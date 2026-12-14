@@ -29,8 +29,8 @@ TOOL_CSS = """
 .ttable tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 60%,transparent)}
 .twrap{overflow-x:auto}
 .ttable th,.ttable td{white-space:nowrap}
-@media(max-width:600px){.ttable th,.ttable td{padding:9px 7px}.ttable td{font-size:15.5px}.ttable td:first-child{font-size:13.5px}.ttable thead th{font-size:12px;letter-spacing:.02em}}
-.swipe{display:none;font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb);margin:0 0 6px}
+@media(max-width:600px){.ttable th,.ttable td{padding:9px 7px}.ttable td{font-size:15.5px}.ttable td:first-child{font-size:13.5px}.ttable thead th{font-size:14px;letter-spacing:.02em}}
+.swipe{display:none;font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb);margin:0 0 6px}
 .twrap.more+.swipe,.swipe.on{display:block}
 .faq details{border:2px solid var(--gl);border-radius:12px;background:var(--panel);padding:14px 16px;margin-top:10px}
 .faq summary{font:700 18px Inter,sans-serif;cursor:pointer}
@@ -41,9 +41,9 @@ TOOL_CSS = """
 .rel a:hover{border-color:var(--amb);color:var(--amb)}
 .srcline{font-size:14px;color:var(--mute);margin:0}
 .srcline b{color:var(--ink)}
-@media(max-width:600px){#quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#quick a{font-size:12px;padding:9px 8px;text-align:center}}
+@media(max-width:600px){#quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}#quick a{font-size:14px;padding:9px 8px;text-align:center}}
 .zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.zg label{display:grid;gap:6px;font:800 12.5px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.zg label{display:grid;gap:6px;font:800 14px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
 .zg input,.zg select{font:700 18px Inter,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--gl);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
 .zg input:focus,.zg select:focus{outline:none;border-color:var(--cc)}
 .cv .val{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}

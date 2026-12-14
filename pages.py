@@ -23,10 +23,10 @@ TOOL_GROUPS = [
 TOOLBAR_CSS = """<style>
 .toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:1px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
 .toolbar .tgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.toolbar .tgrp>span{font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc);min-width:118px}
+.toolbar .tgrp>span{font:800 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc);min-width:118px}
 .toolbar .tgrp a{font:700 13px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:6px 11px;border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--tc) 8%,transparent);white-space:nowrap}
 .toolbar .tgrp a:hover,.toolbar .tgrp a.on{border-color:var(--tc);color:var(--tc)}
-@media(max-width:600px){.toolbar{padding:10px}.toolbar .tgrp>span{min-width:100%;margin-bottom:-1px}.toolbar .tgrp a{font-size:12.5px;padding:6px 10px}}
+@media(max-width:600px){.toolbar{padding:10px}.toolbar .tgrp>span{min-width:100%;margin-bottom:-1px}.toolbar .tgrp a{font-size:14px;padding:6px 10px}}
 </style>"""
 
 
@@ -64,12 +64,12 @@ EXTRA_CSS = """
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .res div{border:1px solid var(--gl);border-radius:10px;background:var(--panel);padding:10px 12px}
 .res b{display:block;font:700 22px "Barlow Semi Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums;word-break:break-all}
-.res span{font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.res span{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .res div.src{border-color:var(--cc)}
 .val{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .val div{border:2px solid var(--cc,var(--c-gold));border-radius:10px;background:color-mix(in srgb,var(--cc,var(--c-gold)) 10%,var(--panel));padding:12px 14px}
 .val b{display:block;font:700 26px "Barlow Semi Condensed",Inter,sans-serif;color:var(--cc,var(--c-gold))}
-.val span{font:800 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.val span{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .note2{font-size:13px;color:var(--mute);margin:0}
 .note2{font-size:15.5px!important;color:#dfe3e7!important;line-height:1.55}
 .tgrp>span{font-size:14px!important}
@@ -89,7 +89,7 @@ EXTRA_CSS = """
 .res div{cursor:copy}
 .r3g{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
 .r3g span{font-weight:800;font-size:20px;padding-bottom:10px;color:var(--amb)}
-.r3g label{display:grid;gap:4px;font:800 12px Inter,sans-serif;letter-spacing:.06em;color:var(--mute)}
+.r3g label{display:grid;gap:4px;font:800 14px Inter,sans-serif;letter-spacing:.06em;color:var(--mute)}
 .r3g input,.pl input{font:700 18px Inter,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--gl);border-radius:10px;padding:10px 12px;width:100%}
 .r3g output{display:block;font:700 24px "Barlow Semi Condensed",Inter,sans-serif;border:2px solid var(--amb);border-radius:10px;padding:7px 12px;background:color-mix(in srgb,var(--amb) 10%,var(--panel));color:var(--amb)}
 .pl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:14px 0;border-top:1px solid var(--line);font-size:15px;font-weight:700}
@@ -119,7 +119,7 @@ CALC_WIDGET = """
 .fcalc .fkeys button:hover{border-color:#8fb3ff}
 .fcalc .fkeys .fn{color:#a3a9b0}.fcalc .fkeys .op{color:#8fb3ff;background:#1e2533}
 .fcalc .fkeys .eq{background:#8fb3ff;color:#0b1020;border-color:#8fb3ff}
-.fcalc .fhint{font-size:12px;color:#a3a9b0;margin:0}
+.fcalc .fhint{font-size:14px;color:#a3a9b0;margin:0}
 .chhint{display:flex;align-items:center;gap:8px;font:700 13px Inter,sans-serif;color:#ffd24a;margin:8px 0 0}.chhint::before{content:"";width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23ffd24a%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M9 11V5a2 2 0 0 1 4 0v6m0-1a2 2 0 0 1 4 0v2m-8-1.5a2 2 0 0 0-4 0V14a7 7 0 0 0 7 7h1a6 6 0 0 0 6-6v-3a2 2 0 0 0-4 0%27/%3E%3C/svg%3E") no-repeat center/contain}
 @media(max-width:600px){.fcalc{right:12px;left:12px;width:auto;bottom:78px}.fcalc-btn{right:12px;bottom:12px;padding:12px 16px 12px 14px;font-size:14px}}
 .res div,.val div,.tile .v,.lv b,.kr b{cursor:copy}

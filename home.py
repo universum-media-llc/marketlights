@@ -250,7 +250,7 @@ def block(lang, data, share_bar=""):
     pic = "/today.png" if lang == "en" else f"/today-{lang}.png"
     date = data.get("data_date", "")
     cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
-    h = [CSS, logos_js(data), '<section class="hm" id="markets">', picture_card(lang, pic, date),
+    h = [CSS, logos_js(data), '<section class="hm">', picture_card(lang, pic, date), '</section><section class="hm" id="markets">',
          f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
@@ -269,9 +269,9 @@ TAB_CSS = """<style>
 @media(max-width:760px){
  body{padding-bottom:84px}
  #toolbar,.topnav,#qpick{display:none!important}
- .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,17,21,.97);border-top:1px solid #2c3039;
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(15,17,21,.97);border-top:1px solid #2c3039;
   padding:7px 2px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
- .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12px Inter,sans-serif;color:#aab3c0;text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font:700 14px Inter,sans-serif;color:#aab3c0;text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer}
  .tabbar .on{color:#ffd24a}
  .msheet{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none}
  .msheet.open{display:block}
@@ -293,7 +293,7 @@ def tabbar(lang, path):
     is_home = path in ("/", f"/{lang}/")
     more = "".join(f'<a href="{pre + h}">{n[L]}</a>' for h, n in MORE)
     langs = '<div class="lg"><a href="/">English</a><a href="/es/">Español</a><a href="/fr/">Français</a></div>'
-    return (TAB_CSS + "<script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script>" + '<nav class="tabbar" aria-label="Menu">' + t("image", PIC[lang][0].replace("Today's picture","Picture").replace("Imagen del día","Imagen").replace("Image du jour","Image"), home + "#picture") + t("house", tr("tab_today", lang), home, is_home)
+    return (TAB_CSS + "<script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script>" + '<nav class="tabbar" aria-label="Menu">' + t("house", tr("tab_today", lang), home, is_home)
             + t("chart-bar", tr("markets", lang), home + "#markets") + t("wrench", tr("tab_tools", lang), home + "#tools")
             + t("book-open", tr("tab_guides", lang), pre + "/guides/", path.endswith("/guides/"))
             + f'<button type="button" onclick="document.getElementById(\'msheet\').classList.add(\'open\')">{_fi("dots-three-outline", 24, "currentColor")}{tr("tab_more", lang)}</button></nav>'
@@ -301,6 +301,20 @@ def tabbar(lang, path):
             + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="{home}#picture" style="color:#ffd24a">{PIC[lang][1]}</a>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
 
 SKIN = """<style id="mlskin">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}body{overflow-x:hidden}
+img,svg,iframe,video,canvas,ins,table{max-width:100%}
+.ticks span:first-child{transform:none!important}.ticks span:last-child{transform:translateX(-100%)!important}
+.zones{display:grid!important;grid-template-columns:auto 1fr auto;gap:6px;margin-top:6px!important}
+.zones span{min-width:0;white-space:nowrap;letter-spacing:0!important}.zones span:nth-child(2){text-align:center}.zones span:last-child{text-align:right}
+@media(max-width:400px){.tile .zones span{font-size:13px!important}}
+.thermo b{font-size:17px!important}.disp{line-height:1.18!important}sup.tm{font-size:.6em}.term,.asset{font-size:max(1em,14px)!important}small{font-size:max(14px,.85em)}.thermo .lab{font-size:15px!important}
+.dnum{font-size:clamp(24px,7.6vw,58px)!important;overflow-wrap:anywhere}
+@media(max-width:860px){
+ .thermo{display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"lo hi" "tube tube";row-gap:30px;align-items:start;padding:14px 14px 24px!important}
+ .thermo>div:first-child{grid-area:lo;text-align:left}.thermo>div:last-child{grid-area:hi;text-align:right}
+ .thermo>.tube{grid-area:tube;width:100%!important}
+}
+@media(max-width:760px){.fcalc-btn{bottom:calc(84px + env(safe-area-inset-bottom))!important}.fcalc{bottom:calc(140px + env(safe-area-inset-bottom))!important}.tabbar a,.tabbar button{font-size:13px!important}}
 .coin.coinx{background:none!important;overflow:visible}.coin.coinx .hlg{width:100%!important;height:100%!important}.coin.coinx svg{width:100%!important;height:100%!important}
 .ttl-ic{display:inline-flex;vertical-align:middle;width:34px;height:34px;margin-right:10px;flex:none}.ttl-ic svg{width:100%!important;height:100%!important;display:block}.ttl-ic.big{width:52px;height:52px;margin-right:14px}
 .cntl{display:block;width:100%;font:800 18px Inter,sans-serif;color:#f2f3f5;margin:6px 0 2px}
