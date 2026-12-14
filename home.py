@@ -60,9 +60,7 @@ def logo(tick):
     return _disc("", "#333")
 
 SHOWT = {"PAXG": "XAU", "NDQ": "NDX", "NGAS": "NG"}
-LINK = {"BTC": "/bitcoin/", "ETH": "/ethereum/", "SOL": "#sol", "SPX": "/sp500/", "NDQ": "#ndq", "DJI": "#dji",
-        "PAXG": "/gold/", "XAG": "#xag", "XPT": "#xpt", "XPD": "#xpd",
-        "BRENT": "/oil/", "WTI": "/oil/", "NGAS": "#ngas"}
+LINK = {}  # every card opens its full detail box (#tick) on the home page
 NAMES = {"Brent Oil": ("Brent oil", "Petróleo Brent", "Pétrole Brent"), "WTI Oil": ("WTI oil", "Petróleo WTI", "Pétrole WTI"),
          "Natural Gas": ("Natural gas", "Gas natural", "Gaz naturel"), "Gold": ("Gold", "Oro", "Or"), "Silver": ("Silver", "Plata", "Argent"),
          "Platinum": ("Platinum", "Platino", "Platine"), "Palladium": ("Palladium", "Paladio", "Palladium")}
@@ -87,7 +85,7 @@ def card(a, lang, pre):
     c30 = (a.get("chg30") or 0) * 100; c7 = (a.get("chg7") or 0) * 100
     tag = tr("bottom", lang) if a.get("phase") == "Bottoming" else tr("hot", lang) if a.get("phase") == "Overheated" else ""
     nm = NAMES.get(a["name"], (a["name"],) * 3)[LI[lang]]
-    href = LINK.get(a["tick"], "#")
+    href = LINK.get(a["tick"], "#" + a["tick"].lower())
     href = (pre + href) if href.startswith("/") else href
     ar = lambda v: "▲" if v > 0 else "▼" if v < 0 else "■"
     c7c = "#3ddc84" if c7 > 0.5 else "#ff5c6a" if c7 < -0.5 else "#c9cfd8"
@@ -97,7 +95,7 @@ def card(a, lang, pre):
             f'<span class="m7" style="color:{c7c}">{ar(c7)} {abs(c7):.1f}% <em>{tr("d7", lang)}</em></span>'
             f'<span class="mpill" style="color:{col};background:{bg}">● {tr(d, lang)}</span>'
             + (f'<span class="mtag">{tag}</span>' if tag else "")
-            + f'<span class="chh">{_fi("chart-line-up", 18, "currentColor")}{("See chart", "Ver gráfico", "Voir le graphique")[LI[lang]]}</span></a>')
+            + '</a>')
 
 def _tile(bg, inner): return f'<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="{bg}"/>{inner}</svg>'
 def _coin(cx, cy, r, c1, c2, t, tc):
@@ -186,7 +184,7 @@ def _rows(A, lang, pre):
         d = direction(a); col = DCOL[d][0]; c30 = (a.get("chg30") or 0) * 100
         nm = NAMES.get(a["name"], (a["name"],) * 3)[LI[lang]]
         st = tr("bottom", lang).split(" · ")[-1].capitalize() if a.get("phase") == "Bottoming" else tr(d, lang)
-        href = LINK.get(a["tick"], "#"); href = (pre + href) if href.startswith("/") else href
+        href = LINK.get(a["tick"], "#" + a["tick"].lower()); href = (pre + href) if href.startswith("/") else href
         out.append(f'<a class="trow" href="{href}"><i style="background:{col}"></i><span class="tn"><b>{nm}</b><small style="color:{col}">{st}</small></span>'
                    f'<span class="tv"><b>{_price(a)}</b><small style="color:{col}">{"▲" if c30 > 0 else "▼"} {abs(c30):.1f}% · {tr("d30", lang)}</small></span></a>')
     return "".join(out)
@@ -206,10 +204,7 @@ PIC_CSS = """<style>
 </style>"""
 def picture_card(lang, pic, date):
     t = PIC[lang]
-    return (PIC_CSS + '''<script>
-document.addEventListener('click',function(e){var h=e.target.closest('.chh');if(!h)return;var c=h.closest('.mcard[data-tick]');if(!c)return;
- var b=document.querySelector('#'+c.dataset.tick+' [data-big]');if(!b)return;e.preventDefault();b.click();});
-</script>''' + f'<a class="pcard" id="picture" href="{pic}?v={date}" download="marketlights-{date}.png">'
+    return (PIC_CSS + '''''' + f'<a class="pcard" id="picture" href="{pic}?v={date}" download="marketlights-{date}.png">'
             f'<img src="{pic}?v={date}" alt="{t[0]}" loading="lazy"><span><b>{t[0]}</b><small>{t[2]}</small>'
             f'<span class="pbtn">{_fi("download-simple", 22, "currentColor")}{t[1]}</span></span></a>')
 
@@ -239,7 +234,7 @@ def block(lang, data, share_bar=""):
     date = data.get("data_date", "")
     cnt = "".join(f'<span style="color:{DCOL[k][0]};background:{DCOL[k][1]}">● {n[k]} {tr(k, lang)}</span>' for k in ("rising", "side", "falling"))
     h = [CSS, '<section class="hm" id="markets">', picture_card(lang, pic, date),
-         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt">{cnt}</div></div>'
+         f'<div class="tcard"><div class="th"><h2>{tr("today", lang)}</h2><div class="td">{("Closing prices of ", "Precios al cierre del ", "Prix à la clôture du ")[L]}{_date(date, lang)}</div><div class="cnt"><b class="cntl">{(f"Our {len(A)} markets today:", f"Nuestros {len(A)} mercados hoy:", f"Nos {len(A)} marchés aujourd'hui :")[L]}</b>{cnt}</div></div>'
          f'{_share(lang, pic, date)}</div>',
          f'<p class="lgd" style="margin-top:14px">{tr("legend", lang)}</p>']
     for sec in ("crypto", "stocks", "metals", "energy"):
@@ -288,7 +283,12 @@ def tabbar(lang, path):
             + f'<div class="msheet" id="msheet" onclick="if(event.target===this)this.classList.remove(\'open\')"><div><button type="button" class="x" onclick="this.closest(\'.msheet\').classList.remove(\'open\')">{tr("close", lang)}</button>'
             + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="{home}#picture" style="color:#ffd24a">{PIC[lang][1]}</a>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
 
-SKIN = """<style id="mlskin">
+SKIN = """
+.cntl{display:block;width:100%;font:800 18px Inter,sans-serif;color:#f2f3f5;margin:6px 0 2px}
+html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-status="filled"])){display:none!important}
+.mkstats small{font-size:15px!important;color:#eef0f2!important;font-weight:800!important}
+.dtile .k,.rtile .k,.tile .k,.bh{font-size:17px!important}
+<style id="mlskin">
 #toolbar,#qpick{display:none!important}
 .subnav{gap:6px 18px!important;margin:0 0 18px!important}
 .subnav span{font:800 13px Inter,sans-serif!important;color:#9aa3b2!important}
@@ -300,7 +300,7 @@ SKIN = """<style id="mlskin">
 .lab{color:var(--lc,#fff)!important}
 .mhead{flex-direction:column!important;align-items:flex-start!important;gap:10px!important;padding-bottom:16px!important}
 .mtitle{font-size:clamp(34px,4.2vw,46px)!important}
-.mnote{font:600 20px/1.55 Inter,sans-serif!important;color:#eef1f5!important;margin:0!important;max-width:60em}
+.mnote{flex:0 0 auto!important;font:600 20px/1.55 Inter,sans-serif!important;color:#eef1f5!important;margin:0!important;max-width:60em}
 #crypto .mtitle{color:#A855F7!important}#stocks .mtitle{color:#38BDF8!important}#commodities .mtitle{color:#F5C542!important}#rates .mtitle,#debt .mtitle{color:#cbd5e1!important}
 .topnav{gap:4px 6px!important}
 .topnav a{font:800 20px Inter,sans-serif!important;padding:6px 7px!important}
