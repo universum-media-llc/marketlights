@@ -183,6 +183,7 @@ CSS = """<style>
 body.home #toolbar,body.home #qpick,body.home #board,body.home .boardhint,body.home .boardleg{display:none!important}
 .verd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:2px 0 14px}.vline{display:flex;align-items:center;gap:10px;background:#111317;border:1px solid #2c3039;border-left:4px solid var(--vc);border-radius:12px;padding:10px 12px;min-width:0}.vline i{width:12px;height:12px;border-radius:50%;background:var(--vc);flex:none}.vline b{font:800 17px Inter,sans-serif;color:#fff}.vline em{font:700 16px Inter,sans-serif;font-style:normal;color:var(--vc);margin-left:auto;text-align:right}
 @media(max-width:600px){.verd{grid-template-columns:1fr}}
+.curtoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;background:#F5C542;color:#14161a;font:800 17px Inter,sans-serif;padding:12px 18px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .mltop{margin:18px 0 8px}.mltop .notebox{display:none!important}.mltop .key{margin:0 0 14px!important}.mltop .kguide{margin:-4px 0 12px;text-align:center}.mltop .infobar{margin-top:0}
 @media(max-width:760px){.mltop .infobar{grid-template-columns:1fr!important;gap:10px!important}
  .mltop .key{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
@@ -250,6 +251,16 @@ def _date(s, lang):
 
 def _card_icons(html):
     return {h: ic for h, ic in re.findall(r'<a class="scard" href="([^"]+)"[^>]*>(<svg.*?</svg>)<b>', html, flags=re.S)}
+
+def cur_js(lang):
+    msg = ("All prices are now in", "Todos los precios ahora en", "Tous les prix sont maintenant en")[LI[lang]]
+    return ("<script>(function(){function go(){try{if(typeof FX==='undefined'||FX.code==='USD')return;"
+            "document.querySelectorAll('.mp').forEach(function(e){if(e.textContent.indexOf('$')>-1)e.textContent=moneyText(e.textContent);});"
+            "var d=sessionStorage.getItem('ml_cur_done');if(d){sessionStorage.removeItem('ml_cur_done');"
+            "var m=document.getElementById('markets');if(m)setTimeout(function(){m.scrollIntoView({behavior:'smooth'});},300);"
+            "var t=document.createElement('div');t.className='curtoast';t.textContent='" + msg + " '+FX.code;document.body.appendChild(t);setTimeout(function(){t.remove();},4500);}}catch(e){}}"
+            "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>")
+
 
 def econ_js():
     import json as _j

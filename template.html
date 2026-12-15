@@ -690,7 +690,8 @@ const ACT = {Falling:'Danger', Overheated:'Danger', Bottoming:'Danger', Consolid
 const PCOL = {Falling:'var(--red)', Bottoming:'var(--red)', Consolidating:'var(--amb)', Rising:'var(--grn)', Overheated:'var(--red)'};
 const CURS = [['USD','US dollar'],['EUR','Euro'],['GBP','British pound'],['THB','Thai baht'],['JPY','Japanese yen'],['KRW','Korean won'],['CNY','Chinese yuan'],['INR','Indian rupee'],['RUB','Russian ruble'],['BRL','Brazilian real'],['MXN','Mexican peso'],['CAD','Canadian dollar'],['AUD','Australian dollar'],['CHF','Swiss franc'],['SGD','Singapore dollar']];
 const FX = (() => {
-  let code = 'USD', rates = Object.assign({USD: 1}, D.fx || {}), src = D.fx_date ? 'Federal Reserve, ' + D.fx_date : '';
+  let code = 'USD', rates = {USD: 1}, src = D.fx_date ? 'Federal Reserve, ' + D.fx_date : '';
+  Object.entries(D.fx || {}).forEach(([c, f]) => { const n = (f && typeof f === 'object') ? +f.now : +f; if (n > 0) rates[c] = (f && typeof f === 'object' && !f.inv) ? 1 / n : n; });
   try {
     code = localStorage.getItem('ml_cur') || 'USD';
     const live = JSON.parse(localStorage.getItem('ml_fxlive') || 'null');
@@ -818,7 +819,12 @@ Object.entries(D.notes || {}).forEach(([k, t]) => { const el = document.getEleme
   const sel = document.getElementById('cur');
   sel.innerHTML = CURS.filter(([c]) => FX.rates[c]).map(([c, n]) => `<option value="${c}"${c === FX.code ? ' selected' : ''}>${c} · ${n}</option>`).join('');
   document.getElementById('fxsrc').textContent = FX.code === 'USD' ? t('US dollar · no conversion') : `1 USD = ${FX.rate >= 100 ? FX.rate.toFixed(0) : FX.rate.toFixed(4)} ${FX.code} (${FX.src})`;
-  sel.addEventListener('change', () => { try { localStorage.setItem('ml_cur', sel.value); } catch (e) {} location.reload(); });
+  sel.addEventListener('change', () => { try { localStorage.setItem('ml_cur', sel.value); sessionStorage.setItem('ml_cur_done', sel.value); } catch (e) {} location.reload(); });
+  if (FX.code !== 'USD') document.querySelectorAll('.mp').forEach((e) => { if (e.textContent.includes('$')) e.textContent = moneyText(e.textContent); });
+  try { if (sessionStorage.getItem('ml_cur_done')) { sessionStorage.removeItem('ml_cur_done');
+    const L = (document.documentElement.lang || 'en').slice(0, 2), msg = {es: 'Todos los precios ahora en', fr: 'Tous les prix sont maintenant en'}[L] || 'All prices are now in';
+    const m = document.getElementById('markets'); if (m) setTimeout(() => m.scrollIntoView({behavior: 'smooth'}), 300);
+    const toast = document.createElement('div'); toast.className = 'curtoast'; toast.textContent = msg + ' ' + FX.code; document.body.appendChild(toast); setTimeout(() => toast.remove(), 4500); } } catch (e) {}
   fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD', {cache: 'no-store'}).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((j) => {
     const rates = {}; CURS.forEach(([c]) => { const v = +((j.data || {}).rates || {})[c]; if (v > 0) rates[c] = v; });
     if (!rates.EUR) return;
