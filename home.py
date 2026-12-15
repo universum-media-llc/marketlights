@@ -139,8 +139,9 @@ def tool_cards(lang, pre):
              ("/rule-of-three-calculator/", _tile("#12233a", _place(_fi("equals", 44, "#7cb8ff"), 10, 10, 44)), ("Rule of three", "Regla de tres", "Règle de trois"), ("If A is B, then C is?", "Si A es B, ¿C es?", "Si A vaut B, C vaut ?")),
              ("/compare/", _tile("#0f2530", _place(_fi("chart-bar", 44, "#38BDF8"), 10, 10, 44)), ("Compare markets", "Comparar mercados", "Comparer les marchés"), ("Which one did best?", "¿Cuál fue mejor?", "Lequel a fait mieux ?")),
              ("/track-record/", _tile("#0f2a1b", _place(_fi("seal-check", 44, "#3ddc84"), 10, 10, 44)), ("Track record", "Historial", "Historique"), ("How right were our lights?", "¿Acertaron nuestras luces?", "Nos feux avaient-ils raison ?")),
-             ("/widget/", _tile("#1f2430", _place(_fi("code", 44, "#ffd24a"), 10, 10, 44)), ("Free widget", "Widget gratis", "Widget gratuit"), ("Put the lights on your site", "Pon las luces en tu web", "Les feux sur votre site"))]
-    return "".join(f'<a class="scard" href="{pre + h}" style="--cc:{CAT["tools"]}">{ic}<b>{n[L]}</b><small>{d[L]}</small></a>' for h, ic, n, d in items)
+             ("/widget/", _tile("#1f2430", _place(_fi("code", 44, "#ffd24a"), 10, 10, 44)), ("Free widget", "Widget gratis", "Widget gratuit"), ("Put the lights on your site", "Pon las luces en tu web", "Les feux sur votre site")),
+             ("https://sovereigncheck.com" + ("/" if lang == "en" else "/" + lang + "/"), _tile("#2a2410", _place(_fi("globe", 44, "#F2C14E"), 10, 10, 44)), ("Sovereign Check", "Sovereign Check", "Sovereign Check"), ("How free are you, really?", "¿Qué tan libre eres, de verdad?", "Êtes-vous libre, vraiment ?"))]
+    return "".join(f'<a class="scard" href="{h if h.startswith('http') else pre + h}" style="--cc:{CAT["tools"]}">{ic}<b>{n[L]}</b><small>{d[L]}</small></a>' for h, ic, n, d in items)
 
 CSS = """<style>
 .hm{margin-top:18px}
@@ -352,7 +353,7 @@ def tabbar(lang, path):
     home = pre + "/"
     t = lambda ic, lab, href, on=False: f'<a href="{href}"{" class=on" if on else ""}>{_fi(ic, 24, "currentColor")}{lab}</a>'
     is_home = path in ("/", f"/{lang}/")
-    more = "".join(f'<a href="{pre + h}">{n[L]}</a>' for h, n in MORE)
+    more = "".join(f'<a href="{pre + h}">{n[L]}</a>' for h, n in MORE) + '<a href="https://sovereigncheck.com' + ("/" if lang == "en" else "/" + lang + "/") + '">Sovereign Check</a>'
     langs = '<div class="lg"><a href="/">English</a><a href="/es/">Español</a><a href="/fr/">Français</a></div>'
     return (TAB_CSS + "<script>try{localStorage.setItem('ml_views',(+localStorage.getItem('ml_views')||0)+1)}catch(e){}</script>" + '<nav class="tabbar" aria-label="Menu">' + t("house", tr("tab_today", lang), home, is_home)
             + t("chart-bar", tr("markets", lang), home + "#markets") + t("wrench", tr("tab_tools", lang), home + "#tools")
