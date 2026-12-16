@@ -1,15 +1,17 @@
-"""Visitor numbers for marketlights.net from Cloudflare Web Analytics.
+"""Visitor numbers from Cloudflare Web Analytics for marketlights.net and thementalarchitect.org.
 
 Runs in the GitHub robot. Needs the secret CF_API_TOKEN (read-only,
-Account Analytics Read). Writes stats/visitors.json. Never fails the build.
+Account Analytics Read). Writes stats/visitors.json (marketlights.net)
+and stats/visitors_tma.json (thementalarchitect.org). Never fails the build.
 """
 import json, os, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ACCOUNT = "1998600d9d36fb8587f7f2db46eb9bfa"
-HOST = "marketlights.net"
+SITES = [("marketlights.net", "visitors.json"), ("thementalarchitect.org", "visitors_tma.json")]
+HOST = SITES[0][0]
 BKK = timezone(timedelta(hours=7))
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats", "visitors.json")
+STATS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats")
 
 PARTS = {
  "total": ("limit:1", "count sum{visits}"),
@@ -45,8 +47,8 @@ def ask(token, start, end):
     filt = "{" + base + ',requestHost:"' + HOST + '"}'
     try:
         part(token, "total", filt)
-    except Exception:
-        filt = "{" + base + "}"  # host filter not accepted: whole account (only this site)
+    except Exception as e:
+        raise RuntimeError("host filter failed: " + str(e)[:200])
     res, errs = {}, []
     for name in PARTS:
         try:
@@ -70,7 +72,10 @@ def ask(token, start, end):
     return out
 
 
-def main():
+def run(host, fname):
+    global HOST
+    HOST = host
+    OUT = os.path.join(STATS_DIR, fname)
     token = os.environ.get("CF_API_TOKEN", "").strip()
     now = datetime.now(BKK)
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -93,7 +98,15 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as fh:
         json.dump(out, fh, indent=1)
-    print("stats:", out.get("error") or {k: out[k]["visits"] for k in out if isinstance(out[k], dict)})
+    print("stats", HOST + ":", out.get("error") or {k: out[k]["visits"] for k in out if isinstance(out[k], dict)})
+
+
+def main():
+    for host, fname in SITES:
+        try:
+            run(host, fname)
+        except Exception as e:
+            print("stats skipped for", host + ":", e, file=sys.stderr)
 
 
 if __name__ == "__main__":
