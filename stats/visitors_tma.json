@@ -1,0 +1,209 @@
+{
+ "site": "thementalarchitect.org",
+ "updated_bangkok": "2026-12-16 20:29",
+ "note": "Cloudflare Web Analytics. Days are Bangkok days.",
+ "yesterday": {
+  "visits": 1,
+  "page_views": 2,
+  "countries": [
+   [
+    "EG",
+    1
+   ],
+   [
+    "US",
+    0
+   ]
+  ],
+  "pages": [
+   [
+    "/The%20Mental%20Architect.dc",
+    1
+   ],
+   [
+    "/Seti%20Rescue.dc",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    1
+   ],
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    1
+   ],
+   [
+    "desktop",
+    0
+   ]
+  ],
+  "from": "2026-12-15 00:00",
+  "to": "2026-12-16 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-16 00:00",
+  "to": "2026-12-16 20:29"
+ },
+ "last_7_days": {
+  "visits": 11,
+  "page_views": 37,
+  "countries": [
+   [
+    "TH",
+    6
+   ],
+   [
+    "PE",
+    4
+   ],
+   [
+    "EG",
+    1
+   ],
+   [
+    "US",
+    0
+   ]
+  ],
+  "pages": [
+   [
+    "/The%20Mental%20Architect.dc",
+    17
+   ],
+   [
+    "/Seti%20Rescue.dc",
+    8
+   ],
+   [
+    "/About.dc",
+    3
+   ],
+   [
+    "/What%20We%20Are.dc",
+    2
+   ],
+   [
+    "/Travels.dc",
+    1
+   ],
+   [
+    "/Library.dc",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    9
+   ],
+   [
+    "com.google.android.googlequicksearchbox",
+    2
+   ],
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    10
+   ],
+   [
+    "desktop",
+    1
+   ]
+  ],
+  "from": "2026-12-09 00:00",
+  "to": "2026-12-16 00:00"
+ },
+ "last_30_days": {
+  "visits": 30,
+  "page_views": 80,
+  "countries": [
+   [
+    "US",
+    20
+   ],
+   [
+    "TH",
+    10
+   ],
+   [
+    "CO",
+    0
+   ],
+   [
+    "VN",
+    0
+   ]
+  ],
+  "pages": [
+   [
+    "/The%20Mental%20Architect.dc",
+    70
+   ],
+   [
+    "/Philosophy.dc",
+    20
+   ],
+   [
+    "/About.dc",
+    20
+   ],
+   [
+    "/The%20Missing%20Capstone.dc",
+    20
+   ],
+   [
+    "/Library.dc",
+    10
+   ],
+   [
+    "/Philanthropy.dc",
+    10
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    20
+   ],
+   [
+    "m.facebook.com",
+    10
+   ],
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    20
+   ],
+   [
+    "mobile",
+    10
+   ]
+  ],
+  "from": "2026-11-16 00:00",
+  "to": "2026-12-16 00:00"
+ }
+}

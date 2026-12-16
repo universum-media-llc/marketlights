@@ -1,6 +1,321 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-16 16:24",
+ "updated_bangkok": "2026-12-16 20:29",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
- "error": "CF_API_TOKEN secret missing"
+ "yesterday": {
+  "visits": 22,
+  "page_views": 30,
+  "countries": [
+   [
+    "SG",
+    7
+   ],
+   [
+    "CN",
+    6
+   ],
+   [
+    "US",
+    5
+   ],
+   [
+    "TH",
+    2
+   ],
+   [
+    "IN",
+    1
+   ],
+   [
+    "JP",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    9
+   ],
+   [
+    "/guides/us-debt-and-bonds-explained/",
+    4
+   ],
+   [
+    "/fr/kg-to-lbs/",
+    3
+   ],
+   [
+    "/guides/",
+    3
+   ],
+   [
+    "/contact/",
+    2
+   ],
+   [
+    "/compare/",
+    2
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    22
+   ],
+   [
+    "marketlights.net",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    15
+   ],
+   [
+    "desktop",
+    7
+   ]
+  ],
+  "from": "2026-12-15 00:00",
+  "to": "2026-12-16 00:00"
+ },
+ "today_so_far": {
+  "visits": 27,
+  "page_views": 33,
+  "countries": [
+   [
+    "US",
+    13
+   ],
+   [
+    "SG",
+    10
+   ],
+   [
+    "TH",
+    2
+   ],
+   [
+    "HK",
+    1
+   ],
+   [
+    "IL",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    10
+   ],
+   [
+    "/bitcoin-signal-today/",
+    4
+   ],
+   [
+    "/troy-ounce-to-grams/",
+    3
+   ],
+   [
+    "/gold-price-per-gram/",
+    3
+   ],
+   [
+    "/privacy/",
+    3
+   ],
+   [
+    "/currency-converter/",
+    2
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    27
+   ],
+   [
+    "marketlights.net",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    23
+   ],
+   [
+    "desktop",
+    4
+   ]
+  ],
+  "from": "2026-12-16 00:00",
+  "to": "2026-12-16 20:29"
+ },
+ "last_7_days": {
+  "visits": 135,
+  "page_views": 180,
+  "countries": [
+   [
+    "US",
+    80
+   ],
+   [
+    "CN",
+    18
+   ],
+   [
+    "TH",
+    17
+   ],
+   [
+    "SG",
+    12
+   ],
+   [
+    "JP",
+    3
+   ],
+   [
+    "AR",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    105
+   ],
+   [
+    "/guides/how-to-read-the-gold-price/",
+    10
+   ],
+   [
+    "/kg-to-lbs/",
+    8
+   ],
+   [
+    "/bitcoin/",
+    7
+   ],
+   [
+    "/guides/",
+    6
+   ],
+   [
+    "/ethereum/",
+    5
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    131
+   ],
+   [
+    "bing.com",
+    4
+   ],
+   [
+    "marketlights.net",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    78
+   ],
+   [
+    "desktop",
+    57
+   ]
+  ],
+  "from": "2026-12-09 00:00",
+  "to": "2026-12-16 00:00"
+ },
+ "last_30_days": {
+  "visits": 220,
+  "page_views": 340,
+  "countries": [
+   [
+    "US",
+    90
+   ],
+   [
+    "TH",
+    40
+   ],
+   [
+    "SG",
+    40
+   ],
+   [
+    "CN",
+    30
+   ],
+   [
+    "CO",
+    10
+   ],
+   [
+    "BR",
+    10
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    190
+   ],
+   [
+    "/compare/",
+    30
+   ],
+   [
+    "/contact/",
+    20
+   ],
+   [
+    "/bitcoin-signal-today/",
+    20
+   ],
+   [
+    "/guides/us-debt-and-bonds-explained/",
+    10
+   ],
+   [
+    "/terms/",
+    10
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    210
+   ],
+   [
+    "bing.com",
+    10
+   ],
+   [
+    "marketlights.net",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    160
+   ],
+   [
+    "desktop",
+    60
+   ]
+  ],
+  "from": "2026-11-16 00:00",
+  "to": "2026-12-16 00:00"
+ }
 }
