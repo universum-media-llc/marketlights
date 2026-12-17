@@ -1,52 +1,16 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-16 20:29",
+ "updated_bangkok": "2026-12-17 08:36",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 1,
-  "page_views": 2,
-  "countries": [
-   [
-    "EG",
-    1
-   ],
-   [
-    "US",
-    0
-   ]
-  ],
-  "pages": [
-   [
-    "/The%20Mental%20Architect.dc",
-    1
-   ],
-   [
-    "/Seti%20Rescue.dc",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    1
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    1
-   ],
-   [
-    "desktop",
-    0
-   ]
-  ],
-  "from": "2026-12-15 00:00",
-  "to": "2026-12-16 00:00"
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-16 00:00",
+  "to": "2026-12-17 00:00"
  },
  "today_so_far": {
   "visits": 0,
@@ -55,16 +19,16 @@
   "pages": [],
   "sources": [],
   "devices": [],
-  "from": "2026-12-16 00:00",
-  "to": "2026-12-16 20:29"
+  "from": "2026-12-17 00:00",
+  "to": "2026-12-17 08:36"
  },
  "last_7_days": {
-  "visits": 11,
-  "page_views": 37,
+  "visits": 10,
+  "page_views": 36,
   "countries": [
    [
     "TH",
-    6
+    5
    ],
    [
     "PE",
@@ -108,7 +72,7 @@
   "sources": [
    [
     "direct",
-    9
+    8
    ],
    [
     "com.google.android.googlequicksearchbox",
@@ -126,11 +90,11 @@
    ],
    [
     "desktop",
-    1
+    0
    ]
   ],
-  "from": "2026-12-09 00:00",
-  "to": "2026-12-16 00:00"
+  "from": "2026-12-10 00:00",
+  "to": "2026-12-17 00:00"
  },
  "last_30_days": {
   "visits": 30,
@@ -155,27 +119,27 @@
   ],
   "pages": [
    [
+    "/The%20Palace.dc",
+    20
+   ],
+   [
     "/The%20Mental%20Architect.dc",
-    70
-   ],
-   [
-    "/Philosophy.dc",
     20
    ],
    [
-    "/About.dc",
-    20
-   ],
-   [
-    "/The%20Missing%20Capstone.dc",
-    20
-   ],
-   [
-    "/Library.dc",
+    "/Volume%20Blocks.dc",
     10
    ],
    [
-    "/Philanthropy.dc",
+    "/Seti%20Rescue.dc",
+    10
+   ],
+   [
+    "/Strays.dc",
+    10
+   ],
+   [
+    "/Capstone%20Seven%20Conclusions.dc",
     10
    ]
   ],
@@ -195,15 +159,15 @@
   ],
   "devices": [
    [
-    "desktop",
+    "mobile",
     20
    ],
    [
-    "mobile",
+    "desktop",
     10
    ]
   ],
-  "from": "2026-11-16 00:00",
-  "to": "2026-12-16 00:00"
+  "from": "2026-11-17 00:00",
+  "to": "2026-12-17 00:00"
  }
 }
