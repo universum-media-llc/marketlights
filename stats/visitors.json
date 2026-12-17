@@ -1,86 +1,8 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-16 20:29",
+ "updated_bangkok": "2026-12-17 08:36",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 22,
-  "page_views": 30,
-  "countries": [
-   [
-    "SG",
-    7
-   ],
-   [
-    "CN",
-    6
-   ],
-   [
-    "US",
-    5
-   ],
-   [
-    "TH",
-    2
-   ],
-   [
-    "IN",
-    1
-   ],
-   [
-    "JP",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    9
-   ],
-   [
-    "/guides/us-debt-and-bonds-explained/",
-    4
-   ],
-   [
-    "/fr/kg-to-lbs/",
-    3
-   ],
-   [
-    "/guides/",
-    3
-   ],
-   [
-    "/contact/",
-    2
-   ],
-   [
-    "/compare/",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    22
-   ],
-   [
-    "marketlights.net",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    15
-   ],
-   [
-    "desktop",
-    7
-   ]
-  ],
-  "from": "2026-12-15 00:00",
-  "to": "2026-12-16 00:00"
- },
- "today_so_far": {
   "visits": 27,
   "page_views": 33,
   "countries": [
@@ -152,27 +74,37 @@
    ]
   ],
   "from": "2026-12-16 00:00",
-  "to": "2026-12-16 20:29"
+  "to": "2026-12-17 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-17 00:00",
+  "to": "2026-12-17 08:36"
  },
  "last_7_days": {
-  "visits": 135,
-  "page_views": 180,
+  "visits": 158,
+  "page_views": 208,
   "countries": [
    [
     "US",
-    80
-   ],
-   [
-    "CN",
-    18
-   ],
-   [
-    "TH",
-    17
+    92
    ],
    [
     "SG",
-    12
+    22
+   ],
+   [
+    "TH",
+    19
+   ],
+   [
+    "CN",
+    15
    ],
    [
     "JP",
@@ -186,7 +118,7 @@
   "pages": [
    [
     "/",
-    105
+    111
    ],
    [
     "/guides/how-to-read-the-gold-price/",
@@ -202,7 +134,7 @@
    ],
    [
     "/guides/",
-    6
+    7
    ],
    [
     "/ethereum/",
@@ -212,7 +144,7 @@
   "sources": [
    [
     "direct",
-    131
+    154
    ],
    [
     "bing.com",
@@ -226,31 +158,31 @@
   "devices": [
    [
     "mobile",
-    78
+    97
    ],
    [
     "desktop",
-    57
+    61
    ]
   ],
-  "from": "2026-12-09 00:00",
-  "to": "2026-12-16 00:00"
+  "from": "2026-12-10 00:00",
+  "to": "2026-12-17 00:00"
  },
  "last_30_days": {
-  "visits": 220,
-  "page_views": 340,
+  "visits": 250,
+  "page_views": 370,
   "countries": [
    [
     "US",
     90
    ],
    [
-    "TH",
-    40
+    "SG",
+    60
    ],
    [
-    "SG",
-    40
+    "TH",
+    50
    ],
    [
     "CN",
@@ -268,7 +200,7 @@
   "pages": [
    [
     "/",
-    190
+    200
    ],
    [
     "/compare/",
@@ -283,7 +215,7 @@
     20
    ],
    [
-    "/guides/us-debt-and-bonds-explained/",
+    "/privacy/",
     10
    ],
    [
@@ -294,7 +226,7 @@
   "sources": [
    [
     "direct",
-    210
+    240
    ],
    [
     "bing.com",
@@ -308,14 +240,14 @@
   "devices": [
    [
     "mobile",
-    160
+    300
    ],
    [
     "desktop",
-    60
+    100
    ]
   ],
-  "from": "2026-11-16 00:00",
-  "to": "2026-12-16 00:00"
+  "from": "2026-11-17 00:00",
+  "to": "2026-12-17 00:00"
  }
 }
