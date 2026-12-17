@@ -1,6 +1,6 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-17 08:36",
+ "updated_bangkok": "2026-12-17 10:05",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 0,
@@ -20,7 +20,7 @@
   "sources": [],
   "devices": [],
   "from": "2026-12-17 00:00",
-  "to": "2026-12-17 08:36"
+  "to": "2026-12-17 10:05"
  },
  "last_7_days": {
   "visits": 10,
@@ -119,27 +119,27 @@
   ],
   "pages": [
    [
-    "/The%20Palace.dc",
-    20
-   ],
-   [
     "/The%20Mental%20Architect.dc",
+    70
+   ],
+   [
+    "/Philosophy.dc",
     20
    ],
    [
-    "/Volume%20Blocks.dc",
+    "/About.dc",
+    20
+   ],
+   [
+    "/The%20Missing%20Capstone.dc",
+    20
+   ],
+   [
+    "/Library.dc",
     10
    ],
    [
-    "/Seti%20Rescue.dc",
-    10
-   ],
-   [
-    "/Strays.dc",
-    10
-   ],
-   [
-    "/Capstone%20Seven%20Conclusions.dc",
+    "/Philanthropy.dc",
     10
    ]
   ],
