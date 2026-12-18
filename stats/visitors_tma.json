@@ -1,41 +1,93 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-17 16:16",
+ "updated_bangkok": "2026-12-18 08:37",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 0,
-  "page_views": 0,
-  "countries": [],
-  "pages": [],
-  "sources": [],
-  "devices": [],
-  "from": "2026-12-16 00:00",
-  "to": "2026-12-17 00:00"
- },
- "today_so_far": {
-  "visits": 0,
-  "page_views": 0,
-  "countries": [],
-  "pages": [],
-  "sources": [],
-  "devices": [],
-  "from": "2026-12-17 00:00",
-  "to": "2026-12-17 16:16"
- },
- "last_7_days": {
-  "visits": 10,
-  "page_views": 36,
+  "page_views": 1,
   "countries": [
    [
     "TH",
-    5
-   ],
+    0
+   ]
+  ],
+  "pages": [
    [
-    "PE",
+    "/The%20Mental%20Architect.dc",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    0
+   ]
+  ],
+  "from": "2026-12-17 00:00",
+  "to": "2026-12-18 00:00"
+ },
+ "today_so_far": {
+  "visits": 6,
+  "page_views": 10,
+  "countries": [
+   [
+    "US",
+    6
+   ]
+  ],
+  "pages": [
+   [
+    "/The%20Mental%20Architect.dc",
     4
    ],
    [
+    "/Episodes.dc",
+    3
+   ],
+   [
+    "/Library.dc",
+    3
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    6
+   ],
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    6
+   ]
+  ],
+  "from": "2026-12-18 00:00",
+  "to": "2026-12-18 08:37"
+ },
+ "last_7_days": {
+  "visits": 5,
+  "page_views": 21,
+  "countries": [
+   [
+    "PE",
+    3
+   ],
+   [
     "EG",
+    1
+   ],
+   [
+    "TH",
     1
    ],
    [
@@ -46,11 +98,11 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    17
+    8
    ],
    [
     "/Seti%20Rescue.dc",
-    8
+    4
    ],
    [
     "/About.dc",
@@ -61,22 +113,18 @@
     2
    ],
    [
-    "/Travels.dc",
+    "/Strays.dc",
     1
    ],
    [
-    "/Library.dc",
+    "/The%20Palace.dc",
     1
    ]
   ],
   "sources": [
    [
     "direct",
-    8
-   ],
-   [
-    "com.google.android.googlequicksearchbox",
-    2
+    5
    ],
    [
     "thementalarchitect.org",
@@ -86,15 +134,15 @@
   "devices": [
    [
     "mobile",
-    10
+    5
    ],
    [
     "desktop",
     0
    ]
   ],
-  "from": "2026-12-10 00:00",
-  "to": "2026-12-17 00:00"
+  "from": "2026-12-11 00:00",
+  "to": "2026-12-18 00:00"
  },
  "last_30_days": {
   "visits": 30,
@@ -167,7 +215,7 @@
     10
    ]
   ],
-  "from": "2026-11-17 00:00",
-  "to": "2026-12-17 00:00"
+  "from": "2026-11-18 00:00",
+  "to": "2026-12-18 00:00"
  }
 }
