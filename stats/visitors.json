@@ -1,92 +1,18 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-17 16:15",
+ "updated_bangkok": "2026-12-18 08:37",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 27,
-  "page_views": 33,
+  "visits": 9,
+  "page_views": 14,
   "countries": [
    [
     "US",
-    13
-   ],
-   [
-    "SG",
-    10
+    6
    ],
    [
     "TH",
     2
-   ],
-   [
-    "HK",
-    1
-   ],
-   [
-    "IL",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    10
-   ],
-   [
-    "/bitcoin-signal-today/",
-    4
-   ],
-   [
-    "/troy-ounce-to-grams/",
-    3
-   ],
-   [
-    "/gold-price-per-gram/",
-    3
-   ],
-   [
-    "/privacy/",
-    3
-   ],
-   [
-    "/convert/",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    27
-   ],
-   [
-    "marketlights.net",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    23
-   ],
-   [
-    "desktop",
-    4
-   ]
-  ],
-  "from": "2026-12-16 00:00",
-  "to": "2026-12-17 00:00"
- },
- "today_so_far": {
-  "visits": 3,
-  "page_views": 3,
-  "countries": [
-   [
-    "TH",
-    1
-   ],
-   [
-    "US",
-    1
    ],
    [
     "CN",
@@ -96,6 +22,10 @@
   "pages": [
    [
     "/",
+    11
+   ],
+   [
+    "/guides/",
     2
    ],
    [
@@ -106,29 +36,83 @@
   "sources": [
    [
     "direct",
-    3
+    9
+   ],
+   [
+    "marketlights.net",
+    0
    ]
   ],
   "devices": [
    [
-    "desktop",
-    2
+    "mobile",
+    7
    ],
    [
-    "mobile",
-    1
+    "desktop",
+    2
    ]
   ],
   "from": "2026-12-17 00:00",
-  "to": "2026-12-17 16:15"
+  "to": "2026-12-18 00:00"
  },
- "last_7_days": {
-  "visits": 130,
-  "page_views": 170,
+ "today_so_far": {
+  "visits": 6,
+  "page_views": 6,
   "countries": [
    [
     "US",
-    92
+    5
+   ],
+   [
+    "CN",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    5
+   ],
+   [
+    "/fr/guides/bitcoin-cycles-explained/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "m.facebook.com",
+    4
+   ],
+   [
+    "direct",
+    1
+   ],
+   [
+    "lm.facebook.com",
+    1
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    5
+   ],
+   [
+    "desktop",
+    1
+   ]
+  ],
+  "from": "2026-12-18 00:00",
+  "to": "2026-12-18 08:37"
+ },
+ "last_7_days": {
+  "visits": 167,
+  "page_views": 223,
+  "countries": [
+   [
+    "US",
+    98
    ],
    [
     "SG",
@@ -136,11 +120,11 @@
    ],
    [
     "TH",
-    19
+    21
    ],
    [
     "CN",
-    15
+    16
    ],
    [
     "JP",
@@ -154,11 +138,15 @@
   "pages": [
    [
     "/",
-    111
+    122
    ],
    [
     "/guides/how-to-read-the-gold-price/",
     10
+   ],
+   [
+    "/guides/",
+    9
    ],
    [
     "/kg-to-lbs/",
@@ -169,18 +157,14 @@
     7
    ],
    [
-    "/guides/",
-    7
-   ],
-   [
-    "/ethereum/",
+    "/gold-price-per-gram/",
     5
    ]
   ],
   "sources": [
    [
     "direct",
-    154
+    163
    ],
    [
     "bing.com",
@@ -194,15 +178,15 @@
   "devices": [
    [
     "mobile",
-    97
+    104
    ],
    [
     "desktop",
-    61
+    63
    ]
   ],
-  "from": "2026-12-10 00:00",
-  "to": "2026-12-17 00:00"
+  "from": "2026-12-11 00:00",
+  "to": "2026-12-18 00:00"
  },
  "last_30_days": {
   "visits": 250,
@@ -283,7 +267,7 @@
     60
    ]
   ],
-  "from": "2026-11-17 00:00",
-  "to": "2026-12-17 00:00"
+  "from": "2026-11-18 00:00",
+  "to": "2026-12-18 00:00"
  }
 }
