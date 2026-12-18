@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-18 10:06",
+ "updated_bangkok": "2026-12-18 16:14",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 9,
@@ -57,12 +57,12 @@
   "to": "2026-12-18 00:00"
  },
  "today_so_far": {
-  "visits": 6,
-  "page_views": 6,
+  "visits": 7,
+  "page_views": 7,
   "countries": [
    [
     "US",
-    5
+    6
    ],
    [
     "CN",
@@ -72,7 +72,7 @@
   "pages": [
    [
     "/",
-    5
+    6
    ],
    [
     "/fr/guides/bitcoin-cycles-explained/",
@@ -86,7 +86,7 @@
    ],
    [
     "direct",
-    1
+    2
    ],
    [
     "lm.facebook.com",
@@ -100,11 +100,11 @@
    ],
    [
     "desktop",
-    1
+    2
    ]
   ],
   "from": "2026-12-18 00:00",
-  "to": "2026-12-18 10:06"
+  "to": "2026-12-18 16:14"
  },
  "last_7_days": {
   "visits": 167,
