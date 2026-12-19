@@ -52,11 +52,12 @@ for f, url in GET.items():
         sys.exit(f"{f}: download failed and there is no saved copy")
 
 # Stock indexes and the 10-year US yield for the Compare page (US Federal Reserve FRED). Never fatal.
+_fred_t0 = time.time()  # all FRED downloads together get at most 6 minutes
 for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF", "WALCL", "WTREGEN", "RRPONTSYD", "M2SL", "GFDEGDQ188S", "GFDEBTN", "GDP", "A091RC1Q027SBEA", "FGRECPT", "T10Y2Y", "SAHMREALTIME", "STLFSI4", "POPTHM", "DFII10", "T10YIE", "DEXUSEU", "DEXJPUS", "DEXMXUS"):
     _dst = os.path.join(DATA, f"fred_{sid}.csv")
     _ok = False
-    for _try in range(3):
-        subprocess.run(["curl", "-s", "-L", "-m", "60", "-o", _dst, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
+    for _try in range(0 if time.time() - _fred_t0 > 360 else 2):  # FRED sometimes hangs on GitHub servers
+        subprocess.run(["curl", "-s", "-L", "--connect-timeout", "10", "-m", "25", "-o", _dst, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
         try:
             with open(_dst, encoding="utf-8", errors="ignore") as _fh:
                 _txt = _fh.read()
@@ -65,7 +66,7 @@ for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOI
             _ok = False
         if _ok:
             break
-        time.sleep(5)
+        time.sleep(2)
     if _ok:
         shutil.copy(_dst, os.path.join(CACHE, f"fred_{sid}.csv"))
         print("fred", sid, "ok")
