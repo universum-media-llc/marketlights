@@ -19,8 +19,37 @@ GET = {
     "fng.csv": "https://api.alternative.me/fng/?limit=0&format=csv",
     "dollar.csv": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
 }
+# Each core file is checked after download. A bad or empty download is retried 4 times;
+# if it still fails, the last good copy (kept in cache/, committed by the workflow) is used,
+# so one bad day at a data source never stops the whole update.
+import time, shutil
+CACHE = os.path.join(HERE, "cache")
+os.makedirs(CACHE, exist_ok=True)
+
+def _good(path):
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            head = fh.read(300)
+            lines = sum(1 for _ in fh)
+        return "," in head and not head.lstrip().startswith("<") and lines > 50
+    except OSError:
+        return False
+
 for f, url in GET.items():
-    subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f), url], check=True)
+    dst = os.path.join(DATA, f)
+    for attempt in range(5):
+        subprocess.run(["curl", "-s", "-L", "-m", "90", "-o", dst, url])
+        if _good(dst):
+            break
+        print("retry", f, attempt + 1)
+        time.sleep(20)
+    if _good(dst):
+        shutil.copy(dst, os.path.join(CACHE, f))
+    elif _good(os.path.join(CACHE, f)):
+        print("WARNING", f, "download failed, using the last good copy")
+        shutil.copy(os.path.join(CACHE, f), dst)
+    else:
+        sys.exit(f"{f}: download failed and there is no saved copy")
 
 # Stock indexes and the 10-year US yield for the Compare page (US Federal Reserve FRED). Never fatal.
 for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF", "WALCL", "WTREGEN", "RRPONTSYD", "M2SL", "GFDEGDQ188S", "GFDEBTN", "GDP", "A091RC1Q027SBEA", "FGRECPT", "T10Y2Y", "SAHMREALTIME", "STLFSI4", "POPTHM", "DFII10", "T10YIE", "DEXUSEU", "DEXJPUS", "DEXMXUS"):
