@@ -53,8 +53,27 @@ for f, url in GET.items():
 
 # Stock indexes and the 10-year US yield for the Compare page (US Federal Reserve FRED). Never fatal.
 for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOILBRENTEU", "DHHNGSP", "CPIAUCSL", "DFF", "WALCL", "WTREGEN", "RRPONTSYD", "M2SL", "GFDEGDQ188S", "GFDEBTN", "GDP", "A091RC1Q027SBEA", "FGRECPT", "T10Y2Y", "SAHMREALTIME", "STLFSI4", "POPTHM", "DFII10", "T10YIE", "DEXUSEU", "DEXJPUS", "DEXMXUS"):
-    r = subprocess.run(["curl", "-s", "-m", "90", "-o", os.path.join(DATA, f"fred_{sid}.csv"), f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
-    print("fred", sid, "ok" if r.returncode == 0 else "FAILED")
+    _dst = os.path.join(DATA, f"fred_{sid}.csv")
+    _ok = False
+    for _try in range(3):
+        subprocess.run(["curl", "-s", "-L", "-m", "60", "-o", _dst, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
+        try:
+            with open(_dst, encoding="utf-8", errors="ignore") as _fh:
+                _txt = _fh.read()
+            _ok = "," in _txt[:200] and not _txt.lstrip().startswith("<") and _txt.count("\n") > 5
+        except OSError:
+            _ok = False
+        if _ok:
+            break
+        time.sleep(5)
+    if _ok:
+        shutil.copy(_dst, os.path.join(CACHE, f"fred_{sid}.csv"))
+        print("fred", sid, "ok")
+    elif os.path.exists(os.path.join(CACHE, f"fred_{sid}.csv")):
+        shutil.copy(os.path.join(CACHE, f"fred_{sid}.csv"), _dst)
+        print("fred", sid, "FAILED, using the last good copy")
+    else:
+        print("fred", sid, "FAILED")
 
 # Silver, platinum and palladium spot prices (gold-api.com, free, no key). Never fatal.
 import json
