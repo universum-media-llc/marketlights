@@ -588,12 +588,19 @@ def main():
             "fng": fng_now, "fng_word": fng_word(fng_now), "fng_week": fng_week, "dollar_strong": dollar_strong,
             "lead": lead, "note": note, "notes": notes, "vix": vix, "rates": rates, "metals": metals, "assets": out}
     data["fx"], data["fx_date"] = fx_rates()
-    data["cot"] = cot_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
-    data["liq"] = liquidity_data(PRICES["BTC"]) if "BTC" in PRICES else None
-    data["debt"] = debt_data()
-    data["rec"] = recession_data()
-    data["rr"] = realrate_data(PRICES["PAXG"]) if "PAXG" in PRICES else None
-    data["fx"] = fx_data()
+    def _safe(name, fn):
+        # one bad data source must never stop the whole page: that panel is left out for the day
+        try:
+            return fn()
+        except Exception as e:
+            print("panel skipped:", name, repr(e))
+            return None
+    data["cot"] = _safe("cot", lambda: cot_data(PRICES["PAXG"]) if "PAXG" in PRICES else None)
+    data["liq"] = _safe("liq", lambda: liquidity_data(PRICES["BTC"]) if "BTC" in PRICES else None)
+    data["debt"] = _safe("debt", debt_data)
+    data["rec"] = _safe("rec", recession_data)
+    data["rr"] = _safe("rr", lambda: realrate_data(PRICES["PAXG"]) if "PAXG" in PRICES else None)
+    data["fx"] = _safe("fx", fx_data)
     tpl = open(os.path.join(HERE, "template.html")).read()
     blob = json.dumps(data).replace("</", "<\\/")
     os.makedirs(os.path.join(HERE, "dist"), exist_ok=True)
