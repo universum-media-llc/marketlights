@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-19 11:03",
+ "updated_bangkok": "2026-12-19 12:29",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 7,
@@ -53,11 +53,15 @@
   "to": "2026-12-19 00:00"
  },
  "today_so_far": {
-  "visits": 2,
-  "page_views": 2,
+  "visits": 3,
+  "page_views": 3,
   "countries": [
    [
     "TH",
+    1
+   ],
+   [
+    "US",
     1
    ],
    [
@@ -67,32 +71,32 @@
   ],
   "pages": [
    [
-    "/es/sp500/",
-    1
+    "/",
+    2
    ],
    [
-    "/",
+    "/es/sp500/",
     1
    ]
   ],
   "sources": [
    [
     "direct",
-    2
+    3
    ]
   ],
   "devices": [
    [
-    "mobile",
-    1
+    "desktop",
+    2
    ],
    [
-    "desktop",
+    "mobile",
     1
    ]
   ],
   "from": "2026-12-19 00:00",
-  "to": "2026-12-19 11:03"
+  "to": "2026-12-19 12:29"
  },
  "last_7_days": {
   "visits": 120,
@@ -212,27 +216,11 @@
   "pages": [
    [
     "/",
-    200
+    400
    ],
    [
-    "/compare/",
-    30
-   ],
-   [
-    "/bitcoin-signal-today/",
-    20
-   ],
-   [
-    "/contact/",
-    20
-   ],
-   [
-    "/privacy/",
-    10
-   ],
-   [
-    "/terms/",
-    10
+    "/fr/kg-to-lbs/",
+    100
    ]
   ],
   "sources": [

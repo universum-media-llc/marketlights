@@ -1,20 +1,11 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-19 11:04",
+ "updated_bangkok": "2026-12-19 12:30",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 18,
   "page_views": 23,
-  "countries": [
-   [
-    "US",
-    16
-   ],
-   [
-    "TH",
-    2
-   ]
-  ],
+  "countries": [],
   "pages": [
    [
     "/Library.dc",
@@ -104,7 +95,7 @@
    ]
   ],
   "from": "2026-12-19 00:00",
-  "to": "2026-12-19 11:04"
+  "to": "2026-12-19 12:30"
  },
  "last_7_days": {
   "visits": 21,
