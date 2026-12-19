@@ -1,14 +1,16 @@
-"""Visitor numbers from Cloudflare Web Analytics for marketlights.net and thementalarchitect.org.
+"""Visitor numbers from Cloudflare Web Analytics for marketlights.net, thementalarchitect.org and sovereigncheck.com.
 
 Runs in the GitHub robot. Needs the secret CF_API_TOKEN (read-only,
 Account Analytics Read). Writes stats/visitors.json (marketlights.net)
-and stats/visitors_tma.json (thementalarchitect.org). Never fails the build.
+stats/visitors_tma.json (thementalarchitect.org) and stats/visitors_sovereign.json
+(sovereigncheck.com). Never fails the build.
 """
 import json, os, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ACCOUNT = "1998600d9d36fb8587f7f2db46eb9bfa"
-SITES = [("marketlights.net", "visitors.json"), ("thementalarchitect.org", "visitors_tma.json")]
+SITES = [("marketlights.net", "visitors.json"), ("thementalarchitect.org", "visitors_tma.json"),
+         ("sovereigncheck.com", "visitors_sovereign.json")]
 HOST = SITES[0][0]
 BKK = timezone(timedelta(hours=7))
 STATS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stats")
