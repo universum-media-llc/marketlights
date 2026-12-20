@@ -8123,16 +8123,16 @@
  },
  "dollar_val": 125.1602,
  "dollar_avg": 120.2448005,
- "updated": "2026-12-20T03:03:11Z",
+ "updated": "2026-12-20T09:07:04Z",
  "data_date": "2026-12-19",
  "fng": 13,
  "fng_word": "Extreme fear",
  "fng_week": 7,
  "dollar_strong": true,
  "lead": "Today: Crypto red \u00b7 Stocks red \u00b7 Metals red \u00b7 Energy amber.",
- "note": "Crypto mood is extreme fear (13), Bitcoin's RSI is 38 (neutral) and it trades 62% below its record. It is still -5% above its average-cost line of $49,774. The US dollar is strong, a headwind for crypto and gold.",
+ "note": "Crypto mood is extreme fear (13), Bitcoin's RSI is 38 (neutral) and it trades 62% below its record. It is still -5% above its average-cost line of $49,767. The US dollar is strong, a headwind for crypto and gold.",
  "notes": {
-  "crypto": "Crypto mood is extreme fear (13), Bitcoin's RSI is 38 (neutral) and it trades 62% below its record. It is still -5% above its average-cost line of $49,774. The US dollar is strong, a headwind for crypto and gold.",
+  "crypto": "Crypto mood is extreme fear (13), Bitcoin's RSI is 38 (neutral) and it trades 62% below its record. It is still -5% above its average-cost line of $49,767. The US dollar is strong, a headwind for crypto and gold.",
   "metals": "Gold is 34% below its record; one ounce of gold buys 85 ounces of silver.",
   "energy": "Brent oil is $83.33 a barrel, down 12% in 30 days.",
   "rates": "Money is neutral: the US central bank rate is 4.14% and inflation is 3.7% a year. The US dollar is strong."
@@ -8368,7 +8368,7 @@
    ],
    "low365": 42835.4427263764,
    "high365": 97043.9927258913,
-   "realized": 49773.8734525099,
+   "realized": 49766.81587617962,
    "spark": [
     78359.1707,
     77020.1308,
