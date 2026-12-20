@@ -1,62 +1,8 @@
 {
  "site": "sovereigncheck.com",
- "updated_bangkok": "2026-12-19 16:07",
+ "updated_bangkok": "2026-12-20 08:34",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 13,
-  "page_views": 13,
-  "countries": [
-   [
-    "US",
-    12
-   ],
-   [
-    "TH",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    11
-   ],
-   [
-    "/es/",
-    1
-   ],
-   [
-    "/fr/",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    7
-   ],
-   [
-    "m.facebook.com",
-    4
-   ],
-   [
-    "www.facebook.com",
-    2
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    8
-   ],
-   [
-    "mobile",
-    5
-   ]
-  ],
-  "from": "2026-12-18 00:00",
-  "to": "2026-12-19 00:00"
- },
- "today_so_far": {
   "visits": 2,
   "page_views": 2,
   "countries": [
@@ -92,11 +38,41 @@
    ]
   ],
   "from": "2026-12-19 00:00",
-  "to": "2026-12-19 16:07"
+  "to": "2026-12-20 00:00"
+ },
+ "today_so_far": {
+  "visits": 1,
+  "page_views": 1,
+  "countries": [
+   [
+    "US",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    1
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    1
+   ]
+  ],
+  "from": "2026-12-20 00:00",
+  "to": "2026-12-20 08:34"
  },
  "last_7_days": {
-  "visits": 36,
-  "page_views": 36,
+  "visits": 37,
+  "page_views": 37,
   "countries": [
    [
     "US",
@@ -104,7 +80,7 @@
    ],
    [
     "TH",
-    5
+    6
    ],
    [
     "PK",
@@ -114,7 +90,7 @@
   "pages": [
    [
     "/",
-    34
+    35
    ],
    [
     "/es/",
@@ -128,7 +104,7 @@
   "sources": [
    [
     "direct",
-    30
+    31
    ],
    [
     "m.facebook.com",
@@ -146,11 +122,11 @@
    ],
    [
     "mobile",
-    12
+    13
    ]
   ],
-  "from": "2026-12-12 00:00",
-  "to": "2026-12-19 00:00"
+  "from": "2026-12-13 00:00",
+  "to": "2026-12-20 00:00"
  },
  "last_30_days": {
   "visits": 30,
@@ -187,7 +163,7 @@
     10
    ]
   ],
-  "from": "2026-11-19 00:00",
-  "to": "2026-12-19 00:00"
+  "from": "2026-11-20 00:00",
+  "to": "2026-12-20 00:00"
  }
 }

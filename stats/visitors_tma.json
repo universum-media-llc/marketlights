@@ -1,70 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-19 16:07",
+ "updated_bangkok": "2026-12-20 08:34",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 18,
-  "page_views": 23,
-  "countries": [
-   [
-    "US",
-    16
-   ],
-   [
-    "TH",
-    2
-   ]
-  ],
-  "pages": [
-   [
-    "/Library.dc",
-    10
-   ],
-   [
-    "/Episodes.dc",
-    6
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
-    5
-   ],
-   [
-    "/Wider%20View.dc",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    14
-   ],
-   [
-    "m.facebook.com",
-    2
-   ],
-   [
-    "www.facebook.com",
-    2
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    14
-   ],
-   [
-    "mobile",
-    4
-   ]
-  ],
-  "from": "2026-12-18 00:00",
-  "to": "2026-12-19 00:00"
- },
- "today_so_far": {
   "visits": 3,
   "page_views": 4,
   "countries": [
@@ -104,15 +42,25 @@
    ]
   ],
   "from": "2026-12-19 00:00",
-  "to": "2026-12-19 16:07"
+  "to": "2026-12-20 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-20 00:00",
+  "to": "2026-12-20 08:34"
  },
  "last_7_days": {
-  "visits": 21,
-  "page_views": 42,
+  "visits": 24,
+  "page_views": 46,
   "countries": [
    [
     "US",
-    16
+    19
    ],
    [
     "TH",
@@ -130,15 +78,15 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    13
+    14
    ],
    [
     "/Library.dc",
-    10
+    11
    ],
    [
     "/Episodes.dc",
-    6
+    8
    ],
    [
     "/About.dc",
@@ -156,7 +104,7 @@
   "sources": [
    [
     "direct",
-    17
+    20
    ],
    [
     "m.facebook.com",
@@ -174,15 +122,15 @@
   "devices": [
    [
     "desktop",
-    14
+    17
    ],
    [
     "mobile",
     7
    ]
   ],
-  "from": "2026-12-12 00:00",
-  "to": "2026-12-19 00:00"
+  "from": "2026-12-13 00:00",
+  "to": "2026-12-20 00:00"
  },
  "last_30_days": {
   "visits": 40,
@@ -255,7 +203,7 @@
     20
    ]
   ],
-  "from": "2026-11-19 00:00",
-  "to": "2026-12-19 00:00"
+  "from": "2026-11-20 00:00",
+  "to": "2026-12-20 00:00"
  }
 }

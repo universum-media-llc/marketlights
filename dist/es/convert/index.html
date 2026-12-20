@@ -743,7 +743,7 @@ if(root.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.tagName))return;
 for(var c=root.firstChild;c;c=c.nextSibling)walk(c)}
 var busy=false;new MutationObserver(function(ms){if(busy)return;busy=true;ms.forEach(function(m){if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)});busy=false}).observe(document.body,{childList:true,subtree:true,characterData:true});
 walk(document.body)})();</script>
-<script id="data" type="application/json">{"fx": null, "fx_date": "2026-12-11", "gold_close": 3630.46843482174, "gold_date": "2026-12-18"}</script>
+<script id="data" type="application/json">{"fx": null, "fx_date": "2026-12-11", "gold_close": 3633.85532865054, "gold_date": "2026-12-19"}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent);
