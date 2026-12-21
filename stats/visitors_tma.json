@@ -1,52 +1,10 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-20 16:09",
+ "updated_bangkok": "2026-12-21 09:06",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 3,
-  "page_views": 4,
-  "countries": [
-   [
-    "US",
-    3
-   ]
-  ],
-  "pages": [
-   [
-    "/Episodes.dc",
-    2
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
-    1
-   ],
-   [
-    "/Library.dc",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    3
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    3
-   ]
-  ],
-  "from": "2026-12-19 00:00",
-  "to": "2026-12-20 00:00"
- },
- "today_so_far": {
   "visits": 0,
-  "page_views": 2,
+  "page_views": 3,
   "countries": [
    [
     "US",
@@ -56,7 +14,7 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    2
+    3
    ]
   ],
   "sources": [
@@ -72,11 +30,41 @@
    ]
   ],
   "from": "2026-12-20 00:00",
-  "to": "2026-12-20 16:09"
+  "to": "2026-12-21 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 1,
+  "countries": [
+   [
+    "US",
+    0
+   ]
+  ],
+  "pages": [
+   [
+    "/The%20Mental%20Architect.dc",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    0
+   ]
+  ],
+  "from": "2026-12-21 00:00",
+  "to": "2026-12-21 09:06"
  },
  "last_7_days": {
-  "visits": 24,
-  "page_views": 46,
+  "visits": 22,
+  "page_views": 45,
   "countries": [
    [
     "US",
@@ -87,10 +75,6 @@
     2
    ],
    [
-    "PE",
-    2
-   ],
-   [
     "EG",
     1
    ]
@@ -98,7 +82,7 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    14
+    17
    ],
    [
     "/Library.dc",
@@ -109,22 +93,22 @@
     8
    ],
    [
-    "/About.dc",
-    3
-   ],
-   [
     "/Seti%20Rescue.dc",
-    3
+    2
    ],
    [
     "/Wider%20View.dc",
+    2
+   ],
+   [
+    "/About.dc",
     2
    ]
   ],
   "sources": [
    [
     "direct",
-    20
+    18
    ],
    [
     "m.facebook.com",
@@ -146,63 +130,51 @@
    ],
    [
     "mobile",
-    7
+    5
    ]
   ],
-  "from": "2026-12-13 00:00",
-  "to": "2026-12-20 00:00"
+  "from": "2026-12-14 00:00",
+  "to": "2026-12-21 00:00"
  },
  "last_30_days": {
-  "visits": 40,
-  "page_views": 90,
+  "visits": 30,
+  "page_views": 50,
   "countries": [
    [
     "US",
-    30
+    20
    ],
    [
     "TH",
     10
-   ],
-   [
-    "CO",
-    0
-   ],
-   [
-    "VN",
-    0
    ]
   ],
   "pages": [
    [
     "/The%20Palace.dc",
-    20
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
-    20
-   ],
-   [
-    "/Capstone%20Seven%20Conclusions.dc",
     10
    ],
    [
-    "/Seti%20Rescue.dc",
-    10
-   ],
-   [
-    "/Strays.dc",
+    "/Episodes.dc",
     10
    ],
    [
     "/Volume%20Blocks.dc",
+    10
+   ],
+   [
+    "/The%20Mental%20Architect.dc",
+    10
+   ],
+   [
+    "/Strays.dc",
     10
    ]
   ],
   "sources": [
    [
     "direct",
-    30
+    20
    ],
    [
     "m.facebook.com",
@@ -220,10 +192,10 @@
    ],
    [
     "desktop",
-    20
+    10
    ]
   ],
-  "from": "2026-11-20 00:00",
-  "to": "2026-12-20 00:00"
+  "from": "2026-11-21 00:00",
+  "to": "2026-12-21 00:00"
  }
 }

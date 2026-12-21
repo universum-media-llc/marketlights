@@ -1,58 +1,8 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-20 16:09",
+ "updated_bangkok": "2026-12-21 09:05",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 6,
-  "page_views": 6,
-  "countries": [
-   [
-    "TH",
-    3
-   ],
-   [
-    "CN",
-    2
-   ],
-   [
-    "US",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    4
-   ],
-   [
-    "/rule-of-three-calculator/",
-    1
-   ],
-   [
-    "/es/sp500/",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    6
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    4
-   ],
-   [
-    "desktop",
-    2
-   ]
-  ],
-  "from": "2026-12-19 00:00",
-  "to": "2026-12-20 00:00"
- },
- "today_so_far": {
   "visits": 2,
   "page_views": 2,
   "countries": [
@@ -80,15 +30,25 @@
    ]
   ],
   "from": "2026-12-20 00:00",
-  "to": "2026-12-20 16:09"
+  "to": "2026-12-21 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-21 00:00",
+  "to": "2026-12-21 09:05"
  },
  "last_7_days": {
-  "visits": 119,
-  "page_views": 168,
+  "visits": 102,
+  "page_views": 146,
   "countries": [
    [
     "US",
-    54
+    43
    ],
    [
     "SG",
@@ -96,11 +56,11 @@
    ],
    [
     "TH",
-    20
+    15
    ],
    [
     "CN",
-    14
+    13
    ],
    [
     "JP",
@@ -114,7 +74,7 @@
   "pages": [
    [
     "/",
-    71
+    59
    ],
    [
     "/guides/how-to-read-the-gold-price/",
@@ -129,18 +89,18 @@
     8
    ],
    [
-    "/bitcoin/",
-    7
-   ],
-   [
     "/gold-price-per-gram/",
     5
+   ],
+   [
+    "/bitcoin-signal-today/",
+    4
    ]
   ],
   "sources": [
    [
     "direct",
-    114
+    97
    ],
    [
     "m.facebook.com",
@@ -158,15 +118,15 @@
   "devices": [
    [
     "mobile",
-    82
+    77
    ],
    [
     "desktop",
-    37
+    25
    ]
   ],
-  "from": "2026-12-13 00:00",
-  "to": "2026-12-20 00:00"
+  "from": "2026-12-14 00:00",
+  "to": "2026-12-21 00:00"
  },
  "last_30_days": {
   "visits": 260,
@@ -247,7 +207,7 @@
     70
    ]
   ],
-  "from": "2026-11-20 00:00",
-  "to": "2026-12-20 00:00"
+  "from": "2026-11-21 00:00",
+  "to": "2026-12-21 00:00"
  }
 }
