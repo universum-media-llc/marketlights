@@ -171,6 +171,8 @@ NOTE = {
 }
 CSS = """<style>.guide{max-width:760px}.guide .lead{font-size:18px;line-height:1.6}.guide h2{margin-top:30px}.guide ul{padding-left:20px;line-height:1.6}.guide li{margin:6px 0}
 .glist{display:grid;gap:14px;margin-top:22px}.gcard{display:block;padding:18px 20px;border:1px solid var(--gl);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.gcard{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}.gcard img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:640px){.gcard{grid-template-columns:1fr;gap:12px}.gcard img{height:180px}}
 .gcard h2{margin:0 0 6px;font-size:20px}.gcard p{margin:0 0 8px;color:var(--mute)}.gcard span{color:var(--amb);font-weight:700}</style>"""
 
 
@@ -182,6 +184,13 @@ from guides_extra import EXTRA as _EXTRA
 GUIDES += _EXTRA
 from guides_more import MORE as _MORE
 GUIDES += _MORE
+# Topic photo at the top of every guide and on its card (guide_art.py)
+from guide_art import art as _art, thumb as _thumb
+for _g in GUIDES:
+    for _l in ("en", "es", "fr"):
+        _t, _d, _b = _g[_l]
+        if not _b.lstrip().startswith("<figure"):
+            _g[_l] = (_t, _d, _art(_g["slug"]) + _b)
 
 
 REL_T = {"en": "Live data for this guide", "es": "Datos en vivo de esta guía", "fr": "Données en direct pour ce guide"}
@@ -221,7 +230,7 @@ def write_all(here, tpl, D, slugs):
     for lang in ("en", "es", "fr"):
         p = _pref(lang)
         title, desc, h1, intro, more = INDEX[lang]
-        cards = "".join(f'<a class="gcard" href="{p}/guides/{g["slug"]}/"><h2 class="disp">{g[lang][0]}</h2><p>{g[lang][1]}</p><span>{more}</span></a>' for g in GUIDES)
+        cards = "".join(f'<a class="gcard" href="{p}/guides/{g["slug"]}/">{_thumb(g["slug"])}<div><h2 class="disp">{g[lang][0]}</h2><p>{g[lang][1]}</p><span>{more}</span></div></a>' for g in GUIDES)
         body = CSS + f'<div class="prose guide"><h1 class="disp">{h1}</h1><p class="lead">{intro}</p></div><div class="glist">{cards}</div>'
         pages_out = [("guides", f"{title} · MarketLights", desc, body)]
         for g in GUIDES:
