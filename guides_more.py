@@ -478,3 +478,13 @@ MORE = [
 <p class="note">Éducation, pas conseil financier. Tout placement peut perdre de la valeur.</p>"""),
  },
 ]
+
+
+# Topic picture at the top of each guide (drawn in guide_art.py)
+from guide_art import art as _art
+for _g in MORE:
+    _pic = _art(_g["slug"])
+    if _pic:
+        for _l in ("en", "es", "fr"):
+            _t, _d, _b = _g[_l]
+            _g[_l] = (_t, _d, _pic + _b)
