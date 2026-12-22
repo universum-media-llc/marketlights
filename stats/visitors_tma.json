@@ -1,38 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-21 16:34",
+ "updated_bangkok": "2026-12-22 08:36",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 0,
-  "page_views": 3,
-  "countries": [
-   [
-    "US",
-    0
-   ]
-  ],
-  "pages": [
-   [
-    "/The%20Mental%20Architect.dc",
-    3
-   ]
-  ],
-  "sources": [
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    0
-   ]
-  ],
-  "from": "2026-12-20 00:00",
-  "to": "2026-12-21 00:00"
- },
- "today_so_far": {
   "visits": 0,
   "page_views": 2,
   "countries": [
@@ -60,11 +30,21 @@
    ]
   ],
   "from": "2026-12-21 00:00",
-  "to": "2026-12-21 16:34"
+  "to": "2026-12-22 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-22 00:00",
+  "to": "2026-12-22 08:36"
  },
  "last_7_days": {
   "visits": 22,
-  "page_views": 45,
+  "page_views": 35,
   "countries": [
    [
     "US",
@@ -82,7 +62,7 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    17
+    13
    ],
    [
     "/Library.dc",
@@ -93,16 +73,12 @@
     8
    ],
    [
-    "/Seti%20Rescue.dc",
-    2
-   ],
-   [
     "/Wider%20View.dc",
     2
    ],
    [
-    "/About.dc",
-    2
+    "/Seti%20Rescue.dc",
+    1
    ]
   ],
   "sources": [
@@ -133,12 +109,12 @@
     5
    ]
   ],
-  "from": "2026-12-14 00:00",
-  "to": "2026-12-21 00:00"
+  "from": "2026-12-15 00:00",
+  "to": "2026-12-22 00:00"
  },
  "last_30_days": {
   "visits": 30,
-  "page_views": 50,
+  "page_views": 60,
   "countries": [
    [
     "US",
@@ -151,6 +127,10 @@
   ],
   "pages": [
    [
+    "/The%20Mental%20Architect.dc",
+    20
+   ],
+   [
     "/The%20Palace.dc",
     10
    ],
@@ -160,10 +140,6 @@
    ],
    [
     "/Volume%20Blocks.dc",
-    10
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
     10
    ],
    [
@@ -195,7 +171,7 @@
     10
    ]
   ],
-  "from": "2026-11-21 00:00",
-  "to": "2026-12-21 00:00"
+  "from": "2026-11-22 00:00",
+  "to": "2026-12-22 00:00"
  }
 }
