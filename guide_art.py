@@ -11,6 +11,13 @@ ART = {
  "oil-prices-explained": ("photo-1516199423456-1f1e91b06f25", "Oil pump jack against a red sunset"),
  "what-the-vix-tells-you": ("photo-1770461846516-b7e5993a8e4f", "The New York Stock Exchange building on Wall Street"),
  "inflation-and-your-savings": ("photo-1526304640581-d334cdbbf45e", "A spread of US dollar banknotes"),
+ "how-the-lights-work": ("photo-1557404763-69708cd8b9ce", "Traffic lights showing red and amber"),
+ "how-to-read-the-gold-price": ("photo-1610375461246-83df859d849d", "Stacked gold bullion bars"),
+ "bitcoin-cycles-explained": ("photo-1628151015968-3a4429e9ef04", "A gold Bitcoin coin on a table"),
+ "dollar-rates-and-markets": ("photo-1542320728179-bda01e6f5c73", "Federal Reserve Bank building in San Francisco"),
+ "us-debt-and-bonds-explained": ("photo-1520525003249-2b9cdda513bc", "The United States Capitol building in Washington"),
+ "recession-signals-explained": ("photo-1498811008858-d95a730b2ffc", "A Sorry we're closed sign on a shop door"),
+ "what-moves-the-gold-price": ("photo-1624365168785-c65be9114821", "Gold coins and gold bars"),
 }
 
 def art(slug):
@@ -22,3 +29,13 @@ def art(slug):
     return (f"<figure style='margin:0 0 20px;grid-column:1/-1'><img src='{src}' alt='{alt}' width='1200' height='560' "
             f"style='width:100%;height:auto;display:block;border-radius:16px' fetchpriority='high'>"
             f"<figcaption style='font-size:14px;color:var(--mute,#9AA3B2);margin-top:6px'>Photo: Unsplash</figcaption></figure>")
+
+
+def thumb(slug):
+    """Small photo for the guide cards on the /guides/ list."""
+    a = ART.get(slug)
+    if not a:
+        return ""
+    pid, alt = a
+    return (f"<img src='https://images.unsplash.com/{pid}?w=480&h=280&fit=crop&auto=format&q=70' alt='{alt}' "
+            f"width='480' height='280' loading='lazy'>")
