@@ -207,4 +207,133 @@ MORE = [
 <li>C'est une donnée parmi d'autres dans nos feux, jamais la seule.</li></ul>
 <p class="note">Éducation, pas conseil financier.</p>"""),
  },
+ {"slug": "buy-low-sell-high-in-steps",
+  "en": ("Buy Low, Sell High in Steps: A Simple Plan for Volatile Markets", "Why nobody catches the exact bottom or top, and how buying and selling in steps, while keeping a small part, takes the guesswork out.",
+   """<p class="lead">"Buy low, sell high" sounds obvious, yet most people do the opposite: they buy when everyone is excited and sell in a panic. The problem is that nobody knows the exact bottom or top. Doing it <b>in steps</b> removes the need to guess.</p>
+<h2 class="disp">Buying in steps</h2>
+<p>Instead of putting all your money in at once, split it into parts, for example four. Buy the first part when a market has fallen a lot and fear is high, then add the other parts over the following weeks or at lower prices. If the price keeps falling, your average price falls too. If it rises, you already own some.</p>
+<h2 class="disp">Selling in steps</h2>
+<p>The same works on the way up. When a market has risen far above its long-run average and greed is high, sell a part, then another part later. You will never sell at the very top, but you will not give back all your gains either.</p>
+<h2 class="disp">Keep a small part</h2>
+<p>Many people sell everything and then watch the price keep rising. Keeping a small part, for example 10–20%, means you still benefit if the rise goes further than you expected, and it makes it easier to stick to the plan.</p>
+<h2 class="disp">How MarketLights helps</h2>
+<ul><li>An <b style="color:var(--amb)">amber · possible bottom</b> light, extreme fear and a price near support are the kind of moments to consider the first buying step.</li>
+<li>A <b style="color:var(--red)">red · overheated</b> light, extreme greed and a very high RSI are the kind of moments to consider a selling step.</li></ul>
+<p>See also <a href="/guides/fear-and-greed-index/">the fear &amp; greed index</a> and <a href="/guides/rsi-explained/">RSI explained</a>.</p>
+<p class="note">Education, not financial advice. Only invest money you can afford to lose, and decide your steps before emotions take over.</p>"""),
+  "es": ("Comprar barato y vender caro por partes: un plan sencillo para mercados volátiles", "Por qué nadie acierta el suelo o el techo exacto, y cómo comprar y vender por partes, guardando una pequeña parte, elimina las conjeturas.",
+   """<p class="lead">«Comprar barato y vender caro» parece obvio, pero la mayoría hace lo contrario: compra cuando todos están eufóricos y vende con pánico. El problema es que nadie conoce el suelo o el techo exacto. Hacerlo <b>por partes</b> elimina la necesidad de adivinar.</p>
+<h2 class="disp">Comprar por partes</h2>
+<p>En lugar de invertir todo de una vez, divide el dinero en partes, por ejemplo cuatro. Compra la primera cuando un mercado ha caído mucho y el miedo es alto, y añade las demás en las semanas siguientes o a precios más bajos. Si el precio sigue cayendo, tu precio medio también baja. Si sube, ya tienes una parte.</p>
+<h2 class="disp">Vender por partes</h2>
+<p>Lo mismo funciona en la subida. Cuando un mercado ha subido muy por encima de su media de largo plazo y la codicia es alta, vende una parte, y otra más tarde. Nunca venderás en el máximo exacto, pero tampoco devolverás todas tus ganancias.</p>
+<h2 class="disp">Guarda una pequeña parte</h2>
+<p>Mucha gente vende todo y luego ve cómo el precio sigue subiendo. Guardar una pequeña parte, por ejemplo un 10–20 %, te permite seguir ganando si la subida va más lejos de lo esperado, y hace más fácil mantener el plan.</p>
+<h2 class="disp">Cómo ayuda MarketLights</h2>
+<ul><li>Una luz <b style="color:var(--amb)">ámbar · posible suelo</b>, miedo extremo y un precio cerca del soporte son el tipo de momento para pensar en la primera compra.</li>
+<li>Una luz <b style="color:var(--red)">roja · sobrecalentado</b>, codicia extrema y un RSI muy alto son el tipo de momento para pensar en vender una parte.</li></ul>
+<p>Ver también <a href="/es/guides/fear-and-greed-index/">el índice de miedo y codicia</a> y <a href="/es/guides/rsi-explained/">el RSI explicado</a>.</p>
+<p class="note">Educación, no asesoramiento financiero. Invierte solo dinero que puedas permitirte perder, y decide tus partes antes de que mande la emoción.</p>"""),
+  "fr": ("Acheter bas, vendre haut par étapes : un plan simple pour les marchés volatils", "Pourquoi personne n'attrape le creux ou le sommet exact, et comment acheter et vendre par étapes, en gardant une petite part, évite de deviner.",
+   """<p class="lead">« Acheter bas, vendre haut » semble évident, et pourtant la plupart des gens font l'inverse : ils achètent dans l'euphorie et vendent dans la panique. Le problème, c'est que personne ne connaît le creux ou le sommet exact. Procéder <b>par étapes</b> supprime le besoin de deviner.</p>
+<h2 class="disp">Acheter par étapes</h2>
+<p>Au lieu de tout investir d'un coup, divisez votre argent en parts, par exemple quatre. Achetez la première quand un marché a beaucoup baissé et que la peur est forte, puis ajoutez les autres dans les semaines suivantes ou à des prix plus bas. Si le prix continue de baisser, votre prix moyen baisse aussi. S'il monte, vous en détenez déjà une partie.</p>
+<h2 class="disp">Vendre par étapes</h2>
+<p>Cela fonctionne aussi à la hausse. Quand un marché est monté bien au-dessus de sa moyenne de long terme et que la cupidité est forte, vendez une part, puis une autre plus tard. Vous ne vendrez jamais au sommet exact, mais vous ne rendrez pas non plus tous vos gains.</p>
+<h2 class="disp">Gardez une petite part</h2>
+<p>Beaucoup vendent tout puis regardent le prix continuer de monter. Garder une petite part, par exemple 10 à 20 %, permet de profiter d'une hausse plus forte que prévu et aide à tenir le plan.</p>
+<h2 class="disp">Comment MarketLights aide</h2>
+<ul><li>Un feu <b style="color:var(--amb)">orange · creux possible</b>, une peur extrême et un prix proche d'un support sont le genre de moment pour envisager le premier achat.</li>
+<li>Un feu <b style="color:var(--red)">rouge · en surchauffe</b>, une cupidité extrême et un RSI très élevé sont le genre de moment pour envisager une vente partielle.</li></ul>
+<p>Voir aussi <a href="/fr/guides/fear-and-greed-index/">l'indice peur et cupidité</a> et <a href="/fr/guides/rsi-explained/">le RSI expliqué</a>.</p>
+<p class="note">Éducation, pas conseil financier. N'investissez que de l'argent que vous pouvez vous permettre de perdre, et fixez vos étapes avant que l'émotion ne décide.</p>"""),
+ },
+ {"slug": "gold-vs-bitcoin",
+  "en": ("Gold vs Bitcoin: Which Is the Better Safe Haven?", "How gold and Bitcoin differ as stores of value: history, volatility, how each behaves in a crisis, and why some people hold both.",
+   """<p class="lead">Gold has been used as money for thousands of years. Bitcoin is often called "digital gold". Both have a limited supply and no government can print more of them. But they behave very differently, especially when markets are under stress.</p>
+<h2 class="disp">What they have in common</h2>
+<ul><li><b>Limited supply:</b> gold is hard to mine; Bitcoin's supply is capped at 21 million coins.</li>
+<li><b>No issuer:</b> neither depends on a company or a central bank paying you back.</li>
+<li><b>You can hold them yourself:</b> coins and bars in your own safe, or Bitcoin in your own wallet.</li></ul>
+<h2 class="disp">Where they differ</h2>
+<ul><li><b>Volatility:</b> Bitcoin has fallen by more than 75% in past cycles; gold's worst falls have been far smaller.</li>
+<li><b>Track record:</b> gold has kept value through wars and currency collapses for centuries; Bitcoin has existed since 2009.</li>
+<li><b>In a crisis:</b> when panic hits, Bitcoin has often fallen with stocks, because traders sell what they can. Gold has more often held up or risen, especially when interest rates fall.</li>
+<li><b>Carrying it:</b> a seed phrase you remember can cross a border; a lot of gold is heavy and often must be declared.</li></ul>
+<h2 class="disp">Why many hold both</h2>
+<p>Gold is the calmer insurance; Bitcoin is the higher-risk, higher-potential part. Because they do not always move together, holding some of each can smooth the ride. MarketLights shows both side by side every day, with their own lights. See <a href="/guides/what-moves-the-gold-price/">what moves the gold price</a> and <a href="/guides/bitcoin-cycles-explained/">Bitcoin cycles explained</a>.</p>
+<p class="note">Education, not financial advice. No safe haven is safe from losses.</p>"""),
+  "es": ("Oro contra Bitcoin: ¿cuál es mejor refugio?", "En qué se diferencian el oro y Bitcoin como reserva de valor: historia, volatilidad, comportamiento en una crisis y por qué hay quien tiene ambos.",
+   """<p class="lead">El oro se ha usado como dinero durante miles de años. A Bitcoin se le llama a menudo «oro digital». Los dos tienen una oferta limitada y ningún gobierno puede imprimir más. Pero se comportan de forma muy distinta, sobre todo cuando los mercados están bajo presión.</p>
+<h2 class="disp">Lo que tienen en común</h2>
+<ul><li><b>Oferta limitada:</b> el oro es difícil de extraer; la oferta de Bitcoin tiene un tope de 21 millones de monedas.</li>
+<li><b>Sin emisor:</b> ninguno depende de que una empresa o un banco central te devuelva el dinero.</li>
+<li><b>Puedes guardarlos tú:</b> monedas y lingotes en tu propia caja fuerte, o Bitcoin en tu propia billetera.</li></ul>
+<h2 class="disp">En qué se diferencian</h2>
+<ul><li><b>Volatilidad:</b> Bitcoin ha caído más de un 75 % en ciclos pasados; las peores caídas del oro han sido mucho menores.</li>
+<li><b>Historial:</b> el oro ha conservado su valor durante siglos de guerras y monedas hundidas; Bitcoin existe desde 2009.</li>
+<li><b>En una crisis:</b> cuando llega el pánico, Bitcoin ha caído a menudo junto a las acciones, porque se vende lo que se puede. El oro ha aguantado o subido con más frecuencia, sobre todo cuando bajan los tipos de interés.</li>
+<li><b>Llevarlo contigo:</b> una frase semilla que recuerdas puede cruzar una frontera; mucho oro pesa y a menudo hay que declararlo.</li></ul>
+<h2 class="disp">Por qué muchos tienen ambos</h2>
+<p>El oro es el seguro más tranquilo; Bitcoin es la parte de más riesgo y más potencial. Como no siempre se mueven juntos, tener algo de cada uno puede suavizar el camino. MarketLights muestra los dos lado a lado cada día, con sus propias luces. Ver <a href="/es/guides/what-moves-the-gold-price/">qué mueve el precio del oro</a> y <a href="/es/guides/bitcoin-cycles-explained/">los ciclos de Bitcoin explicados</a>.</p>
+<p class="note">Educación, no asesoramiento financiero. Ningún refugio está libre de pérdidas.</p>"""),
+  "fr": ("Or ou Bitcoin : quelle est la meilleure valeur refuge ?", "En quoi l'or et le Bitcoin diffèrent comme réserve de valeur : histoire, volatilité, comportement en crise, et pourquoi certains détiennent les deux.",
+   """<p class="lead">L'or sert de monnaie depuis des milliers d'années. Le Bitcoin est souvent appelé « l'or numérique ». Tous deux ont une offre limitée et aucun gouvernement ne peut en imprimer davantage. Mais ils se comportent très différemment, surtout quand les marchés sont sous tension.</p>
+<h2 class="disp">Ce qu'ils ont en commun</h2>
+<ul><li><b>Offre limitée :</b> l'or est difficile à extraire ; l'offre de Bitcoin est plafonnée à 21 millions d'unités.</li>
+<li><b>Pas d'émetteur :</b> aucun ne dépend d'une entreprise ou d'une banque centrale pour vous rembourser.</li>
+<li><b>Vous pouvez les détenir vous-même :</b> pièces et lingots dans votre coffre, ou Bitcoin dans votre propre portefeuille.</li></ul>
+<h2 class="disp">Ce qui les distingue</h2>
+<ul><li><b>Volatilité :</b> le Bitcoin a perdu plus de 75 % lors de cycles passés ; les pires baisses de l'or ont été bien moindres.</li>
+<li><b>Historique :</b> l'or a conservé sa valeur pendant des siècles de guerres et d'effondrements monétaires ; le Bitcoin existe depuis 2009.</li>
+<li><b>En crise :</b> quand la panique arrive, le Bitcoin a souvent baissé avec les actions, car on vend ce qu'on peut. L'or a plus souvent tenu ou monté, surtout quand les taux baissent.</li>
+<li><b>Le transporter :</b> une phrase de récupération mémorisée peut passer une frontière ; beaucoup d'or pèse lourd et doit souvent être déclaré.</li></ul>
+<h2 class="disp">Pourquoi beaucoup détiennent les deux</h2>
+<p>L'or est l'assurance la plus calme ; le Bitcoin la part plus risquée et au potentiel plus élevé. Comme ils ne bougent pas toujours ensemble, en détenir un peu de chacun peut lisser le parcours. MarketLights les affiche côte à côte chaque jour, avec leurs propres feux. Voir <a href="/fr/guides/what-moves-the-gold-price/">ce qui fait bouger le prix de l'or</a> et <a href="/fr/guides/bitcoin-cycles-explained/">les cycles du Bitcoin expliqués</a>.</p>
+<p class="note">Éducation, pas conseil financier. Aucune valeur refuge n'est à l'abri des pertes.</p>"""),
+ },
+ {"slug": "silver-platinum-palladium",
+  "en": ("Silver, Platinum and Palladium: The Other Precious Metals", "How silver, platinum and palladium differ from gold, what drives their prices, the gold-silver ratio, and why they swing more.",
+   """<p class="lead">Gold gets most of the attention, but MarketLights also tracks silver, platinum and palladium. They are precious metals too, yet their prices behave differently because most of their demand comes from industry, not from savers and central banks.</p>
+<h2 class="disp">Silver: half money, half industry</h2>
+<p>Silver has been money for centuries, and many people still buy coins and bars. But more than half of the silver used each year goes into industry, such as solar panels and electronics. When the economy slows, that demand can drop, so silver usually falls further than gold in bad times and rises faster in good times.</p>
+<h2 class="disp">The gold-silver ratio</h2>
+<p>The ratio is how many ounces of silver buy one ounce of gold. Since 2000 it has swung from about 30 to above 100. Some investors switch part of their gold into silver when the ratio is very high and back when it is low. It is a rough guide, not a rule.</p>
+<h2 class="disp">Platinum and palladium: car metals</h2>
+<p>Both are used mainly in car exhaust systems (catalytic converters) to clean fumes. Most of the world's supply comes from very few countries, mainly South Africa and Russia, so mine strikes, power cuts or sanctions can move prices sharply. The shift to electric cars, which do not need these converters, is a long-term question for both.</p>
+<h2 class="disp">Things to know before buying</h2>
+<ul><li><b>Bigger swings:</b> all three are more volatile than gold.</li>
+<li><b>Higher premiums:</b> dealers often charge more above the spot price than for gold, and selling back can cost more.</li>
+<li><b>Storage:</b> silver is bulky for its value.</li></ul>
+<p>See today's prices and lights on the <a href="/">MarketLights home page</a> and <a href="/guides/how-to-read-the-gold-price/">how to read the gold price</a>.</p>
+<p class="note">Education, not financial advice.</p>"""),
+  "es": ("Plata, platino y paladio: los otros metales preciosos", "En qué se diferencian la plata, el platino y el paladio del oro, qué mueve sus precios, la relación oro-plata y por qué oscilan más.",
+   """<p class="lead">El oro se lleva casi toda la atención, pero MarketLights también sigue la plata, el platino y el paladio. También son metales preciosos, pero sus precios se comportan de otra manera porque la mayor parte de su demanda viene de la industria, no de ahorradores ni bancos centrales.</p>
+<h2 class="disp">La plata: mitad dinero, mitad industria</h2>
+<p>La plata ha sido dinero durante siglos y mucha gente sigue comprando monedas y lingotes. Pero más de la mitad de la plata que se usa cada año va a la industria, como paneles solares y electrónica. Cuando la economía se frena, esa demanda puede caer, así que la plata suele caer más que el oro en los malos tiempos y subir más rápido en los buenos.</p>
+<h2 class="disp">La relación oro-plata</h2>
+<p>Es cuántas onzas de plata compran una onza de oro. Desde el año 2000 ha oscilado entre unas 30 y más de 100. Algunos inversores pasan parte de su oro a plata cuando la relación es muy alta, y al revés cuando es baja. Es una guía aproximada, no una regla.</p>
+<h2 class="disp">Platino y paladio: metales del automóvil</h2>
+<p>Los dos se usan sobre todo en los catalizadores de los coches para limpiar los gases. La mayor parte de la oferta mundial viene de muy pocos países, sobre todo Sudáfrica y Rusia, así que huelgas en las minas, cortes de luz o sanciones pueden mover mucho los precios. El paso al coche eléctrico, que no necesita catalizador, es una pregunta a largo plazo para ambos.</p>
+<h2 class="disp">Qué saber antes de comprar</h2>
+<ul><li><b>Más oscilaciones:</b> los tres son más volátiles que el oro.</li>
+<li><b>Primas más altas:</b> los comerciantes suelen cobrar más sobre el precio spot que en el oro, y revenderlos puede costar más.</li>
+<li><b>Almacenamiento:</b> la plata ocupa mucho para su valor.</li></ul>
+<p>Mira los precios y las luces de hoy en la <a href="/es/">página principal de MarketLights</a> y <a href="/es/guides/how-to-read-the-gold-price/">cómo leer el precio del oro</a>.</p>
+<p class="note">Educación, no asesoramiento financiero.</p>"""),
+  "fr": ("Argent, platine et palladium : les autres métaux précieux", "En quoi l'argent, le platine et le palladium diffèrent de l'or, ce qui fait bouger leurs prix, le ratio or-argent et pourquoi ils varient plus.",
+   """<p class="lead">L'or attire l'essentiel de l'attention, mais MarketLights suit aussi l'argent, le platine et le palladium. Ce sont aussi des métaux précieux, mais leurs prix se comportent autrement car l'essentiel de leur demande vient de l'industrie, et non des épargnants ou des banques centrales.</p>
+<h2 class="disp">L'argent : moitié monnaie, moitié industrie</h2>
+<p>L'argent sert de monnaie depuis des siècles et beaucoup achètent encore pièces et lingots. Mais plus de la moitié de l'argent utilisé chaque année part dans l'industrie, comme les panneaux solaires et l'électronique. Quand l'économie ralentit, cette demande peut baisser : l'argent chute donc souvent plus que l'or dans les mauvaises périodes et monte plus vite dans les bonnes.</p>
+<h2 class="disp">Le ratio or-argent</h2>
+<p>C'est le nombre d'onces d'argent pour acheter une once d'or. Depuis 2000, il a oscillé d'environ 30 à plus de 100. Certains investisseurs basculent une partie de leur or vers l'argent quand le ratio est très élevé, et l'inverse quand il est bas. C'est un repère approximatif, pas une règle.</p>
+<h2 class="disp">Platine et palladium : des métaux automobiles</h2>
+<p>Les deux servent surtout dans les pots catalytiques des voitures pour épurer les gaz. L'essentiel de l'offre mondiale vient de très peu de pays, surtout l'Afrique du Sud et la Russie : grèves dans les mines, coupures de courant ou sanctions peuvent fortement faire bouger les prix. Le passage à la voiture électrique, qui n'a pas besoin de catalyseur, est une question de long terme pour les deux.</p>
+<h2 class="disp">À savoir avant d'acheter</h2>
+<ul><li><b>Des variations plus fortes :</b> les trois sont plus volatils que l'or.</li>
+<li><b>Des primes plus élevées :</b> les marchands facturent souvent plus au-dessus du cours que pour l'or, et la revente peut coûter plus cher.</li>
+<li><b>Le stockage :</b> l'argent est encombrant pour sa valeur.</li></ul>
+<p>Voir les prix et feux du jour sur la <a href="/fr/">page d'accueil de MarketLights</a> et <a href="/fr/guides/how-to-read-the-gold-price/">comment lire le prix de l'or</a>.</p>
+<p class="note">Éducation, pas conseil financier.</p>"""),
+ },
 ]
