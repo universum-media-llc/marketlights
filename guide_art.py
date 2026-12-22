@@ -19,6 +19,6 @@ def art(slug):
         return ""
     pid, alt = a
     src = f"https://images.unsplash.com/{pid}?w=1200&h=560&fit=crop&auto=format&q=75"
-    return (f"<figure style='margin:0 0 20px'><img src='{src}' alt='{alt}' width='1200' height='560' "
+    return (f"<figure style='margin:0 0 20px;grid-column:1/-1'><img src='{src}' alt='{alt}' width='1200' height='560' "
             f"style='width:100%;height:auto;display:block;border-radius:16px' fetchpriority='high'>"
             f"<figcaption style='font-size:14px;color:var(--mute,#9AA3B2);margin-top:6px'>Photo: Unsplash</figcaption></figure>")
