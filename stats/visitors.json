@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-22 10:07",
+ "updated_bangkok": "2026-12-22 16:08",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 1,
@@ -33,14 +33,34 @@
   "to": "2026-12-22 00:00"
  },
  "today_so_far": {
-  "visits": 0,
-  "page_views": 0,
-  "countries": [],
-  "pages": [],
-  "sources": [],
-  "devices": [],
+  "visits": 1,
+  "page_views": 1,
+  "countries": [
+   [
+    "US",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    1
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    1
+   ]
+  ],
   "from": "2026-12-22 00:00",
-  "to": "2026-12-22 10:07"
+  "to": "2026-12-22 16:08"
  },
  "last_7_days": {
   "visits": 74,
@@ -81,7 +101,7 @@
     6
    ],
    [
-    "/guides/us-debt-and-bonds-explained/",
+    "/bitcoin-signal-today/",
     4
    ],
    [
@@ -89,7 +109,7 @@
     4
    ],
    [
-    "/bitcoin-signal-today/",
+    "/guides/us-debt-and-bonds-explained/",
     4
    ],
    [
@@ -129,8 +149,8 @@
   "to": "2026-12-22 00:00"
  },
  "last_30_days": {
-  "visits": 260,
-  "page_views": 380,
+  "visits": 310,
+  "page_views": 410,
   "countries": [
    [
     "US",
@@ -186,10 +206,14 @@
   "sources": [
    [
     "direct",
-    250
+    280
    ],
    [
     "bing.com",
+    20
+   ],
+   [
+    "lm.facebook.com",
     10
    ],
    [
