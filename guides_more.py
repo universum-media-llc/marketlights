@@ -336,4 +336,145 @@ MORE = [
 <p>Voir les prix et feux du jour sur la <a href="/fr/">page d'accueil de MarketLights</a> et <a href="/fr/guides/how-to-read-the-gold-price/">comment lire le prix de l'or</a>.</p>
 <p class="note">Éducation, pas conseil financier.</p>"""),
  },
+ {"slug": "oil-prices-explained",
+  "en": ("Oil Prices Explained: Brent, WTI and What Moves Them", "The difference between Brent and WTI, who decides supply, why oil swings so much, and how oil prices reach your wallet.",
+   """<p class="lead">Oil is the world's most traded commodity, and its price touches almost everything: fuel, transport, food and inflation. MarketLights shows two oil prices, Brent and WTI, each with its own light.</p>
+<h2 class="disp">Brent and WTI</h2>
+<ul><li><b>Brent</b> comes from the North Sea and is the main benchmark for oil traded around the world.</li>
+<li><b>WTI</b> (West Texas Intermediate) is the main US benchmark.</li></ul>
+<p>The two usually move together, with Brent often a few dollars higher. A widening gap can point to local problems, such as full storage tanks in the US or supply worries abroad.</p>
+<h2 class="disp">Who sets the supply</h2>
+<p>A large share of the world's oil comes from the OPEC+ group of producing countries, which agrees on production targets. When they cut output, prices tend to rise; when they pump more, prices tend to fall. The US has become the largest producer, and its shale output reacts to prices within months.</p>
+<h2 class="disp">What moves the price</h2>
+<ul><li><b>The world economy:</b> growth lifts demand, recessions cut it.</li>
+<li><b>Conflicts and shipping routes:</b> threats to key routes or producers can lift prices quickly.</li>
+<li><b>Stockpiles:</b> rising inventories usually weigh on prices.</li>
+<li><b>The US dollar:</b> oil is priced in dollars, so a stronger dollar often pushes it down.</li></ul>
+<h2 class="disp">Why it matters to you</h2>
+<p>Higher oil feeds into fuel and transport costs and then into inflation, which can keep interest rates higher. See <a href="/guides/dollar-rates-and-markets/">the dollar, rates and markets</a> and <a href="/guides/inflation-and-your-savings/">inflation and your savings</a>.</p>
+<p class="note">Education, not financial advice. Oil can move 5% or more in a day.</p>"""),
+  "es": ("El precio del petróleo explicado: Brent, WTI y qué los mueve", "La diferencia entre Brent y WTI, quién decide la oferta, por qué el petróleo oscila tanto y cómo llega su precio a tu bolsillo.",
+   """<p class="lead">El petróleo es la materia prima más negociada del mundo, y su precio toca casi todo: combustible, transporte, alimentos e inflación. MarketLights muestra dos precios del petróleo, Brent y WTI, cada uno con su propia luz.</p>
+<h2 class="disp">Brent y WTI</h2>
+<ul><li>El <b>Brent</b> viene del mar del Norte y es la principal referencia del petróleo que se negocia en el mundo.</li>
+<li>El <b>WTI</b> (West Texas Intermediate) es la principal referencia de EE. UU.</li></ul>
+<p>Los dos suelen moverse juntos, con el Brent a menudo unos dólares más caro. Si la diferencia se abre, puede señalar problemas locales, como depósitos llenos en EE. UU. o temores de suministro fuera.</p>
+<h2 class="disp">Quién decide la oferta</h2>
+<p>Una gran parte del petróleo mundial viene del grupo OPEP+ de países productores, que acuerda objetivos de producción. Cuando recortan, los precios tienden a subir; cuando bombean más, tienden a bajar. EE. UU. se ha convertido en el mayor productor, y su petróleo de esquisto reacciona a los precios en cuestión de meses.</p>
+<h2 class="disp">Qué mueve el precio</h2>
+<ul><li><b>La economía mundial:</b> el crecimiento sube la demanda; las recesiones la bajan.</li>
+<li><b>Conflictos y rutas marítimas:</b> las amenazas a rutas o productores clave pueden subir los precios rápido.</li>
+<li><b>Las reservas:</b> si los inventarios crecen, los precios suelen bajar.</li>
+<li><b>El dólar:</b> el petróleo se cotiza en dólares, así que un dólar más fuerte suele empujarlo a la baja.</li></ul>
+<h2 class="disp">Por qué te importa</h2>
+<p>Un petróleo más caro encarece el combustible y el transporte, y después la inflación, lo que puede mantener altos los tipos de interés. Ver <a href="/es/guides/dollar-rates-and-markets/">el dólar, los tipos y los mercados</a> y <a href="/es/guides/inflation-and-your-savings/">la inflación y tus ahorros</a>.</p>
+<p class="note">Educación, no asesoramiento financiero. El petróleo puede moverse un 5 % o más en un día.</p>"""),
+  "fr": ("Le prix du pétrole expliqué : Brent, WTI et ce qui les fait bouger", "La différence entre Brent et WTI, qui décide de l'offre, pourquoi le pétrole varie tant et comment son prix arrive jusqu'à votre portefeuille.",
+   """<p class="lead">Le pétrole est la matière première la plus échangée au monde, et son prix touche presque tout : carburant, transport, alimentation et inflation. MarketLights affiche deux prix du pétrole, le Brent et le WTI, chacun avec son propre feu.</p>
+<h2 class="disp">Brent et WTI</h2>
+<ul><li>Le <b>Brent</b> vient de la mer du Nord et sert de référence principale au pétrole échangé dans le monde.</li>
+<li>Le <b>WTI</b> (West Texas Intermediate) est la principale référence américaine.</li></ul>
+<p>Les deux évoluent en général ensemble, le Brent étant souvent quelques dollars plus cher. Un écart qui se creuse peut signaler des problèmes locaux, comme des stocks pleins aux États-Unis ou des craintes d'approvisionnement ailleurs.</p>
+<h2 class="disp">Qui décide de l'offre</h2>
+<p>Une grande part du pétrole mondial vient du groupe OPEP+ de pays producteurs, qui fixe des objectifs de production. Quand ils réduisent, les prix tendent à monter ; quand ils produisent plus, ils tendent à baisser. Les États-Unis sont devenus le premier producteur, et leur pétrole de schiste réagit aux prix en quelques mois.</p>
+<h2 class="disp">Ce qui fait bouger le prix</h2>
+<ul><li><b>L'économie mondiale :</b> la croissance augmente la demande, les récessions la réduisent.</li>
+<li><b>Conflits et routes maritimes :</b> les menaces sur des routes ou des producteurs clés peuvent faire monter les prix rapidement.</li>
+<li><b>Les stocks :</b> des stocks en hausse pèsent en général sur les prix.</li>
+<li><b>Le dollar :</b> le pétrole est coté en dollars, donc un dollar plus fort le pousse souvent à la baisse.</li></ul>
+<h2 class="disp">Pourquoi cela vous concerne</h2>
+<p>Un pétrole plus cher renchérit le carburant et le transport, puis l'inflation, ce qui peut maintenir les taux d'intérêt élevés. Voir <a href="/fr/guides/dollar-rates-and-markets/">le dollar, les taux et les marchés</a> et <a href="/fr/guides/inflation-and-your-savings/">l'inflation et votre épargne</a>.</p>
+<p class="note">Éducation, pas conseil financier. Le pétrole peut bouger de 5 % ou plus en une journée.</p>"""),
+ },
+ {"slug": "what-the-vix-tells-you",
+  "en": ("What the VIX Tells You: Wall Street's Fear Gauge", "What the VIX volatility index measures, what normal and high readings look like, how it behaved in past crises, and how to use it.",
+   """<p class="lead">The VIX is often called Wall Street's "fear gauge". It is calculated by Cboe from S&amp;P 500 option prices and shows how much movement investors expect over the next 30 days. MarketLights shows it in the stocks section.</p>
+<h2 class="disp">How to read the number</h2>
+<ul><li><b>Below about 15:</b> calm, sometimes complacent markets.</li>
+<li><b>About 15–20:</b> normal. Its long-run average is close to 20.</li>
+<li><b>Above about 30:</b> fear. Investors are paying a lot for protection.</li></ul>
+<h2 class="disp">What it did in past crises</h2>
+<p>The VIX closed around 80 at the height of the 2008 financial crisis and above 80 in March 2020, when Covid hit. Both spikes came close to the worst moments for stock prices, not at the start of the falls.</p>
+<h2 class="disp">How people use it</h2>
+<ul><li><b>Spikes:</b> a sudden jump shows panic. Like extreme fear in crypto, very high readings have often come near the end of sharp sell-offs.</li>
+<li><b>Very low readings:</b> long calm periods can leave investors unprepared for a shock.</li>
+<li><b>Direction:</b> a VIX falling back from a spike has usually gone with markets calming down.</li></ul>
+<h2 class="disp">Its limits</h2>
+<p>The VIX measures expected movement, not direction. It can stay high for weeks, and it says nothing about crypto or gold directly. Use it with the trend and the lights. See <a href="/guides/fear-and-greed-index/">the crypto fear &amp; greed index</a> and <a href="/guides/recession-signals-explained/">recession signals explained</a>.</p>
+<p class="note">Education, not financial advice.</p>"""),
+  "es": ("Qué te dice el VIX: el medidor de miedo de Wall Street", "Qué mide el índice de volatilidad VIX, qué lecturas son normales o altas, cómo se comportó en crisis pasadas y cómo usarlo.",
+   """<p class="lead">Al VIX se le suele llamar el «medidor de miedo» de Wall Street. Lo calcula Cboe a partir de los precios de las opciones del S&amp;P 500 y muestra cuánto movimiento esperan los inversores en los próximos 30 días. MarketLights lo muestra en la sección de acciones.</p>
+<h2 class="disp">Cómo leer el número</h2>
+<ul><li><b>Por debajo de unos 15:</b> mercados tranquilos, a veces confiados de más.</li>
+<li><b>Entre unos 15 y 20:</b> normal. Su media de largo plazo está cerca de 20.</li>
+<li><b>Por encima de unos 30:</b> miedo. Los inversores pagan mucho por protegerse.</li></ul>
+<h2 class="disp">Qué hizo en crisis pasadas</h2>
+<p>El VIX cerró en torno a 80 en lo peor de la crisis financiera de 2008 y por encima de 80 en marzo de 2020, con la llegada del Covid. Los dos picos llegaron cerca de los peores momentos para las bolsas, no al inicio de las caídas.</p>
+<h2 class="disp">Cómo se usa</h2>
+<ul><li><b>Picos:</b> un salto repentino muestra pánico. Como el miedo extremo en cripto, las lecturas muy altas a menudo llegaron cerca del final de las caídas bruscas.</li>
+<li><b>Lecturas muy bajas:</b> las calmas largas pueden dejar a los inversores desprevenidos ante un golpe.</li>
+<li><b>Dirección:</b> un VIX que baja tras un pico suele ir de la mano de mercados más tranquilos.</li></ul>
+<h2 class="disp">Sus límites</h2>
+<p>El VIX mide el movimiento esperado, no la dirección. Puede seguir alto durante semanas y no dice nada directo sobre cripto u oro. Úsalo junto a la tendencia y las luces. Ver <a href="/es/guides/fear-and-greed-index/">el índice de miedo y codicia cripto</a> y <a href="/es/guides/recession-signals-explained/">las señales de recesión explicadas</a>.</p>
+<p class="note">Educación, no asesoramiento financiero.</p>"""),
+  "fr": ("Ce que vous dit le VIX : l'indicateur de peur de Wall Street", "Ce que mesure l'indice de volatilité VIX, à quoi ressemblent des valeurs normales ou élevées, son comportement lors des crises passées et comment l'utiliser.",
+   """<p class="lead">On appelle souvent le VIX « l'indicateur de peur » de Wall Street. Il est calculé par Cboe à partir des prix des options sur le S&amp;P 500 et montre l'ampleur des mouvements attendus par les investisseurs sur les 30 prochains jours. MarketLights l'affiche dans la section actions.</p>
+<h2 class="disp">Comment lire le chiffre</h2>
+<ul><li><b>Sous environ 15 :</b> marchés calmes, parfois trop sereins.</li>
+<li><b>Environ 15 à 20 :</b> normal. Sa moyenne de long terme est proche de 20.</li>
+<li><b>Au-dessus d'environ 30 :</b> peur. Les investisseurs paient cher pour se protéger.</li></ul>
+<h2 class="disp">Son comportement lors des crises passées</h2>
+<p>Le VIX a clôturé autour de 80 au pire de la crise financière de 2008 et au-dessus de 80 en mars 2020, à l'arrivée du Covid. Ces deux pics sont arrivés près des pires moments pour les actions, pas au début des baisses.</p>
+<h2 class="disp">Comment l'utiliser</h2>
+<ul><li><b>Les pics :</b> un bond soudain traduit la panique. Comme la peur extrême en crypto, les valeurs très élevées sont souvent arrivées vers la fin des fortes baisses.</li>
+<li><b>Les valeurs très basses :</b> de longues périodes de calme peuvent laisser les investisseurs mal préparés à un choc.</li>
+<li><b>La direction :</b> un VIX qui redescend après un pic a en général accompagné un retour au calme.</li></ul>
+<h2 class="disp">Ses limites</h2>
+<p>Le VIX mesure l'ampleur attendue des mouvements, pas leur direction. Il peut rester élevé pendant des semaines et ne dit rien de direct sur la crypto ou l'or. Utilisez-le avec la tendance et les feux. Voir <a href="/fr/guides/fear-and-greed-index/">l'indice peur et cupidité crypto</a> et <a href="/fr/guides/recession-signals-explained/">les signaux de récession expliqués</a>.</p>
+<p class="note">Éducation, pas conseil financier.</p>"""),
+ },
+ {"slug": "inflation-and-your-savings",
+  "en": ("Inflation and Your Savings: The Hidden Tax on Cash", "How inflation quietly shrinks money in the bank, what real returns are, and the ways people try to protect their savings.",
+   """<p class="lead">Inflation means prices rise over time, so the same money buys less. It works slowly and quietly, which is why it is often called a hidden tax on savings. MarketLights tracks US inflation (CPI) in the dollar and rates section.</p>
+<h2 class="disp">What it does to cash</h2>
+<p>At 3% inflation a year, $10,000 left in cash for 10 years buys only about what $7,400 buys today: roughly a quarter of its value is gone. At 2%, about 18% is lost. Nothing on your bank statement changes; only what the money can buy.</p>
+<h2 class="disp">Real returns</h2>
+<p>What matters is your return <b>after</b> inflation, called the real return. If your savings account pays 2% and inflation is 3%, your real return is about minus 1%: you are getting poorer slowly. This is also why gold watchers follow <b>real interest rates</b>: gold tends to do better when real rates are low or falling. See <a href="/guides/what-moves-the-gold-price/">what moves the gold price</a>.</p>
+<h2 class="disp">How people try to protect themselves</h2>
+<ul><li><b>Assets that have kept pace over the long run</b>, such as broad stock markets and property, with their own risks.</li>
+<li><b>Gold</b>, which has held its value over long periods, though it can fall for years.</li>
+<li><b>Inflation-linked bonds</b>, whose payments rise with official inflation.</li>
+<li><b>Spreading savings</b> across several of these, instead of keeping everything in cash.</li></ul>
+<h2 class="disp">Cash still has a job</h2>
+<p>Keeping some cash for emergencies is sensible; it is there when you need it. The point is not to hold all your long-term savings in cash. See <a href="/guides/dollar-rates-and-markets/">the dollar, rates and markets</a>.</p>
+<p class="note">Education, not financial advice. Every investment can lose value.</p>"""),
+  "es": ("La inflación y tus ahorros: el impuesto oculto sobre el efectivo", "Cómo la inflación encoge en silencio el dinero del banco, qué es la rentabilidad real y cómo intenta la gente proteger sus ahorros.",
+   """<p class="lead">Inflación significa que los precios suben con el tiempo, así que el mismo dinero compra menos. Actúa despacio y en silencio, por eso se la llama a menudo un impuesto oculto sobre el ahorro. MarketLights sigue la inflación de EE. UU. (IPC) en la sección del dólar y los tipos.</p>
+<h2 class="disp">Qué le hace al efectivo</h2>
+<p>Con una inflación del 3 % al año, 10.000 $ guardados en efectivo durante 10 años compran solo lo que hoy compran unos 7.400 $: se ha perdido más o menos una cuarta parte de su valor. Al 2 %, se pierde alrededor de un 18 %. Nada cambia en tu extracto bancario; solo lo que el dinero puede comprar.</p>
+<h2 class="disp">Rentabilidad real</h2>
+<p>Lo que importa es tu rentabilidad <b>después</b> de la inflación, la rentabilidad real. Si tu cuenta de ahorro paga un 2 % y la inflación es del 3 %, tu rentabilidad real es de alrededor de menos 1 %: te vas empobreciendo poco a poco. Por eso quienes siguen el oro miran los <b>tipos de interés reales</b>: el oro suele ir mejor cuando los tipos reales son bajos o bajan. Ver <a href="/es/guides/what-moves-the-gold-price/">qué mueve el precio del oro</a>.</p>
+<h2 class="disp">Cómo intenta protegerse la gente</h2>
+<ul><li><b>Activos que han seguido el ritmo a largo plazo</b>, como las bolsas amplias y los inmuebles, con sus propios riesgos.</li>
+<li><b>El oro</b>, que ha conservado su valor en periodos largos, aunque puede caer durante años.</li>
+<li><b>Bonos ligados a la inflación</b>, cuyos pagos suben con la inflación oficial.</li>
+<li><b>Repartir los ahorros</b> entre varias de estas opciones, en lugar de tenerlo todo en efectivo.</li></ul>
+<h2 class="disp">El efectivo sigue teniendo su función</h2>
+<p>Tener algo de efectivo para emergencias es sensato; está ahí cuando lo necesitas. La idea es no tener todo el ahorro de largo plazo en efectivo. Ver <a href="/es/guides/dollar-rates-and-markets/">el dólar, los tipos y los mercados</a>.</p>
+<p class="note">Educación, no asesoramiento financiero. Toda inversión puede perder valor.</p>"""),
+  "fr": ("L'inflation et votre épargne : l'impôt caché sur le cash", "Comment l'inflation réduit en silence l'argent placé à la banque, ce qu'est le rendement réel et comment les gens tentent de protéger leur épargne.",
+   """<p class="lead">L'inflation, c'est la hausse des prix dans le temps : le même argent achète moins. Elle agit lentement et en silence, d'où son surnom d'impôt caché sur l'épargne. MarketLights suit l'inflation américaine (IPC) dans la section dollar et taux.</p>
+<h2 class="disp">Ce qu'elle fait au cash</h2>
+<p>Avec 3 % d'inflation par an, 10 000 $ laissés en liquide pendant 10 ans n'achètent plus que ce qu'environ 7 400 $ achètent aujourd'hui : environ un quart de leur valeur a disparu. À 2 %, la perte est d'environ 18 %. Rien ne change sur votre relevé bancaire ; seulement ce que l'argent permet d'acheter.</p>
+<h2 class="disp">Le rendement réel</h2>
+<p>Ce qui compte, c'est votre rendement <b>après</b> inflation, le rendement réel. Si votre livret rapporte 2 % et que l'inflation est de 3 %, votre rendement réel est d'environ moins 1 % : vous vous appauvrissez lentement. C'est aussi pourquoi ceux qui suivent l'or regardent les <b>taux d'intérêt réels</b> : l'or tend à mieux se porter quand les taux réels sont bas ou en baisse. Voir <a href="/fr/guides/what-moves-the-gold-price/">ce qui fait bouger le prix de l'or</a>.</p>
+<h2 class="disp">Comment les gens tentent de se protéger</h2>
+<ul><li><b>Des actifs qui ont suivi le rythme sur le long terme</b>, comme les grands marchés d'actions et l'immobilier, avec leurs propres risques.</li>
+<li><b>L'or</b>, qui a conservé sa valeur sur de longues périodes, même s'il peut baisser pendant des années.</li>
+<li><b>Les obligations indexées sur l'inflation</b>, dont les paiements suivent l'inflation officielle.</li>
+<li><b>Répartir son épargne</b> entre plusieurs de ces options plutôt que de tout garder en liquide.</li></ul>
+<h2 class="disp">Le cash garde un rôle</h2>
+<p>Garder un peu de liquide pour les urgences est sensé ; il est là quand on en a besoin. L'idée est de ne pas garder toute son épargne de long terme en liquide. Voir <a href="/fr/guides/dollar-rates-and-markets/">le dollar, les taux et les marchés</a>.</p>
+<p class="note">Éducation, pas conseil financier. Tout placement peut perdre de la valeur.</p>"""),
+ },
 ]
