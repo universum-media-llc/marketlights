@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-22 21:03",
+ "updated_bangkok": "2026-12-22 21:11",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 1,
@@ -60,7 +60,7 @@
    ]
   ],
   "from": "2026-12-22 00:00",
-  "to": "2026-12-22 21:03"
+  "to": "2026-12-22 21:11"
  },
  "last_7_days": {
   "visits": 74,
@@ -101,7 +101,7 @@
     6
    ],
    [
-    "/bitcoin-signal-today/",
+    "/guides/us-debt-and-bonds-explained/",
     4
    ],
    [
@@ -109,7 +109,7 @@
     4
    ],
    [
-    "/guides/us-debt-and-bonds-explained/",
+    "/bitcoin-signal-today/",
     4
    ],
    [
@@ -206,14 +206,10 @@
   "sources": [
    [
     "direct",
-    280
+    250
    ],
    [
     "bing.com",
-    20
-   ],
-   [
-    "lm.facebook.com",
     10
    ],
    [
