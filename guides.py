@@ -180,6 +180,8 @@ def _pref(lang):
 
 from guides_extra import EXTRA as _EXTRA
 GUIDES += _EXTRA
+from guides_more import MORE as _MORE
+GUIDES += _MORE
 
 
 REL_T = {"en": "Live data for this guide", "es": "Datos en vivo de esta guía", "fr": "Données en direct pour ce guide"}
