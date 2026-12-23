@@ -279,15 +279,15 @@ def notes(lang, c):
     ds = c["dollar_strong"]
     if lang == "en":
         n["crypto"] = (f"Crypto mood is {fw.lower()} ({c['fng']}), Bitcoin's RSI is {c['btc_rsi']:.0f} ({rw}) and it trades {pct(c['btc_from_ath'])}% below its record. "
-                       + (f"It is still {c['btc_vs_rp']*100:.0f}% above its average-cost line of ${c['btc_rp']:,.0f}. " if c.get("btc_rp") else "")
+                       + ((f"It is still {c['btc_vs_rp']*100:.0f}% above its average-cost line of ${c['btc_rp']:,.0f}. " if c['btc_vs_rp'] >= 0 else f"It is {abs(c['btc_vs_rp'])*100:.0f}% below its average-cost line of ${c['btc_rp']:,.0f}. ") if c.get("btc_rp") else "")
                        + ("The US dollar is strong, a headwind for crypto and gold." if ds else "The US dollar is weak, a tailwind for crypto and gold."))
     elif lang == "es":
         n["crypto"] = (f"El ánimo cripto es de {fw.lower()} ({c['fng']}), el RSI de Bitcoin es {c['btc_rsi']:.0f} ({rw}) y cotiza un {pct(c['btc_from_ath'])}% por debajo de su récord. "
-                       + (f"Aún está un {c['btc_vs_rp']*100:.0f}% por encima de su línea de coste medio de ${c['btc_rp']:,.0f}. " if c.get("btc_rp") else "")
+                       + ((f"Aún está un {c['btc_vs_rp']*100:.0f}% por encima de su línea de coste medio de ${c['btc_rp']:,.0f}. " if c['btc_vs_rp'] >= 0 else f"Está un {abs(c['btc_vs_rp'])*100:.0f}% por debajo de su línea de coste medio de ${c['btc_rp']:,.0f}. ") if c.get("btc_rp") else "")
                        + ("El dólar está fuerte, viento en contra para cripto y oro." if ds else "El dólar está débil, viento a favor para cripto y oro."))
     else:
         n["crypto"] = (f"L'humeur crypto est à la {fw.lower()} ({c['fng']}), le RSI du Bitcoin est à {c['btc_rsi']:.0f} ({rw}) et il cote {pct(c['btc_from_ath'])} % sous son record. "
-                       + (f"Il reste {c['btc_vs_rp']*100:.0f} % au-dessus de sa ligne de coût moyen de ${c['btc_rp']:,.0f}. " if c.get("btc_rp") else "")
+                       + ((f"Il reste {c['btc_vs_rp']*100:.0f} % au-dessus de sa ligne de coût moyen de ${c['btc_rp']:,.0f}. " if c['btc_vs_rp'] >= 0 else f"Il est {abs(c['btc_vs_rp'])*100:.0f} % en dessous de sa ligne de coût moyen de ${c['btc_rp']:,.0f}. ") if c.get("btc_rp") else "")
                        + ("Le dollar est fort, un vent contraire pour la crypto et l'or." if ds else "Le dollar est faible, un vent porteur pour la crypto et l'or."))
     if c.get("sp_from_ath") is not None:
         vx = c.get("vix")
