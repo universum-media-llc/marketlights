@@ -477,6 +477,101 @@ MORE = [
 <p>Garder un peu de liquide pour les urgences est sensé ; il est là quand on en a besoin. L'idée est de ne pas garder toute son épargne de long terme en liquide. Voir <a href="/fr/guides/dollar-rates-and-markets/">le dollar, les taux et les marchés</a>.</p>
 <p class="note">Éducation, pas conseil financier. Tout placement peut perdre de la valeur.</p>"""),
  },
+ {"slug": "ethereum-explained",
+  "en": ("Ethereum Explained: What Ether Is and Why Its Price Moves", "What Ethereum and ether are, how fees, staking and the supply work, how ether differs from Bitcoin, and what to watch on its MarketLights card.",
+   """<p class="lead">Ethereum is the second-largest crypto network after Bitcoin. Bitcoin was built to be digital money; Ethereum was built to be a shared computer that anyone can use and nobody owns. Its coin, <b>ether</b> (ETH), pays for everything that happens on it. MarketLights gives Ethereum its own daily light next to Bitcoin, Solana and gold.</p>
+<h2 class="disp">Ethereum and ether: two names, two things</h2>
+<p><b>Ethereum</b> is the network: thousands of computers around the world that keep the same record of who owns what and run small programs called <b>smart contracts</b>. A smart contract is code that does exactly what it says once its conditions are met, for example "pay this person when that payment arrives". Exchanges, lending apps, stablecoins and digital collectibles are built from them.</p>
+<p><b>Ether</b> is the coin. Every action on the network, from a simple transfer to a complex trade, needs a fee paid in ether. When people say "Ethereum is up 5%", they mean the price of ether.</p>
+<p>The network went live on 30 July 2015. It was proposed by the programmer Vitalik Buterin, who was 19 when he described the idea.</p>
+<h2 class="disp">Fees: what "gas" means</h2>
+<p>Work on Ethereum is measured in <b>gas</b>. A simple transfer of ether uses 21,000 gas. The price of each unit of gas is quoted in <b>gwei</b>, a billionth of one ether, and it rises when the network is busy and falls when it is quiet, like a taxi fare at rush hour.</p>
+<p>Since August 2021, part of every fee (the "base fee") is <b>burned</b>: destroyed for good. That ties the coin's supply to how much the network is used.</p>
+<h2 class="disp">Staking: how the network stays honest</h2>
+<p>On 15 September 2022, Ethereum switched from mining to <b>proof of stake</b>, an upgrade called the Merge. Instead of machines racing to solve puzzles, holders lock up ether as a deposit and in return check and add new blocks. A full validator deposits 32 ETH. Honest validators earn a small reward in new ether; ones that cheat can lose part of their deposit. The Ethereum Foundation estimates the switch cut the network's energy use by about 99.95%.</p>
+<h2 class="disp">Supply: no fixed cap</h2>
+<p>Bitcoin will never have more than 21 million coins. Ether has <b>no fixed limit</b>: new coins go to validators, while burned fees take coins away. When the network is very busy, more can be burned than created and the supply shrinks; when it is quiet, it grows slowly. About 120 million ether exist today.</p>
+<h2 class="disp">A worked example with numbers</h2>
+<p><b>The fee.</b> Say the gas price is 10 gwei and ether costs $1,800. A simple transfer uses 21,000 gas, so the fee is 21,000 × 10 = 210,000 gwei, which is 0.00021 ETH. At $1,800 that is about <b>$0.38</b>. If the network gets crowded and the gas price jumps to 100 gwei, the same transfer costs about <b>$3.78</b>.</p>
+<p><b>The swings.</b> Ether reached its record of about $4,950 on 24 August 2025. Imagine someone bought 2 ETH near that top for $9,900. At $1,800 those coins are worth $3,600, a fall of about 64%. To get back to $9,900, the price must rise to $4,950 again: a gain of 175%. That is the hard maths of big falls: a 64% drop needs almost a tripling to recover.</p>
+<p><b>The reward.</b> If staking pays roughly 3% a year, a 32 ETH deposit earns about 0.96 ETH in a year. That reward is in ether, so in dollars it still rises and falls with the price.</p>
+<h2 class="disp">What moves the price of ether</h2>
+<ul><li><b>Bitcoin.</b> Ether usually moves in the same direction as Bitcoin, often by more in both directions. See <a href="/guides/bitcoin-cycles-explained/">Bitcoin cycles explained</a>.</li>
+<li><b>Network use.</b> Busy periods mean higher fees, more coins burned and more demand for ether.</li>
+<li><b>Interest rates and the dollar.</b> Like other risky assets, ether tends to struggle when rates rise and the dollar is strong. See <a href="/guides/dollar-rates-and-markets/">the dollar, rates and markets</a>.</li>
+<li><b>Big buyers.</b> Since July 2024, US funds that hold ether directly (spot ETFs) let ordinary brokerage accounts buy it, so their inflows and outflows matter.</li>
+<li><b>Competition.</b> Faster, cheaper networks such as Solana compete for the same users and apps.</li></ul>
+<h2 class="disp">The risks in plain words</h2>
+<p>Ether has fallen by more than 75% twice, in 2018 and in 2022, and nothing guarantees it will recover from the next fall. Bugs in smart contracts have caused large losses. Rules for crypto are still changing in many countries. Anyone holding ether should only use money they can afford to see fall by half or more.</p>
+<h2 class="disp">What to watch on MarketLights</h2>
+<ul><li>The <a href="/">Ethereum card</a>: its light (green, amber or red), the price against its 50-day and 200-day averages, and how far it sits from its long-run average cost.</li>
+<li>The Bitcoin card next to it: when both turn red together, the whole crypto market is usually under pressure.</li>
+<li>The crypto <a href="/guides/fear-and-greed-index/">fear &amp; greed</a> mood and the US dollar panel, which feed into the light.</li>
+<li>How past lights worked out, on the <a href="/track-record/">track record</a> page.</li></ul>
+<p class="note">Educational only, not financial advice. Every investment can lose value.</p>"""),
+  "es": ("Ethereum explicado: qué es el ether y por qué se mueve su precio", "Qué son Ethereum y el ether, cómo funcionan las comisiones, el staking y la oferta, en qué se diferencia del Bitcoin y qué mirar en su tarjeta de MarketLights.",
+   """<p class="lead">Ethereum es la segunda red cripto más grande después de Bitcoin. Bitcoin se creó para ser dinero digital; Ethereum se creó para ser un ordenador compartido que cualquiera puede usar y que nadie posee. Su moneda, el <b>ether</b> (ETH), paga todo lo que ocurre en la red. MarketLights da a Ethereum su propia luz diaria junto a Bitcoin, Solana y el oro.</p>
+<h2 class="disp">Ethereum y ether: dos nombres, dos cosas</h2>
+<p><b>Ethereum</b> es la red: miles de ordenadores en todo el mundo que guardan el mismo registro de quién posee qué y ejecutan pequeños programas llamados <b>contratos inteligentes</b>. Un contrato inteligente es código que hace exactamente lo que dice cuando se cumplen sus condiciones, por ejemplo «paga a esta persona cuando llegue ese pago». Con ellos se construyen plataformas de intercambio, aplicaciones de préstamo, stablecoins y coleccionables digitales.</p>
+<p>El <b>ether</b> es la moneda. Cada acción en la red, desde una simple transferencia hasta una operación compleja, necesita una comisión pagada en ether. Cuando se dice «Ethereum sube un 5 %», se habla del precio del ether.</p>
+<p>La red se puso en marcha el 30 de julio de 2015. La propuso el programador Vitalik Buterin, que tenía 19 años cuando describió la idea.</p>
+<h2 class="disp">Comisiones: qué significa «gas»</h2>
+<p>El trabajo en Ethereum se mide en <b>gas</b>. Una transferencia simple de ether usa 21.000 unidades de gas. El precio de cada unidad se expresa en <b>gwei</b>, una milmillonésima parte de un ether, y sube cuando la red está ocupada y baja cuando está tranquila, como la tarifa de un taxi en hora punta.</p>
+<p>Desde agosto de 2021, una parte de cada comisión (la «comisión base») se <b>quema</b>: se destruye para siempre. Eso une la oferta de la moneda al uso que se hace de la red.</p>
+<h2 class="disp">Staking: cómo se mantiene honesta la red</h2>
+<p>El 15 de septiembre de 2022, Ethereum pasó de la minería a la <b>prueba de participación</b> (proof of stake), una actualización llamada the Merge («la Fusión»). En lugar de máquinas compitiendo por resolver acertijos, los poseedores bloquean ether como depósito y, a cambio, comprueban y añaden los nuevos bloques. Un validador completo deposita 32 ETH. Los validadores honestos ganan una pequeña recompensa en ether nuevo; los que hacen trampa pueden perder parte de su depósito. La Fundación Ethereum calcula que el cambio redujo el consumo de energía de la red en un 99,95 % aproximadamente.</p>
+<h2 class="disp">Oferta: sin límite fijo</h2>
+<p>Nunca habrá más de 21 millones de bitcoins. El ether <b>no tiene un límite fijo</b>: se crean monedas nuevas para los validadores, mientras que las comisiones quemadas retiran monedas. Cuando la red está muy ocupada, se puede quemar más de lo que se crea y la oferta se reduce; cuando está tranquila, crece despacio. Hoy existen unos 120 millones de ether.</p>
+<h2 class="disp">Un ejemplo práctico con cifras</h2>
+<p><b>La comisión.</b> Supongamos que el gas cuesta 10 gwei y el ether vale 1.800 $. Una transferencia simple usa 21.000 de gas, así que la comisión es 21.000 × 10 = 210.000 gwei, es decir, 0,00021 ETH. A 1.800 $ son unos <b>0,38 $</b>. Si la red se satura y el precio del gas salta a 100 gwei, la misma transferencia cuesta unos <b>3,78 $</b>.</p>
+<p><b>Las oscilaciones.</b> El ether alcanzó su récord de unos 4.950 $ el 24 de agosto de 2025. Imagina que alguien compró 2 ETH cerca de ese máximo por 9.900 $. A 1.800 $, esas monedas valen 3.600 $, una caída de alrededor del 64 %. Para volver a 9.900 $, el precio debe subir de nuevo a 4.950 $: una subida del 175 %. Esa es la dura matemática de las grandes caídas: una bajada del 64 % necesita casi triplicarse para recuperarse.</p>
+<p><b>La recompensa.</b> Si el staking paga más o menos un 3 % al año, un depósito de 32 ETH gana unos 0,96 ETH en un año. Esa recompensa es en ether, así que en dólares sigue subiendo y bajando con el precio.</p>
+<h2 class="disp">Qué mueve el precio del ether</h2>
+<ul><li><b>Bitcoin.</b> El ether suele moverse en la misma dirección que el Bitcoin, a menudo con más fuerza en ambos sentidos. Ver <a href="/es/guides/bitcoin-cycles-explained/">los ciclos de Bitcoin explicados</a>.</li>
+<li><b>El uso de la red.</b> Los periodos de mucha actividad traen comisiones más altas, más monedas quemadas y más demanda de ether.</li>
+<li><b>Los tipos de interés y el dólar.</b> Como otros activos de riesgo, el ether suele sufrir cuando suben los tipos y el dólar está fuerte. Ver <a href="/es/guides/dollar-rates-and-markets/">el dólar, los tipos y los mercados</a>.</li>
+<li><b>Los grandes compradores.</b> Desde julio de 2024, los fondos de EE. UU. que tienen ether directamente (ETF al contado) permiten comprarlo desde una cuenta de bolsa normal, así que sus entradas y salidas de dinero cuentan.</li>
+<li><b>La competencia.</b> Redes más rápidas y baratas, como Solana, compiten por los mismos usuarios y aplicaciones.</li></ul>
+<h2 class="disp">Los riesgos, en palabras sencillas</h2>
+<p>El ether ha caído más de un 75 % dos veces, en 2018 y en 2022, y nada garantiza que se recupere de la próxima caída. Los fallos en contratos inteligentes han causado grandes pérdidas. Las normas sobre cripto siguen cambiando en muchos países. Quien tenga ether solo debería usar dinero que pueda permitirse ver caer a la mitad o más.</p>
+<h2 class="disp">Qué mirar en MarketLights</h2>
+<ul><li>La <a href="/es/">tarjeta de Ethereum</a>: su luz (verde, ámbar o roja), el precio frente a sus medias de 50 y 200 días y lo lejos que está de su coste medio a largo plazo.</li>
+<li>La tarjeta de Bitcoin a su lado: cuando las dos se ponen en rojo a la vez, todo el mercado cripto suele estar bajo presión.</li>
+<li>El ánimo cripto de <a href="/es/guides/fear-and-greed-index/">miedo y codicia</a> y el panel del dólar de EE. UU., que entran en el cálculo de la luz.</li>
+<li>Cómo salieron las luces pasadas, en la página de <a href="/es/track-record/">historial</a>.</li></ul>
+<p class="note">Solo educativo, no es asesoramiento financiero. Toda inversión puede perder valor.</p>"""),
+  "fr": ("Ethereum expliqué : ce qu'est l'ether et pourquoi son prix bouge", "Ce que sont Ethereum et l'ether, comment fonctionnent les frais, le staking et l'offre, ce qui le distingue du Bitcoin et quoi regarder sur sa carte MarketLights.",
+   """<p class="lead">Ethereum est le deuxième réseau crypto après Bitcoin. Bitcoin a été conçu comme une monnaie numérique ; Ethereum a été conçu comme un ordinateur partagé que tout le monde peut utiliser et que personne ne possède. Sa monnaie, l'<b>ether</b> (ETH), paie tout ce qui se passe sur le réseau. MarketLights donne à Ethereum son propre feu quotidien, à côté de Bitcoin, Solana et l'or.</p>
+<h2 class="disp">Ethereum et ether : deux noms, deux choses</h2>
+<p><b>Ethereum</b>, c'est le réseau : des milliers d'ordinateurs dans le monde qui tiennent le même registre de qui possède quoi et font tourner de petits programmes appelés <b>contrats intelligents</b>. Un contrat intelligent est un code qui fait exactement ce qu'il annonce dès que ses conditions sont remplies, par exemple « payer cette personne quand ce paiement arrive ». On s'en sert pour bâtir des plateformes d'échange, des applications de prêt, des stablecoins et des objets de collection numériques.</p>
+<p>L'<b>ether</b>, c'est la monnaie. Chaque action sur le réseau, d'un simple transfert à une opération complexe, demande des frais payés en ether. Quand on dit « Ethereum prend 5 % », on parle du prix de l'ether.</p>
+<p>Le réseau a démarré le 30 juillet 2015. Il a été proposé par le programmeur Vitalik Buterin, qui avait 19 ans lorsqu'il a décrit l'idée.</p>
+<h2 class="disp">Les frais : ce que veut dire « gas »</h2>
+<p>Le travail sur Ethereum se mesure en <b>gas</b>. Un simple transfert d'ether consomme 21 000 unités de gas. Le prix de chaque unité s'exprime en <b>gwei</b>, un milliardième d'ether ; il monte quand le réseau est chargé et baisse quand il est calme, comme le prix d'un taxi aux heures de pointe.</p>
+<p>Depuis août 2021, une partie de chaque frais (les « frais de base ») est <b>brûlée</b> : détruite définitivement. Cela relie l'offre de la monnaie à l'usage du réseau.</p>
+<h2 class="disp">Le staking : comment le réseau reste honnête</h2>
+<p>Le 15 septembre 2022, Ethereum est passé du minage à la <b>preuve d'enjeu</b> (proof of stake), une mise à jour appelée the Merge (« la Fusion »). Au lieu de machines qui rivalisent pour résoudre des énigmes, des détenteurs bloquent de l'ether en dépôt et, en échange, vérifient et ajoutent les nouveaux blocs. Un validateur complet dépose 32 ETH. Les validateurs honnêtes reçoivent une petite récompense en ether nouveau ; ceux qui trichent peuvent perdre une partie de leur dépôt. La Fondation Ethereum estime que ce changement a réduit la consommation d'énergie du réseau d'environ 99,95 %.</p>
+<h2 class="disp">L'offre : pas de plafond fixe</h2>
+<p>Il n'y aura jamais plus de 21 millions de bitcoins. L'ether, lui, <b>n'a pas de limite fixe</b> : de nouvelles pièces vont aux validateurs, tandis que les frais brûlés en retirent. Quand le réseau est très chargé, il peut être brûlé plus d'ether qu'il n'en est créé et l'offre diminue ; quand il est calme, elle augmente lentement. Il existe aujourd'hui environ 120 millions d'ether.</p>
+<h2 class="disp">Un exemple chiffré</h2>
+<p><b>Les frais.</b> Supposons que le gas coûte 10 gwei et que l'ether vaut 1 800 $. Un simple transfert consomme 21 000 de gas, donc les frais sont de 21 000 × 10 = 210 000 gwei, soit 0,00021 ETH. À 1 800 $, cela fait environ <b>0,38 $</b>. Si le réseau sature et que le prix du gas bondit à 100 gwei, le même transfert coûte environ <b>3,78 $</b>.</p>
+<p><b>Les variations.</b> L'ether a atteint son record d'environ 4 950 $ le 24 août 2025. Imaginons qu'une personne ait acheté 2 ETH près de ce sommet pour 9 900 $. À 1 800 $, ces pièces valent 3 600 $, soit une baisse d'environ 64 %. Pour revenir à 9 900 $, le prix doit remonter à 4 950 $ : une hausse de 175 %. C'est la dure arithmétique des fortes baisses : après une chute de 64 %, il faut presque tripler pour se refaire.</p>
+<p><b>La récompense.</b> Si le staking rapporte environ 3 % par an, un dépôt de 32 ETH rapporte près de 0,96 ETH en un an. Cette récompense est en ether, donc en dollars elle continue de monter et de baisser avec le prix.</p>
+<h2 class="disp">Ce qui fait bouger le prix de l'ether</h2>
+<ul><li><b>Le Bitcoin.</b> L'ether va en général dans le même sens que le Bitcoin, souvent plus fort dans les deux sens. Voir <a href="/fr/guides/bitcoin-cycles-explained/">les cycles du Bitcoin expliqués</a>.</li>
+<li><b>L'usage du réseau.</b> Les périodes chargées signifient des frais plus élevés, plus d'ether brûlé et plus de demande pour l'ether.</li>
+<li><b>Les taux d'intérêt et le dollar.</b> Comme d'autres actifs risqués, l'ether a tendance à souffrir quand les taux montent et que le dollar est fort. Voir <a href="/fr/guides/dollar-rates-and-markets/">le dollar, les taux et les marchés</a>.</li>
+<li><b>Les gros acheteurs.</b> Depuis juillet 2024, des fonds américains qui détiennent directement de l'ether (ETF au comptant) permettent d'en acheter depuis un compte-titres ordinaire, si bien que leurs entrées et sorties d'argent comptent.</li>
+<li><b>La concurrence.</b> Des réseaux plus rapides et moins chers, comme Solana, se disputent les mêmes utilisateurs et applications.</li></ul>
+<h2 class="disp">Les risques, simplement</h2>
+<p>L'ether a perdu plus de 75 % à deux reprises, en 2018 et en 2022, et rien ne garantit qu'il se remettra de la prochaine chute. Des failles dans des contrats intelligents ont causé de lourdes pertes. Les règles sur les cryptos évoluent encore dans de nombreux pays. Qui détient de l'ether ne devrait y mettre que de l'argent qu'il peut se permettre de voir fondre de moitié ou plus.</p>
+<h2 class="disp">Quoi regarder sur MarketLights</h2>
+<ul><li>La <a href="/fr/">carte Ethereum</a> : son feu (vert, orange ou rouge), le prix par rapport à ses moyennes sur 50 et 200 jours, et son écart avec son coût moyen de long terme.</li>
+<li>La carte Bitcoin juste à côté : quand les deux passent au rouge ensemble, tout le marché crypto est en général sous pression.</li>
+<li>L'humeur crypto <a href="/fr/guides/fear-and-greed-index/">peur et cupidité</a> et le panneau du dollar américain, qui entrent dans le calcul du feu.</li>
+<li>Comment les feux passés se sont comportés, sur la page <a href="/fr/track-record/">historique</a>.</li></ul>
+<p class="note">À but éducatif uniquement, pas un conseil financier. Tout placement peut perdre de la valeur.</p>"""),
+ },
 ]
 
 

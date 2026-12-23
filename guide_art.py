@@ -18,6 +18,7 @@ ART = {
  "us-debt-and-bonds-explained": ("photo-1520525003249-2b9cdda513bc", "The United States Capitol building in Washington"),
  "recession-signals-explained": ("photo-1498811008858-d95a730b2ffc", "A Sorry we're closed sign on a shop door"),
  "what-moves-the-gold-price": ("photo-1624365168785-c65be9114821", "Gold coins and gold bars"),
+ "ethereum-explained": ("photo-1626162987518-4fee900a9323", "Silver Ether coins on a dark surface"),
 }
 
 def art(slug):
