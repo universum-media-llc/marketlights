@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-23 16:10",
+ "updated_bangkok": "2026-12-23 23:04",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 1,
@@ -33,34 +33,38 @@
   "to": "2026-12-23 00:00"
  },
  "today_so_far": {
-  "visits": 12,
-  "page_views": 25,
+  "visits": 16,
+  "page_views": 29,
   "countries": [
    [
     "CN",
     8
    ],
    [
+    "CA",
+    2
+   ],
+   [
     "IN",
     1
    ],
    [
-    "TH",
-    1
-   ],
-   [
-    "US",
-    1
-   ],
-   [
     "AZ",
+    1
+   ],
+   [
+    "VN",
+    1
+   ],
+   [
+    "TH",
     1
    ]
   ],
   "pages": [
    [
     "/",
-    10
+    14
    ],
    [
     "/compare/",
@@ -86,7 +90,7 @@
   "sources": [
    [
     "direct",
-    12
+    16
    ],
    [
     "marketlights.net",
@@ -100,11 +104,11 @@
    ],
    [
     "desktop",
-    4
+    8
    ]
   ],
   "from": "2026-12-23 00:00",
-  "to": "2026-12-23 16:10"
+  "to": "2026-12-23 23:04"
  },
  "last_7_days": {
   "visits": 53,
