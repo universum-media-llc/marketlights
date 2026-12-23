@@ -647,6 +647,12 @@ def main():
             tslugs = tslugs + ["guides"]
         except Exception as e:
             print("guides FAILED", e)
+        try:  # market news notes in three languages (news.py, news_items.py)
+            import news
+            extra += news.write_all(HERE, open(os.path.join(HERE, "template.html")).read(), page_i18n.Dict(), tslugs + ["news", "gold", "bitcoin", "ethereum", "sp500", "oil", "widget", "track-record"])
+            tslugs = tslugs + (["news"] if news.NEWS else [])
+        except Exception as e:
+            print("news FAILED", e)
         try:  # market pages (gold first), three languages
             import market_pages
             MS = ["gold", "bitcoin", "ethereum", "sp500", "oil"]
