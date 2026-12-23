@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-23 08:39",
+ "updated_bangkok": "2026-12-23 10:06",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 1,
@@ -33,42 +33,58 @@
   "to": "2026-12-23 00:00"
  },
  "today_so_far": {
-  "visits": 8,
-  "page_views": 8,
+  "visits": 9,
+  "page_views": 21,
   "countries": [
    [
     "CN",
     8
+   ],
+   [
+    "TH",
+    1
    ]
   ],
   "pages": [
    [
+    "/compare/",
+    9
+   ],
+   [
     "/",
-    4
+    6
    ],
    [
     "/es/",
     2
    ],
    [
-    "/embed/es",
+    "/guides/",
     1
    ],
    [
-    "/fr/",
+    "/silver-price-per-gram/",
+    1
+   ],
+   [
+    "/embed/es",
     1
    ]
   ],
   "sources": [
    [
     "direct",
-    8
+    9
+   ],
+   [
+    "marketlights.net",
+    0
    ]
   ],
   "devices": [
    [
     "mobile",
-    7
+    8
    ],
    [
     "desktop",
@@ -76,7 +92,7 @@
    ]
   ],
   "from": "2026-12-23 00:00",
-  "to": "2026-12-23 08:39"
+  "to": "2026-12-23 10:06"
  },
  "last_7_days": {
   "visits": 53,
