@@ -1,18 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-23 23:04",
+ "updated_bangkok": "2026-12-24 00:13",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 0,
-  "page_views": 0,
-  "countries": [],
-  "pages": [],
-  "sources": [],
-  "devices": [],
-  "from": "2026-12-22 00:00",
-  "to": "2026-12-23 00:00"
- },
- "today_so_far": {
   "visits": 2,
   "page_views": 4,
   "countries": [
@@ -56,15 +46,25 @@
    ]
   ],
   "from": "2026-12-23 00:00",
-  "to": "2026-12-23 23:04"
+  "to": "2026-12-24 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-24 00:00",
+  "to": "2026-12-24 00:13"
  },
  "last_7_days": {
-  "visits": 21,
-  "page_views": 33,
+  "visits": 23,
+  "page_views": 37,
   "countries": [
    [
     "US",
-    19
+    21
    ],
    [
     "TH",
@@ -74,15 +74,15 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    12
+    14
    ],
    [
     "/Library.dc",
-    11
+    12
    ],
    [
     "/Episodes.dc",
-    8
+    9
    ],
    [
     "/Wider%20View.dc",
@@ -92,7 +92,15 @@
   "sources": [
    [
     "direct",
-    10
+    19
+   ],
+   [
+    "m.facebook.com",
+    2
+   ],
+   [
+    "www.facebook.com",
+    2
    ],
    [
     "thementalarchitect.org",
@@ -102,37 +110,41 @@
   "devices": [
    [
     "desktop",
-    17
+    19
    ],
    [
     "mobile",
     4
    ]
   ],
-  "from": "2026-12-16 00:00",
-  "to": "2026-12-23 00:00"
+  "from": "2026-12-17 00:00",
+  "to": "2026-12-24 00:00"
  },
  "last_30_days": {
-  "visits": 30,
-  "page_views": 60,
+  "visits": 20,
+  "page_views": 40,
   "countries": [
    [
     "US",
-    20
+    30
+   ],
+   [
+    "IN",
+    0
    ],
    [
     "TH",
-    10
+    0
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    20
+    50
    ],
    [
-    "/The%20Palace.dc",
-    10
+    "/Library.dc",
+    20
    ],
    [
     "/Episodes.dc",
@@ -143,17 +155,17 @@
     10
    ],
    [
-    "/Strays.dc",
+    "/Philanthropy.dc",
     10
    ]
   ],
   "sources": [
    [
-    "direct",
-    20
+    "m.facebook.com",
+    10
    ],
    [
-    "m.facebook.com",
+    "direct",
     10
    ],
    [
@@ -164,14 +176,14 @@
   "devices": [
    [
     "mobile",
-    20
+    10
    ],
    [
     "desktop",
     10
    ]
   ],
-  "from": "2026-11-23 00:00",
-  "to": "2026-12-23 00:00"
+  "from": "2026-11-24 00:00",
+  "to": "2026-12-24 00:00"
  }
 }
