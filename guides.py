@@ -222,6 +222,18 @@ def _ld(gt, gd, lang, slug):
         "author": {"@type": "Organization", "name": "MarketLights", "url": "https://marketlights.net/"},
         "publisher": {"@type": "Organization", "name": "Universum Media LLC"}}, ensure_ascii=False) + "</script>"
 
+def _newslink(lang):
+    """Link to /news/ on the guides list, once there are news notes."""
+    try:
+        import news
+        if not news.NEWS:
+            return ""
+        p = "" if lang == "en" else "/" + lang
+        return f'<p><a href="{p}/news/" style="display:inline-block;padding:9px 15px;border:1px solid var(--gl);border-radius:999px;font-weight:700;text-decoration:none">{news.LINK[lang]}</a></p>'
+    except Exception:
+        return ""
+
+
 def write_all(here, tpl, D, slugs):
     """Write /guides/ and /guides/<slug>/ in EN/ES/FR. Returns the list of URL paths."""
     import pages, page_i18n
@@ -231,7 +243,7 @@ def write_all(here, tpl, D, slugs):
         p = _pref(lang)
         title, desc, h1, intro, more = INDEX[lang]
         cards = "".join(f'<a class="gcard" href="{p}/guides/{g["slug"]}/">{_thumb(g["slug"])}<div><h2 class="disp">{g[lang][0]}</h2><p>{g[lang][1]}</p><span>{more}</span></div></a>' for g in GUIDES)
-        body = CSS + f'<div class="prose guide"><h1 class="disp">{h1}</h1><p class="lead">{intro}</p></div><div class="glist">{cards}</div>'
+        body = CSS + f'<div class="prose guide"><h1 class="disp">{h1}</h1><p class="lead">{intro}</p>{_newslink(lang)}</div><div class="glist">{cards}</div>'
         pages_out = [("guides", f"{title} · MarketLights", desc, body)]
         for g in GUIDES:
             gt, gd, gb = g[lang]
