@@ -169,7 +169,7 @@ NOTE = {
     "es": "Solo información y educación, no asesoramiento financiero.",
     "fr": "Information et éducation uniquement, pas un conseil financier.",
 }
-CSS = """<style>.guide{max-width:760px}.guide .lead{font-size:18px;line-height:1.6}.guide h2{margin-top:30px}.guide ul{padding-left:20px;line-height:1.6}.guide li{margin:6px 0}
+CSS = """<style>article.guide{display:block!important;max-width:780px}article.guide>*{max-width:100%}article.guide h1{margin:4px 0 16px}article.guide h2{margin:28px 0 10px}article.guide p,article.guide li{font-size:17px;line-height:1.65}.guide{max-width:760px}.guide .lead{font-size:18px;line-height:1.6}.guide h2{margin-top:30px}.guide ul{padding-left:20px;line-height:1.6}.guide li{margin:6px 0}
 .glist{display:grid;gap:14px;margin-top:22px}.gcard{display:block;padding:18px 20px;border:1px solid var(--gl);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
 .gcard{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}.gcard img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:block}
 @media(max-width:640px){.gcard{grid-template-columns:1fr;gap:12px}.gcard img{height:180px}}
@@ -222,6 +222,25 @@ def _ld(gt, gd, lang, slug):
         "author": {"@type": "Organization", "name": "MarketLights", "url": "https://marketlights.net/"},
         "publisher": {"@type": "Organization", "name": "Universum Media LLC"}}, ensure_ascii=False) + "</script>"
 
+try:
+    from guide_dates import DATES as _GD
+except Exception:
+    _GD = {}
+_GMON = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", "es": "ene feb mar abr may jun jul ago sep oct nov dic", "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc."}
+_GPUB = {"en": "Published", "es": "Publicado", "fr": "Publié"}
+
+
+def _gdate(slug, lang):
+    """Date badge for a guide (empty if the guide has no date yet)."""
+    d = _GD.get(slug)
+    if not d:
+        return ""
+    y, m, day = d.split("-")
+    txt = f"{int(day)} {_GMON[lang].split()[int(m) - 1]} {y}"
+    return (f'<span style="grid-column:1/-1;justify-self:start;width:max-content;display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);'
+            f'border:1px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">\U0001F4C5 {_GPUB[lang]} {txt}</span>')
+
+
 def _newslink(lang):
     """Link to /news/ on the guides list, once there are news notes."""
     try:
@@ -246,13 +265,13 @@ def write_all(here, tpl, D, slugs):
     for lang in ("en", "es", "fr"):
         p = _pref(lang)
         title, desc, h1, intro, more = INDEX[lang]
-        cards = "".join(f'<a class="gcard" href="{p}/guides/{g["slug"]}/">{_thumb(g["slug"])}<div><h2 class="disp">{g[lang][0]}</h2><p>{g[lang][1]}</p><span>{more}</span></div></a>' for g in GUIDES)
+        cards = "".join(f'<a class="gcard" href="{p}/guides/{g["slug"]}/">{_thumb(g["slug"])}<div>{_gdate(g["slug"], lang)}<h2 class="disp">{g[lang][0]}</h2><p>{g[lang][1]}</p><span>{more}</span></div></a>' for g in sorted(GUIDES, key=lambda x: _GD.get(x["slug"], ""), reverse=True))
         body = CSS + f'<div class="prose guide"><h1 class="disp">{h1}</h1><p class="lead">{intro}</p>{_newslink(lang)}</div><div class="glist">{cards}</div>'
         pages_out = [("guides", f"{title} · MarketLights", desc, body)]
         for g in GUIDES:
             gt, gd, gb = g[lang]
             others = "".join(f'<li><a href="{p}/guides/{o["slug"]}/">{o[lang][0]}</a></li>' for o in GUIDES if o is not g)
-            body = CSS + f'<article class="prose guide"><h1 class="disp">{gt}</h1>{gb}{_related(g['slug'], lang)}<p style="margin-top:26px;color:var(--mute)"><i>{NOTE[lang]}</i></p><h2 class="disp">{INDEX[lang][2]}</h2><ul>{others}</ul></article>' + _ld(gt, gd, lang, g['slug'])
+            body = CSS + f'<article class="prose guide">{_gdate(g["slug"], lang)}<h1 class="disp">{gt}</h1>{gb}{_related(g['slug'], lang)}<p style="margin-top:26px;color:var(--mute)"><i>{NOTE[lang]}</i></p><h2 class="disp">{INDEX[lang][2]}</h2><ul>{others}</ul></article>' + _ld(gt, gd, lang, g['slug'])
             pages_out.append((f"guides/{g['slug']}", f"{gt} · MarketLights", gd, body))
         for slug, t, d, b in pages_out:
             html = pages.shell(tpl, t, d, f"/{slug}/", b)
