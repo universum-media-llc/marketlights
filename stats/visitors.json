@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-22 21:57",
+ "updated_bangkok": "2026-12-23 08:39",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 1,
@@ -29,98 +29,114 @@
     1
    ]
   ],
-  "from": "2026-12-21 00:00",
-  "to": "2026-12-22 00:00"
+  "from": "2026-12-22 00:00",
+  "to": "2026-12-23 00:00"
  },
  "today_so_far": {
-  "visits": 1,
-  "page_views": 1,
+  "visits": 8,
+  "page_views": 8,
   "countries": [
    [
-    "US",
-    1
+    "CN",
+    8
    ]
   ],
   "pages": [
    [
     "/",
+    4
+   ],
+   [
+    "/es/",
+    2
+   ],
+   [
+    "/embed/es",
+    1
+   ],
+   [
+    "/fr/",
     1
    ]
   ],
   "sources": [
    [
     "direct",
-    1
+    8
    ]
   ],
   "devices": [
+   [
+    "mobile",
+    7
+   ],
    [
     "desktop",
     1
    ]
   ],
-  "from": "2026-12-22 00:00",
-  "to": "2026-12-22 21:57"
+  "from": "2026-12-23 00:00",
+  "to": "2026-12-23 08:39"
  },
  "last_7_days": {
-  "visits": 74,
-  "page_views": 93,
+  "visits": 53,
+  "page_views": 64,
   "countries": [
    [
     "US",
-    34
+    30
    ],
    [
     "SG",
-    17
-   ],
-   [
-    "CN",
     10
    ],
    [
     "TH",
-    9
+    7
    ],
    [
-    "IL",
+    "CN",
+    4
+   ],
+   [
+    "HK",
     1
    ],
    [
-    "IN",
+    "IL",
     1
    ]
   ],
   "pages": [
    [
     "/",
-    43
-   ],
-   [
-    "/guides/",
-    6
-   ],
-   [
-    "/guides/us-debt-and-bonds-explained/",
-    4
-   ],
-   [
-    "/fr/kg-to-lbs/",
-    4
+    35
    ],
    [
     "/bitcoin-signal-today/",
     4
    ],
    [
+    "/guides/",
+    3
+   ],
+   [
+    "/privacy/",
+    3
+   ],
+   [
     "/gold-price-per-gram/",
+    3
+   ],
+   [
+    "/troy-ounce-to-grams/",
     3
    ]
   ],
   "sources": [
    [
     "direct",
-    69
+    48
    ],
    [
     "m.facebook.com",
@@ -138,15 +154,15 @@
   "devices": [
    [
     "mobile",
-    54
+    39
    ],
    [
     "desktop",
-    20
+    14
    ]
   ],
-  "from": "2026-12-15 00:00",
-  "to": "2026-12-22 00:00"
+  "from": "2026-12-16 00:00",
+  "to": "2026-12-23 00:00"
  },
  "last_30_days": {
   "visits": 260,
@@ -227,7 +243,7 @@
     70
    ]
   ],
-  "from": "2026-11-22 00:00",
-  "to": "2026-12-22 00:00"
+  "from": "2026-11-23 00:00",
+  "to": "2026-12-23 00:00"
  }
 }

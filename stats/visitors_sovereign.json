@@ -1,38 +1,8 @@
 {
  "site": "sovereigncheck.com",
- "updated_bangkok": "2026-12-22 21:57",
+ "updated_bangkok": "2026-12-23 08:40",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 2,
-  "page_views": 2,
-  "countries": [
-   [
-    "US",
-    2
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    2
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    2
-   ]
-  ],
-  "from": "2026-12-21 00:00",
-  "to": "2026-12-22 00:00"
- },
- "today_so_far": {
   "visits": 4,
   "page_views": 4,
   "countries": [
@@ -64,15 +34,57 @@
    ]
   ],
   "from": "2026-12-22 00:00",
-  "to": "2026-12-22 21:57"
+  "to": "2026-12-23 00:00"
  },
- "last_7_days": {
-  "visits": 32,
-  "page_views": 32,
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
   "countries": [
    [
     "US",
-    26
+    1
+   ],
+   [
+    "CN",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    1
+   ],
+   [
+    "/terms/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    2
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    1
+   ],
+   [
+    "desktop",
+    1
+   ]
+  ],
+  "from": "2026-12-23 00:00",
+  "to": "2026-12-23 08:40"
+ },
+ "last_7_days": {
+  "visits": 34,
+  "page_views": 34,
+  "countries": [
+   [
+    "US",
+    28
    ],
    [
     "TH",
@@ -86,7 +98,7 @@
   "pages": [
    [
     "/",
-    30
+    32
    ],
    [
     "/es/",
@@ -100,7 +112,7 @@
   "sources": [
    [
     "direct",
-    26
+    27
    ],
    [
     "m.facebook.com",
@@ -109,34 +121,38 @@
    [
     "www.facebook.com",
     2
+   ],
+   [
+    "bing.com",
+    1
    ]
   ],
   "devices": [
    [
     "desktop",
-    22
+    24
    ],
    [
     "mobile",
     10
    ]
   ],
-  "from": "2026-12-15 00:00",
-  "to": "2026-12-22 00:00"
+  "from": "2026-12-16 00:00",
+  "to": "2026-12-23 00:00"
  },
  "last_30_days": {
-  "visits": 30,
-  "page_views": 30,
+  "visits": 40,
+  "page_views": 40,
   "countries": [
    [
     "US",
-    30
+    40
    ]
   ],
   "pages": [
    [
     "/",
-    20
+    30
    ],
    [
     "/fr/",
@@ -146,20 +162,20 @@
   "sources": [
    [
     "direct",
-    30
+    40
    ]
   ],
   "devices": [
    [
     "desktop",
-    20
+    30
    ],
    [
     "mobile",
     10
    ]
   ],
-  "from": "2026-11-22 00:00",
-  "to": "2026-12-22 00:00"
+  "from": "2026-11-23 00:00",
+  "to": "2026-12-23 00:00"
  }
 }
