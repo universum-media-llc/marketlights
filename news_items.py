@@ -4,7 +4,7 @@ Fields: slug, date (YYYY-MM-DD), img (Unsplash photo id, alt) or None, sources [
 NEWS = [
  {"slug": "fed-and-bank-of-japan-raise-rates-december-2026",
   "date": "2026-12-23",
-  "img": ("photo-1542320728179-bda01e6f5c73", "Federal Reserve Bank building"),
+  "img": ("photo-1777061421355-ca7ebbbe3fc3", "US dollar, Japanese yen and other banknotes"),
   "sources": [("Federal Reserve: FOMC statement, 9 Dec 2026", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"),
               ("Federal Reserve: implementation note, 9 Dec 2026", "https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf"),
               ("Bank of Japan: change in the guideline for money market operations, 18 Dec 2026", "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf")],
