@@ -344,7 +344,7 @@ TAB_CSS = """<style>
 }
 </style>"""
 
-MORE = [("/compare/", ("Compare markets", "Comparar mercados", "Comparer les marchés")), ("/track-record/", ("Track record", "Historial", "Historique")),
+MORE = [("/news/", ("Market news", "Noticias del mercado", "Actualité des marchés")), ("/compare/", ("Compare markets", "Comparar mercados", "Comparer les marchés")), ("/track-record/", ("Track record", "Historial", "Historique")),
         ("/widget/", ("Free widget", "Widget gratis", "Widget gratuit")), ("/about/", ("About", "Quiénes somos", "À propos")),
         ("/contact/", ("Contact", "Contacto", "Contact")), ("/privacy/", ("Privacy", "Privacidad", "Confidentialité"))]
 
@@ -403,6 +403,7 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
 @media(max-width:760px){.mnote{font-size:18px!important}.mtitle{font-size:34px!important}}
 </style>"""
 TOOLS_LINK = {"en": "Free tools", "es": "Herramientas", "fr": "Outils"}
+NEWS_LINK = {"en": "Market news", "es": "Noticias", "fr": "Actualité"}
 
 def reorder_home(h):
     """Verdict, colour key, date/time and currency go right after the picture, before the markets."""
@@ -456,5 +457,7 @@ def apply(root):
                 h = h[:m.end()] + f'<a id="navpic" href="{pre}/#picture" style="color:#ffd24a!important">{PIC[lang][0]}</a>' + h[m.end():]
             if 'class="topnav"' in h and gl in h:
                 h = h.replace(gl, f'<a href="{pre}/#tools">{TOOLS_LINK[lang]}</a>' + gl, 1)
+            if 'class="topnav"' in h and 'id="navnews"' not in h and os.path.isdir(os.path.join(dist, "news")):
+                h = re.sub(r'(<nav[^>]*class="topnav"[^>]*>.*?<a href="' + pre + r'/guides/"[^>]*>[^<]*</a>)', lambda mm: mm.group(1) + f'<a id="navnews" href="{pre}/news/" style="color:#ffd24a!important">{NEWS_LINK[lang]}</a>', h, count=1, flags=re.S)
             open(p, "w").write(h); n += 1
     print("tab bar added to", n, "pages")
