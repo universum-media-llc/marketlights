@@ -363,6 +363,7 @@ def tabbar(lang, path):
             + f'<b style="font:800 20px Inter,sans-serif">MarketLights</b><a href="{home}#picture" style="color:#ffd24a">{PIC[lang][1]}</a>{more}<b style="display:block;margin-top:16px;font:800 15px Inter,sans-serif;color:#aab3c0">{tr("lang", lang)}</b>{langs}</div></div>')
 
 SKIN = """<style id="mlskin">
+html body nav.topnav{gap:10px!important;margin-top:8px}html body nav.topnav a{font:700 16px Inter,sans-serif!important;padding:9px 18px!important;border:1.5px solid #3a4048!important;border-radius:999px!important;background:#1b1f24!important;color:#f2f3f5!important;letter-spacing:0!important;text-transform:none!important}html body nav.topnav a:hover,html body nav.topnav a.on,html body nav.topnav a#navpic{border-color:#ffd24a!important;color:#ffd24a!important}html body nav.topnav a#navnews{background:#ffd24a!important;border-color:#ffd24a!important;color:#14161a!important;box-shadow:0 0 0 4px rgba(255,210,74,.2)!important}html body nav.topnav a#navnews::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5484d;margin-right:8px;vertical-align:1px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}body{overflow-x:hidden}
 img,svg,iframe,video,canvas,ins,table{max-width:100%}
 .ticks span:first-child{transform:none!important}.ticks span:last-child{transform:translateX(-100%)!important}
@@ -454,10 +455,15 @@ def apply(root):
                 h = re.sub(r'(<nav class="topnav"[^>]*>.*?)<a href="' + pre + '/' + x + r'/"[^>]*>[^<]*</a>', r'\1', h, count=1, flags=re.S)
             m = re.search(r'<nav class="topnav"[^>]*>', h)
             if m and 'id="navpic"' not in h:
-                h = h[:m.end()] + f'<a id="navpic" href="{pre}/#picture" style="color:#ffd24a!important">{PIC[lang][0]}</a>' + h[m.end():]
+                h = h[:m.end()] + f'<a id="navpic" href="{pre}/#picture">{PIC[lang][0]}</a>' + h[m.end():]
             if 'class="topnav"' in h and gl in h:
                 h = h.replace(gl, f'<a href="{pre}/#tools">{TOOLS_LINK[lang]}</a>' + gl, 1)
             if 'class="topnav"' in h and 'id="navnews"' not in h and os.path.isdir(os.path.join(dist, "news")):
-                h = re.sub(r'(<nav[^>]*class="topnav"[^>]*>.*?<a href="' + pre + r'/guides/"[^>]*>[^<]*</a>)', lambda mm: mm.group(1) + f'<a id="navnews" href="{pre}/news/" style="color:#ffd24a!important">{NEWS_LINK[lang]}</a>', h, count=1, flags=re.S)
+                def _addnews(mm):
+                    blk = mm.group(0)
+                    lnk = f'<a id="navnews" href="{pre}/news/">{NEWS_LINK[lang]}</a>'
+                    g = re.search(r'<a [^>]*href="' + pre + r'/guides/"[^>]*>[^<]*</a>', blk)
+                    return blk[:g.end()] + lnk + blk[g.end():] if g else blk.replace("</nav>", lnk + "</nav>")
+                h = re.sub(r'<nav[^>]*class="topnav"[^>]*>.*?</nav>', _addnews, h, count=1, flags=re.S)
             open(p, "w").write(h); n += 1
     print("tab bar added to", n, "pages")
