@@ -229,7 +229,11 @@ def _newslink(lang):
         if not news.NEWS:
             return ""
         p = "" if lang == "en" else "/" + lang
-        return f'<p><a href="{p}/news/" style="display:inline-block;padding:9px 15px;border:1px solid var(--gl);border-radius:999px;font-weight:700;text-decoration:none">{news.LINK[lang]}</a></p>'
+        last = sorted(news.NEWS, key=lambda x: x["date"])[-1]
+        return (f'<a href="{p}/news/{last["slug"]}/" style="display:block;margin:6px 0 4px;padding:14px 18px;border:2px solid #ffd24a;border-radius:16px;background:rgba(255,210,74,.08);text-decoration:none">'
+                f'<span style="display:block;font:800 15px Inter,sans-serif;color:#ffd24a">\U0001F4C5 {news.LATEST[lang]} · {news._date(last["date"], lang)}</span>'
+                f'<span style="display:block;margin-top:4px;font:700 17px Inter,sans-serif;color:#f2f3f5">{last[lang][0]} →</span></a>'
+                f'<p style="margin:6px 0 0"><a href="{p}/news/" style="font-weight:700;color:#ffd24a">{news.LINK[lang]}</a></p>')
     except Exception:
         return ""
 

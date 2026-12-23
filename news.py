@@ -14,6 +14,7 @@ INDEX = {
 }
 SRC = {"en": "Sources", "es": "Fuentes", "fr": "Sources"}
 MORE = {"en": "More market news", "es": "Más noticias del mercado", "fr": "Plus d'actualité des marchés"}
+LATEST = {"en": "Latest market news", "es": "Última noticia del mercado", "fr": "Dernière actualité des marchés"}
 LINK = {"en": "Market news: what moved and why →", "es": "Noticias del mercado: qué se movió y por qué →", "fr": "Actualité des marchés : ce qui a bougé et pourquoi →"}
 MONTHS = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", "es": "ene feb mar abr may jun jul ago sep oct nov dic", "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc."}
 
@@ -61,7 +62,7 @@ def write_all(here, tpl, D, slugs):
         p = "" if lang == "en" else "/" + lang
         title, desc, h1, intro, more = INDEX[lang]
         cards = "".join(f'<a class="gcard" href="{p}/news/{n["slug"]}/">{_img((n.get("img") or ("", ""))[0], (n.get("img") or ("", ""))[1], 480, 280, False)}'
-                        f'<div><p style="margin:0 0 4px;font-size:14px;color:var(--mute)">{_date(n["date"], lang)}</p><h2 class="disp">{n[lang][0]}</h2><p>{n[lang][1]}</p><span>{more}</span></div></a>' for n in items)
+                        f'<div><span style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);border:1px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">📅 {_date(n["date"], lang)}</span><h2 class="disp">{n[lang][0]}</h2><p>{n[lang][1]}</p><span>{more}</span></div></a>' for n in items)
         body = _g.CSS + f'<div class="prose guide"><h1 class="disp">{h1}</h1><p class="lead">{intro}</p></div><div class="glist">{cards}</div>'
         out_pages = [("news", f"{title} · MarketLights", desc, body)]
         for n in items:
@@ -69,7 +70,7 @@ def write_all(here, tpl, D, slugs):
             pic = _img((n.get("img") or ("", ""))[0], (n.get("img") or ("", ""))[1], 1200, 560, True)
             src = "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{s}</a></li>' for s, u in n.get("sources", []))
             others = "".join([f'<li><a href="{p}/news/{o["slug"]}/">{o[lang][0]}</a> <span style="color:var(--mute)">· {_date(o["date"], lang)}</span></li>' for o in items if o is not n][:8])
-            body = (_g.CSS + f'<article class="prose guide"><p style="margin:0 0 6px;color:var(--mute)">{_date(n["date"], lang)}</p><h1 class="disp">{t}</h1>{pic}{b}'
+            body = (_g.CSS + f'<article class="prose guide"><span style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);border:1px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">📅 {_date(n["date"], lang)}</span><h1 class="disp">{t}</h1>{pic}{b}'
                     + (f'<h2 class="disp">{SRC[lang]}</h2><ul>{src}</ul>' if src else "")
                     + f'<p style="margin-top:26px;color:var(--mute)"><i>{_g.NOTE[lang]}</i></p>'
                     + (f'<h2 class="disp">{MORE[lang]}</h2><ul>{others}</ul>' if others else "")
