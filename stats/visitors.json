@@ -1,38 +1,8 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-23 23:04",
+ "updated_bangkok": "2026-12-24 00:12",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 1,
-  "page_views": 1,
-  "countries": [
-   [
-    "US",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    1
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    1
-   ]
-  ],
-  "from": "2026-12-22 00:00",
-  "to": "2026-12-23 00:00"
- },
- "today_so_far": {
   "visits": 16,
   "page_views": 29,
   "countries": [
@@ -108,67 +78,77 @@
    ]
   ],
   "from": "2026-12-23 00:00",
-  "to": "2026-12-23 23:04"
+  "to": "2026-12-24 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-24 00:00",
+  "to": "2026-12-24 00:12"
  },
  "last_7_days": {
-  "visits": 53,
-  "page_views": 64,
+  "visits": 42,
+  "page_views": 60,
   "countries": [
    [
     "US",
-    30
-   ],
-   [
-    "SG",
-    10
-   ],
-   [
-    "TH",
-    7
+    18
    ],
    [
     "CN",
-    4
+    12
    ],
    [
-    "HK",
+    "TH",
+    6
+   ],
+   [
+    "CA",
+    2
+   ],
+   [
+    "IN",
     1
    ],
    [
-    "IL",
+    "VN",
     1
    ]
   ],
   "pages": [
    [
     "/",
-    35
+    39
    ],
    [
-    "/bitcoin-signal-today/",
-    4
+    "/compare/",
+    9
    ],
    [
     "/guides/",
     3
    ],
    [
-    "/privacy/",
-    3
+    "/es/",
+    2
    ],
    [
-    "/gold-price-per-gram/",
-    3
+    "/fr/guides/bitcoin-cycles-explained/",
+    1
    ],
    [
-    "/troy-ounce-to-grams/",
-    3
+    "/es/guides/bitcoin-cycles-explained/",
+    1
    ]
   ],
   "sources": [
    [
     "direct",
-    48
+    37
    ],
    [
     "m.facebook.com",
@@ -186,19 +166,19 @@
   "devices": [
    [
     "mobile",
-    39
+    24
    ],
    [
     "desktop",
-    14
+    18
    ]
   ],
-  "from": "2026-12-16 00:00",
-  "to": "2026-12-23 00:00"
+  "from": "2026-12-17 00:00",
+  "to": "2026-12-24 00:00"
  },
  "last_30_days": {
-  "visits": 260,
-  "page_views": 380,
+  "visits": 280,
+  "page_views": 410,
   "countries": [
    [
     "US",
@@ -209,12 +189,12 @@
     60
    ],
    [
-    "TH",
-    50
+    "CN",
+    60
    ],
    [
-    "CN",
-    40
+    "TH",
+    50
    ],
    [
     "CO",
@@ -228,18 +208,18 @@
   "pages": [
    [
     "/",
-    200
+    280
    ],
    [
     "/compare/",
-    30
+    40
    ],
    [
-    "/bitcoin-signal-today/",
+    "/fr/",
     20
    ],
    [
-    "/contact/",
+    "/guides/how-to-read-the-gold-price/",
     20
    ],
    [
@@ -247,14 +227,14 @@
     10
    ],
    [
-    "/terms/",
+    "/bitcoin-signal-today/",
     10
    ]
   ],
   "sources": [
    [
     "direct",
-    250
+    270
    ],
    [
     "bing.com",
@@ -268,14 +248,14 @@
   "devices": [
    [
     "mobile",
-    190
+    230
    ],
    [
     "desktop",
-    70
+    100
    ]
   ],
-  "from": "2026-11-23 00:00",
-  "to": "2026-12-23 00:00"
+  "from": "2026-11-24 00:00",
+  "to": "2026-12-24 00:00"
  }
 }
