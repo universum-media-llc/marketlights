@@ -67,6 +67,7 @@ CSS = """<style>.mk{max-width:860px}.mk .lead{color:var(--mute)}.mkcard{border:1
 .mklight{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mklight b.pill{font:800 15px Inter,sans-serif;letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:2px solid var(--pc);color:var(--pc)}
 .mkstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.mkstats div{border:1px solid var(--gl);border-radius:12px;padding:10px 12px}
 .mkstats small{display:block;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}.mkstats b{font-size:20px}
+.mkstats b.ppx{display:inline-block;margin-top:6px;background:#fff;color:#111418!important;border:5px solid var(--rc,#ffd24a);border-radius:999px;padding:2px 14px;font:700 20px/1.2 Inter,sans-serif!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mkcard svg{width:100%;height:auto;display:block}.mklinks{display:flex;flex-wrap:wrap;gap:8px}.mklinks a{padding:7px 12px;border:1px solid var(--gl);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
 .mksrc{font-size:14px;color:var(--mute)}</style>"""
 
@@ -199,8 +200,8 @@ def gold_body(data, lang):
     tr = "up" if a["price"] > a["sma50"] > a["sma200"] or (a["price"] > a["sma50"] and a["price"] > a["sma200"]) else "down" if a["price"] < a["sma50"] and a["price"] < a["sma200"] else "side"
     xag = A.get("XAG")
     ratio = f'<div><small>{tx("ratio")}</small><b>{a["price"] / xag["price"]:.0f}</b><br><span class="mksrc">{tx("ratio_s")}</span></div>' if xag else ""
-    stats = (f'<div><small>{tx("close")} · {_day(a["date"], lang)}</small><b>{_money(a["price"])}</b><br><span class="mksrc">{tx("per")}</span></div>'
-             f'<div><small>{tx("live")}</small><b id="mklive">…</b></div>'
+    stats = (f'<div><small>{tx("close")} · {_day(a["date"], lang)}</small><b class="ppx">{_money(a["price"])}</b><br><span class="mksrc">{tx("per")}</span></div>'
+             f'<div><small>{tx("live")}</small><b id="mklive" class="ppx">…</b></div>'
              f'<div><small>{tx("d7")} / {tx("d30")}</small>{_cpct(a["chg7"])} / {_cpct(a["chg30"])}</div>'
              f'<div><small>{tx("rec")}</small><b style="color:#ff5c6a">{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
              f'<div><small>{tx("range")}</small><b>{_money(a["low365"])} – {_money(a["high365"])}</b></div>'
@@ -308,8 +309,8 @@ def market_body(data, lang, tick):
     sent_en = a.get("sentence", "")
     sent = sent_en if lang == "en" else (I.SENT.get(sent_en, (sent_en, sent_en))[i - 1])
     tr = "up" if (a["price"] > a["sma50"] and a["price"] > a["sma200"]) else "down" if a["price"] < a["sma50"] and a["price"] < a["sma200"] else "side"
-    stats = (f'<div><small>{TX["close"][i]} · {_day(a["date"], lang)}</small><b>{_money(a["price"])}</b></div>'
-             + (f'<div><small>{MTX["live"][i]}</small><b id="mklive">…</b></div>' if m["live"] else "")
+    stats = (f'<div><small>{TX["close"][i]} · {_day(a["date"], lang)}</small><b class="ppx">{_money(a["price"])}</b></div>'
+             + (f'<div><small>{MTX["live"][i]}</small><b id="mklive" class="ppx">…</b></div>' if m["live"] else "")
              + f'<div><small>{TX["d7"][i]} / {TX["d30"][i]}</small>{_cpct(a["chg7"])} / {_cpct(a["chg30"])}</div>'
              f'<div><small>{TX["rec"][i]}</small><b style="color:#ff5c6a">{_pct(a["from_ath"])}</b><br><span class="mksrc">{_money(a["ath"])}</span></div>'
              f'<div><small>{TX["range"][i]}</small><b>{_money(a["low365"])} – {_money(a["high365"])}</b></div>'
@@ -321,7 +322,7 @@ def market_body(data, lang, tick):
     return (CSS + f'<div class="prose mk"><h1 class="disp">{m["h1"][i]}</h1><p class="lead">{MTX["intro"][i]}</p></div>'
             f'<section class="mkcard mk"><div class="bh">{TX["light"][i]}</div><div class="mklight" style="--pc:{COLV[ph]}"><b class="pill">{ACT[ph][i]}</b>'
             f'<span style="font-weight:700">{PHASE[ph][i]} · {TX["since"][i]} {_day(a["since"], lang)}</span></div><p style="margin:10px 0 0">{sent}</p>' + picbtn(lang) + '</section>'
-            + bigchart(a, lang) + f'<section class="mkcard mk"><div class="mkstats">{stats}</div></section>'
+            + bigchart(a, lang) + f'<section class="mkcard mk"><div class="mkstats" style="--rc:{m.get('col', '#9aa0a6')}">{stats}</div></section>'
             f'<section class="prose mk" style="margin-top:26px"><h2 class="disp">{MTX["why"][i]}</h2><p>{m["why"][i]}</p></section>'
             f'<section class="mkcard mk"><div class="bh">{MTX["tools"][i]}</div><div class="mklinks">{links}</div><p class="mksrc" style="margin-top:12px">{m["src"][i]}</p></section>')
 
