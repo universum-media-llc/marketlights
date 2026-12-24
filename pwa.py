@@ -90,6 +90,9 @@ JS = """<script>
   });
   bar.querySelector('.x').addEventListener('click', function(){ bar.classList.remove('on'); try { localStorage.setItem(K, Date.now()); } catch (e) {} });
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ev = e; });
+  function install(){ if (ev) { ev.prompt(); ev.userChoice.then(function(c){ if (c.outcome === 'accepted') bar.classList.remove('on'); }); ev = null; } else help(); }
+  window.mlInstall = install;
+  document.addEventListener('click', function(e){ var a = e.target.closest && e.target.closest('a[href$="#install"]'); if (a) { e.preventDefault(); install(); } });
   window.addEventListener('appinstalled', function(){ bar.classList.remove('on'); });
   function mount(){ document.body.insertBefore(bar, document.body.firstChild); document.body.appendChild(m); if (!closedRecently()) bar.classList.add('on'); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
