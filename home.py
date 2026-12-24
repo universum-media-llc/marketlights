@@ -436,7 +436,7 @@ html:not(.ads-preview) body:not(.ads-preview) .adwrap:not(:has(ins[data-ad-statu
 .subnav span{font-size:15px!important}.subnav a{font-size:18px!important}
 @media(max-width:760px){.mnote{font-size:18px!important}.mtitle{font-size:34px!important}}
 /* one frame thickness everywhere (24 Dec 2026) */
-.box,.tile,.thermo,.pcard,.tcard,.crow,.kb,.mini2,.scban,.sig,.mood,.chip,.rtile,.dclock,.dtile,.chead,.gcard,.trow,.mkcard,.mkstats>div,.cotbox,.bigcal,.chartbox,.notebox,.updbox,.topnav a,.big-btn,.seg,.ghead{border-width:2.5px!important}
+:is(.box,.tile,.thermo,.pcard,.tcard,.crow,.kb,.mini2,.scban,.sig,.mood,.chip,.rtile,.dclock,.dtile,.chead,.gcard,.trow,.mkcard,.mkstats>div,.cotbox,.bigcal,.chartbox,.notebox,.updbox,.topnav a,.big-btn,.seg,.ghead):not(#x#x){border-width:2.5px!important}
 </style>"""
 TOOLS_LINK = {"en": "Free tools", "es": "Herramientas", "fr": "Outils"}
 NEWS_LINK = {"en": "Market news", "es": "Noticias", "fr": "Actualité"}
