@@ -374,6 +374,20 @@ TAB_CSS = """<style>
  .msheet a{display:block;font:700 18px Inter,sans-serif;color:#fff;text-decoration:none;padding:13px 4px;border-bottom:1px solid #2c3039}
  .msheet .lg{display:flex;gap:10px;margin-top:14px}.msheet .lg a{border:2px solid #2c3039;border-radius:12px;padding:9px 14px;font-size:16px}
  .msheet .x{float:right;font:800 15px Inter,sans-serif;color:#ffd24a;background:none;border:0}
+ .msheet>div>a{border:2.5px solid #3a4048;border-bottom:2.5px solid #3a4048;border-radius:14px;margin:9px 0;padding:12px 16px;font-size:18px}
+ .msheet>div>a[href$="#picture"]{border-color:rgb(255,210,74)!important;color:rgb(255,210,74)!important;background:rgba(255,210,74,.10)}
+ .msheet>div>a[href$="/news/"]{border-color:rgb(255,210,74)!important;color:rgb(255,210,74)!important;background:rgba(255,210,74,.10)}
+ .msheet>div>a[href$="#install"]{border-color:rgb(52,211,122)!important;color:rgb(52,211,122)!important;background:rgba(52,211,122,.10)}
+ .msheet>div>a[href$="/compare/"]{border-color:rgb(45,212,191)!important;color:rgb(45,212,191)!important;background:rgba(45,212,191,.10)}
+ .msheet>div>a[href$="/track-record/"]{border-color:rgb(129,140,248)!important;color:rgb(129,140,248)!important;background:rgba(129,140,248,.10)}
+ .msheet>div>a[href$="/widget/"]{border-color:rgb(251,146,60)!important;color:rgb(251,146,60)!important;background:rgba(251,146,60,.10)}
+ .msheet>div>a[href$="/about/"]{border-color:rgb(148,163,184)!important;color:rgb(148,163,184)!important;background:rgba(148,163,184,.10)}
+ .msheet>div>a[href$="/contact/"]{border-color:rgb(148,163,184)!important;color:rgb(148,163,184)!important;background:rgba(148,163,184,.10)}
+ .msheet>div>a[href$="/privacy/"]{border-color:rgb(148,163,184)!important;color:rgb(148,163,184)!important;background:rgba(148,163,184,.10)}
+ .msheet>div>a[href$="/news/"]{background:#ffd24a!important;color:#14161a!important}
+ .msheet>div>a[href$="/news/"]::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;margin-right:9px;vertical-align:2px}
+ .msheet>div>a[href*="sovereigncheck.com"]{background:linear-gradient(135deg,#1a1508,#0d0d0d)!important;border-color:#d4af37!important;color:#e8c766!important}
+ .msheet>div>b:first-of-type{display:block;margin-bottom:6px}
 }
 </style>"""
 

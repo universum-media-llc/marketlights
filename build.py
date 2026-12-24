@@ -605,6 +605,7 @@ def main():
             "fng": fng_now, "fng_word": fng_word(fng_now), "fng_week": fng_week, "dollar_strong": dollar_strong,
             "lead": lead, "note": note, "notes": notes, "vix": vix, "rates": rates, "metals": metals, "assets": out}
     data["fx"], data["fx_date"] = fx_rates()
+    data["fx_rates"] = data["fx"]  # flat rates per 1 USD; "fx" is reused below for the dollar history panel
     def _safe(name, fn):
         # one bad data source must never stop the whole page: that panel is left out for the day
         try:

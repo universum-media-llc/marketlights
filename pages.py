@@ -335,7 +335,7 @@ const PURS = {gold: [['9999', '24K · 99.99%', 0.9999], ['965', 'Thai 96.5%', 0.
   silver: [['999', 'Fine · 99.9%', 0.999], ['958', 'Britannia · 95.8%', 0.958], ['925', 'Sterling · 92.5%', 0.925], ['900', 'Coin · 90%', 0.9], ['800', '80%', 0.8]]};
 let metal = 'gold'; const PUR = () => PURS[metal];
 const CURS = [['USD','US dollar'],['EUR','Euro'],['GBP','British pound'],['THB','Thai baht'],['JPY','Japanese yen'],['KRW','Korean won'],['CNY','Chinese yuan'],['INR','Indian rupee'],['RUB','Russian ruble'],['BRL','Brazilian real'],['MXN','Mexican peso'],['CAD','Canadian dollar'],['AUD','Australian dollar'],['CHF','Swiss franc'],['SGD','Singapore dollar']];
-const rates = Object.assign({USD: 1}, D.fx || {});
+const rates = Object.assign({USD: 1}, Object.fromEntries(Object.entries(D.fx || {}).map(([c, f]) => [c, (f && typeof f === 'object') ? (f.inv ? +f.now : 1 / +f.now) : +f]).filter(([, v]) => v > 0)), D.fx_rates || {});
 let cur = 'USD'; try { cur = localStorage.getItem('ml_cur') || 'USD'; } catch (e) {}
 let goldOz = D.gold_close, goldSrc = 'daily close ' + D.gold_date, silverOz = null, silverSrc = 'loading…';
 const money = (usd) => { const c = rates[cur] ? cur : 'USD', x = usd * (rates[c] || 1);
@@ -397,12 +397,12 @@ const fxSel = (id, def) => { const el = document.getElementById(id); el.innerHTM
 const fmtCur = (x, c) => { try { return new Intl.NumberFormat('en-US', {style: 'currency', currency: c, currencyDisplay: 'narrowSymbol', maximumFractionDigits: Math.abs(x) >= 1000 ? 0 : 2}).format(x); } catch (e) { return c + ' ' + x.toFixed(2); } };
 let fxF = 'USD', fxT = cur === 'USD' ? 'THB' : cur, fxSrc = D.fx_date ? 'Federal Reserve, ' + D.fx_date : '';
 function fxUpdate() {
-  const a = parseFloat(document.getElementById('fxamt').value), usd = a / rates[fxF];
+  const a = parseFloat(document.getElementById('fxamt').value), usd = a / rates[fxF]; if (!rates[fxF] || !rates[fxT]) return;
   document.getElementById('fxmain').innerHTML = isNaN(a) ? '' : `<div style="border-color:var(--usd);background:color-mix(in srgb,var(--usd) 10%,var(--panel))"><b style="color:var(--usd)">${fmtCur(usd * rates[fxT], fxT)}</b><span>${esc(fmtCur(a, fxF))} in ${fxT}</span></div><div style="border-color:var(--gl);background:var(--panel)"><b style="color:var(--ink)">${fmt(rates[fxT] / rates[fxF])}</b><span>1 ${fxF} = ? ${fxT}</span></div><div style="border-color:var(--gl);background:var(--panel)"><b style="color:var(--ink)">${fmt(rates[fxF] / rates[fxT])}</b><span>1 ${fxT} = ? ${fxF}</span></div>`;
   document.getElementById('fxall').innerHTML = isNaN(a) ? '' : CURS.filter(([c]) => rates[c] && c !== fxF).map(([c, n]) => `<div class="${c === fxT ? 'src' : ''}"><b>${fmtCur(usd * rates[c], c)}</b><span>${n}</span></div>`).join('');
   document.getElementById('fxnote').textContent = 'Rates: ' + fxSrc + '. Mid-market rates for information only; banks and exchange shops add a margin.';
 }
-const fxInit = () => { fxSel('fxfrom', fxF); fxSel('fxto', fxT); fxUpdate(); };
+const fxWant = fxT; const fxInit = () => { if (!rates[fxF]) fxF = 'USD'; fxT = rates[fxWant] ? fxWant : (rates[fxT] && fxT !== fxF ? fxT : (CURS.map(([c]) => c).find((c) => rates[c] && c !== fxF) || fxF)); fxSel('fxfrom', fxF); fxSel('fxto', fxT); fxUpdate(); };
 fxInit();
 document.getElementById('fxbox').addEventListener('input', (e) => { if (e.target.id === 'fxfrom') fxF = e.target.value; if (e.target.id === 'fxto') fxT = e.target.value; fxUpdate(); });
 fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD', {cache: 'no-store'}).then((r) => r.ok ? r.json() : Promise.reject()).then((j) => {

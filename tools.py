@@ -60,7 +60,7 @@ TOOL_CSS = """
 SHARED_JS = r"""
 const D = JSON.parse(document.getElementById('data').textContent);
 const CURS = D.curs;
-const rates = Object.assign({USD: 1}, D.fx || {});
+const rates = Object.assign({USD: 1}, Object.fromEntries(Object.entries(D.fx || {}).map(([c, f]) => [c, (f && typeof f === 'object') ? (f.inv ? +f.now : 1 / +f.now) : +f]).filter(([, v]) => v > 0)), D.fx_rates || {});
 let cur = 'USD'; try { cur = localStorage.getItem('ml_cur') || 'USD'; } catch (e) {}
 const money = (usd, dp) => { const c = rates[cur] ? cur : 'USD', x = usd * (rates[c] || 1);
   const d = dp != null ? dp : (x >= 1000 ? 0 : 2);
@@ -325,7 +325,7 @@ FX_TOOL = """
   <div class="res" id="all"></div>
 </section>"""
 FX_JS = NUMJS + r"""
-const CURS = D.curs, rates = Object.assign({USD: 1}, D.fx || {}); let src = 'daily reference rates · ' + D.fx_date;
+const CURS = D.curs, rates = Object.assign({USD: 1}, Object.fromEntries(Object.entries(D.fx || {}).map(([c, f]) => [c, (f && typeof f === 'object') ? (f.inv ? +f.now : 1 / +f.now) : +f]).filter(([, v]) => v > 0)), D.fx_rates || {}); let src = 'daily reference rates · ' + D.fx_date;
 const opts = () => CURS.filter(([c]) => rates[c]).map(([c, n]) => `<option value="${c}">${c} · ${n}</option>`).join('');
 let f = 'USD', t = 'EUR'; try { t = localStorage.getItem('ml_cur') || 'EUR'; if (t === 'USD') t = 'EUR'; } catch (e) {}
 const fill = () => { $('from').innerHTML = opts(); $('to').innerHTML = opts(); $('from').value = f; $('to').value = t; };
