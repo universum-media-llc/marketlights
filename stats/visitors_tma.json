@@ -1,6 +1,6 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-24 23:31",
+ "updated_bangkok": "2026-12-24 23:44",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 2,
@@ -49,12 +49,12 @@
   "to": "2026-12-24 00:00"
  },
  "today_so_far": {
-  "visits": 0,
-  "page_views": 14,
+  "visits": 1,
+  "page_views": 18,
   "countries": [
    [
     "TH",
-    0
+    1
    ],
    [
     "US",
@@ -64,14 +64,18 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    9
+    10
    ],
    [
-    "/About.dc",
+    "/Episodes.dc",
+    3
+   ],
+   [
+    "/Strays.dc",
     1
    ],
    [
-    "/Philosophy.dc",
+    "/About.dc",
     1
    ],
    [
@@ -81,13 +85,13 @@
    [
     "/Seti%20Rescue.dc",
     1
-   ],
-   [
-    "/Strays.dc",
-    1
    ]
   ],
   "sources": [
+   [
+    "direct",
+    1
+   ],
    [
     "thementalarchitect.org",
     0
@@ -95,16 +99,16 @@
   ],
   "devices": [
    [
-    "mobile",
-    0
+    "desktop",
+    1
    ],
    [
-    "desktop",
+    "mobile",
     0
    ]
   ],
   "from": "2026-12-24 00:00",
-  "to": "2026-12-24 23:31"
+  "to": "2026-12-24 23:44"
  },
  "last_7_days": {
   "visits": 23,
