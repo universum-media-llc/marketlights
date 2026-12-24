@@ -1,6 +1,6 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-24 23:07",
+ "updated_bangkok": "2026-12-24 23:28",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 2,
@@ -50,17 +50,21 @@
  },
  "today_so_far": {
   "visits": 0,
-  "page_views": 12,
+  "page_views": 14,
   "countries": [
    [
     "TH",
+    0
+   ],
+   [
+    "US",
     0
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    7
+    9
    ],
    [
     "/About.dc",
@@ -100,7 +104,7 @@
    ]
   ],
   "from": "2026-12-24 00:00",
-  "to": "2026-12-24 23:07"
+  "to": "2026-12-24 23:28"
  },
  "last_7_days": {
   "visits": 23,
@@ -136,7 +140,15 @@
   "sources": [
    [
     "direct",
-    10
+    19
+   ],
+   [
+    "m.facebook.com",
+    2
+   ],
+   [
+    "www.facebook.com",
+    2
    ],
    [
     "thementalarchitect.org",
@@ -157,8 +169,8 @@
   "to": "2026-12-24 00:00"
  },
  "last_30_days": {
-  "visits": 30,
-  "page_views": 100,
+  "visits": 20,
+  "page_views": 40,
   "countries": [
    [
     "US",
@@ -169,7 +181,24 @@
     0
    ]
   ],
-  "pages": [],
+  "pages": [
+   [
+    "/Episodes.dc",
+    10
+   ],
+   [
+    "/Volume%20Blocks.dc",
+    10
+   ],
+   [
+    "/The%20Mental%20Architect.dc",
+    10
+   ],
+   [
+    "/Strays.dc",
+    10
+   ]
+  ],
   "sources": [
    [
     "m.facebook.com",
