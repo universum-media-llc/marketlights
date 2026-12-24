@@ -1,86 +1,8 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-24 23:55",
+ "updated_bangkok": "2026-12-25 00:59",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 16,
-  "page_views": 29,
-  "countries": [
-   [
-    "CN",
-    8
-   ],
-   [
-    "CA",
-    2
-   ],
-   [
-    "IN",
-    1
-   ],
-   [
-    "AZ",
-    1
-   ],
-   [
-    "VN",
-    1
-   ],
-   [
-    "TH",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    14
-   ],
-   [
-    "/compare/",
-    9
-   ],
-   [
-    "/es/",
-    2
-   ],
-   [
-    "/guides/",
-    1
-   ],
-   [
-    "/silver-price-per-gram/",
-    1
-   ],
-   [
-    "/embed/es",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    16
-   ],
-   [
-    "marketlights.net",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    8
-   ],
-   [
-    "desktop",
-    8
-   ]
-  ],
-  "from": "2026-12-23 00:00",
-  "to": "2026-12-24 00:00"
- },
- "today_so_far": {
   "visits": 6,
   "page_views": 11,
   "countries": [
@@ -128,23 +50,33 @@
    ]
   ],
   "from": "2026-12-24 00:00",
-  "to": "2026-12-24 23:55"
+  "to": "2026-12-25 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-25 00:00",
+  "to": "2026-12-25 00:59"
  },
  "last_7_days": {
-  "visits": 42,
-  "page_views": 60,
+  "visits": 39,
+  "page_views": 57,
   "countries": [
    [
     "US",
-    18
+    13
    ],
    [
     "CN",
-    12
+    11
    ],
    [
     "TH",
-    6
+    9
    ],
    [
     "CA",
@@ -162,33 +94,33 @@
   "pages": [
    [
     "/",
-    39
+    36
    ],
    [
     "/compare/",
     9
    ],
    [
-    "/guides/",
-    3
+    "/es/",
+    4
    ],
    [
-    "/es/",
+    "/guides/",
     2
    ],
    [
-    "/fr/guides/bitcoin-cycles-explained/",
+    "/embed/es",
     1
    ],
    [
-    "/es/guides/bitcoin-cycles-explained/",
+    "/fr/guides/bitcoin-cycles-explained/",
     1
    ]
   ],
   "sources": [
    [
     "direct",
-    37
+    34
    ],
    [
     "m.facebook.com",
@@ -206,23 +138,27 @@
   "devices": [
    [
     "mobile",
-    24
+    22
    ],
    [
     "desktop",
-    18
+    17
    ]
   ],
-  "from": "2026-12-17 00:00",
-  "to": "2026-12-24 00:00"
+  "from": "2026-12-18 00:00",
+  "to": "2026-12-25 00:00"
  },
  "last_30_days": {
-  "visits": 280,
-  "page_views": 410,
+  "visits": 290,
+  "page_views": 420,
   "countries": [
    [
     "US",
     90
+   ],
+   [
+    "TH",
+    60
    ],
    [
     "SG",
@@ -231,10 +167,6 @@
    [
     "CN",
     60
-   ],
-   [
-    "TH",
-    50
    ],
    [
     "CO",
@@ -248,18 +180,18 @@
   "pages": [
    [
     "/",
-    220
+    230
    ],
    [
     "/compare/",
     40
    ],
    [
-    "/bitcoin-signal-today/",
+    "/contact/",
     20
    ],
    [
-    "/contact/",
+    "/bitcoin-signal-today/",
     20
    ],
    [
@@ -274,7 +206,7 @@
   "sources": [
    [
     "direct",
-    270
+    280
    ],
    [
     "bing.com",
@@ -288,14 +220,14 @@
   "devices": [
    [
     "mobile",
-    210
+    220
    ],
    [
     "desktop",
     70
    ]
   ],
-  "from": "2026-11-24 00:00",
-  "to": "2026-12-24 00:00"
+  "from": "2026-11-25 00:00",
+  "to": "2026-12-25 00:00"
  }
 }

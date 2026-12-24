@@ -1,54 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-24 23:56",
+ "updated_bangkok": "2026-12-25 00:59",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 2,
-  "page_views": 4,
-  "countries": [
-   [
-    "US",
-    2
-   ],
-   [
-    "TH",
-    0
-   ]
-  ],
-  "pages": [
-   [
-    "/The%20Mental%20Architect.dc",
-    2
-   ],
-   [
-    "/Episodes.dc",
-    1
-   ],
-   [
-    "/Library.dc",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    2
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    2
-   ]
-  ],
-  "from": "2026-12-23 00:00",
-  "to": "2026-12-24 00:00"
- },
- "today_so_far": {
   "visits": 2,
   "page_views": 19,
   "countries": [
@@ -108,11 +62,21 @@
    ]
   ],
   "from": "2026-12-24 00:00",
-  "to": "2026-12-24 23:56"
+  "to": "2026-12-25 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-25 00:00",
+  "to": "2026-12-25 00:59"
  },
  "last_7_days": {
-  "visits": 23,
-  "page_views": 37,
+  "visits": 25,
+  "page_views": 55,
   "countries": [
    [
     "US",
@@ -120,31 +84,39 @@
    ],
    [
     "TH",
-    2
+    4
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    14
+    23
+   ],
+   [
+    "/Episodes.dc",
+    13
    ],
    [
     "/Library.dc",
     12
    ],
    [
-    "/Episodes.dc",
-    9
-   ],
-   [
     "/Wider%20View.dc",
     2
+   ],
+   [
+    "/Strays.dc",
+    1
+   ],
+   [
+    "/Seti%20Rescue.dc",
+    1
    ]
   ],
   "sources": [
    [
     "direct",
-    19
+    21
    ],
    [
     "m.facebook.com",
@@ -162,19 +134,19 @@
   "devices": [
    [
     "desktop",
-    19
+    21
    ],
    [
     "mobile",
     4
    ]
   ],
-  "from": "2026-12-17 00:00",
-  "to": "2026-12-24 00:00"
+  "from": "2026-12-18 00:00",
+  "to": "2026-12-25 00:00"
  },
  "last_30_days": {
   "visits": 20,
-  "page_views": 40,
+  "page_views": 60,
   "countries": [
    [
     "US",
@@ -187,15 +159,19 @@
   ],
   "pages": [
    [
+    "/The%20Mental%20Architect.dc",
+    20
+   ],
+   [
     "/Episodes.dc",
     10
    ],
    [
-    "/Volume%20Blocks.dc",
+    "/Philosophy.dc",
     10
    ],
    [
-    "/The%20Mental%20Architect.dc",
+    "/Volume%20Blocks.dc",
     10
    ],
    [
@@ -227,7 +203,7 @@
     10
    ]
   ],
-  "from": "2026-11-24 00:00",
-  "to": "2026-12-24 00:00"
+  "from": "2026-11-25 00:00",
+  "to": "2026-12-25 00:00"
  }
 }
