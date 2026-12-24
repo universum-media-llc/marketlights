@@ -16,8 +16,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Download data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python live_light.py
       - name: Build page
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python build.py
       - name: Visitor numbers
         continue-on-error: true
