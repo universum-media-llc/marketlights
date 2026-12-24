@@ -203,7 +203,7 @@ T = P(
     ("Prices in {m} vs a year earlier.", "Precios de {m} frente a un año antes.", "Prix de {m} par rapport à un an plus tôt."),
     ("With the bank rate {pos} inflation, money is", "Con el tipo {pos} de la inflación, el dinero está", "Avec le taux {pos} de l'inflation, l'argent est"),
     ("above", "encima", "au-dessus"),
-    ("calm", "en calma", "calme"), ("normal", "normal", "normal"), ("nervous", "nerviosa", "nerveuse"), ("fearful", "con miedo", "craintive"),
+    ("calm", "en calma", "calme"), ("VIX: last 5 days", "VIX: últimos 5 días", "VIX : 5 derniers jours"), ("52-week high", "Máximo 52 semanas", "Plus haut 52 sem."), ("52-week low", "Mínimo 52 semanas", "Plus bas 52 sem."), ("Previous close", "Cierre anterior", "Clôture précédente"), ("1 Month", "1 mes", "1 mois"), ("6 Months", "6 meses", "6 mois"), ("1 Year", "1 año", "1 an"), ("2 Years", "2 años", "2 ans"), ("Above 30 = fear · below 15 = calm", "Más de 30 = miedo · menos de 15 = calma", "Au-dessus de 30 = peur · sous 15 = calme"), ("normal", "normal", "normal"), ("nervous", "nerviosa", "nerveuse"), ("fearful", "con miedo", "craintive"),
     ("index points", "puntos de índice", "points d'indice"), ("per barrel", "por barril", "par baril"),
     ("per million BTU (Henry Hub)", "por millón de BTU (Henry Hub)", "par million de BTU (Henry Hub)"),
     ("Prices in {u}", "Precios en {u}", "Prix en {u}"),

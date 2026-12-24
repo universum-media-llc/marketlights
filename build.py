@@ -519,6 +519,11 @@ def main():
     if vv is not None:
         vw = "calm" if vv < 15 else "normal" if vv < 20 else "nervous" if vv < 30 else "fearful"
         vix = {"val": vv, "date": vd, "word": vw}
+        try:  # 2 years of daily VIX closes for the chart (FRED VIXCLS)
+            vs = load_fred("VIXCLS", (dt.date.fromisoformat(vd) - dt.timedelta(days=731)).isoformat()); vk = sorted(vs)
+            vix["series"] = {"dates": vk, "vals": [round(vs[d], 2) for d in vk]}
+        except Exception as e:
+            print("vix series failed:", e)
     rates = {}
     try:
         y = load_fred("DGS10", "2015-01-01"); yd = sorted(y); yv = [y[d] for d in yd]
