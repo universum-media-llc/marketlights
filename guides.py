@@ -170,7 +170,7 @@ NOTE = {
     "fr": "Information et éducation uniquement, pas un conseil financier.",
 }
 CSS = """<style>article.guide{display:block!important;max-width:780px}article.guide>*{max-width:100%}article.guide h1{margin:4px 0 16px}article.guide h2{margin:28px 0 10px}article.guide p,article.guide li{font-size:17px;line-height:1.65}.guide{max-width:760px}.guide .lead{font-size:18px;line-height:1.6}.guide h2{margin-top:30px}.guide ul{padding-left:20px;line-height:1.6}.guide li{margin:6px 0}
-.glist{display:grid;gap:14px;margin-top:22px}.gcard{display:block;padding:18px 20px;border:1px solid var(--gl);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.glist{display:grid;gap:14px;margin-top:22px}.gcard{display:block;padding:18px 20px;border:2.5px solid var(--gl);border-radius:14px;background:var(--panel);text-decoration:none;color:var(--ink)}
 .gcard{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center}.gcard img{width:100%;height:130px;object-fit:cover;border-radius:10px;display:block}
 @media(max-width:640px){.gcard{grid-template-columns:1fr;gap:12px}.gcard img{height:180px}}
 .gcard h2{margin:0 0 6px;font-size:20px}.gcard p{margin:0 0 8px;color:var(--mute)}.gcard span{color:var(--amb);font-weight:700}</style>"""
@@ -210,8 +210,8 @@ def _related(slug, lang):
     links = REL.get(slug)
     if not links:
         return ""
-    a = "".join(f'<a href="{h}" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 13px;border:1px solid var(--gl);border-radius:999px;text-decoration:none;font-weight:700">{REL_N[h][LI3[lang]]}</a>' for h in links)
-    return f'<div style="margin-top:22px;padding:14px 16px;border:1px solid var(--gl);border-radius:14px;background:var(--panel)"><b style="display:block;margin-bottom:6px;color:#ffd24a">{REL_T[lang]}</b>{a}</div>'
+    a = "".join(f'<a href="{h}" style="display:inline-block;margin:4px 6px 4px 0;padding:7px 13px;border:2.5px solid var(--gl);border-radius:999px;text-decoration:none;font-weight:700">{REL_N[h][LI3[lang]]}</a>' for h in links)
+    return f'<div style="margin-top:22px;padding:14px 16px;border:2.5px solid var(--gl);border-radius:14px;background:var(--panel)"><b style="display:block;margin-bottom:6px;color:#ffd24a">{REL_T[lang]}</b>{a}</div>'
 
 
 def _ld(gt, gd, lang, slug):
@@ -238,7 +238,7 @@ def _gdate(slug, lang):
     y, m, day = d.split("-")
     txt = f"{int(day)} {_GMON[lang].split()[int(m) - 1]} {y}"
     return (f'<span style="grid-column:1/-1;justify-self:start;width:max-content;display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);'
-            f'border:1px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">\U0001F4C5 {_GPUB[lang]} {txt}</span>')
+            f'border:2.5px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">\U0001F4C5 {_GPUB[lang]} {txt}</span>')
 
 
 def _newslink(lang):

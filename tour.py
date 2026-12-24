@@ -57,19 +57,19 @@ STEPS = [
 ]
 
 CSS = """<style>
-.qpick{margin:14px 0 0;padding:12px 14px;border:1px solid var(--gl);border-radius:12px;background:var(--panel)}
+.qpick{margin:14px 0 0;padding:12px 14px;border:2.5px solid var(--gl);border-radius:12px;background:var(--panel)}
 .qpick>b{display:block;font:800 15px Inter,sans-serif;color:#ffd24a;margin-bottom:9px}
 .qpick .qs{display:flex;flex-wrap:wrap;gap:8px}
-.qpick a,.qpick button{display:inline-flex;align-items:center;gap:7px;font:700 14.5px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:8px 13px;border:1px solid var(--gl);border-radius:999px;background:transparent;cursor:pointer}
+.qpick a,.qpick button{display:inline-flex;align-items:center;gap:7px;font:700 14.5px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:8px 13px;border:2.5px solid var(--gl);border-radius:999px;background:transparent;cursor:pointer}
 .qpick a:hover{border-color:#ffd24a;color:#ffd24a}
 .qpick .tourbtn{background:#34d37a;color:#0c1410;border-color:#34d37a}
 #tourhl{position:absolute;z-index:9998;border:3px solid #ffd24a;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);pointer-events:none;transition:all .25s}
-#tourtip{position:absolute;z-index:9999;max-width:340px;background:#1b1e22;border:1px solid #c9a24a;border-radius:14px;padding:14px 16px;color:#e9edf1;font:15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#tourtip{position:absolute;z-index:9999;max-width:340px;background:#1b1e22;border:2.5px solid #c9a24a;border-radius:14px;padding:14px 16px;color:#e9edf1;font:15px/1.45 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #tourtip h4{margin:0 0 6px;font-size:17px;color:#ffd24a}#tourtip p{margin:0 0 12px}
 #tourtip .tb{display:flex;gap:8px;align-items:center}#tourtip .tb span{margin-right:auto;color:#9aa3ad;font-size:13.5px}
-#tourtip button{font:800 14px Inter,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid #3a3f46;background:none;color:#e9edf1}
+#tourtip button{font:800 14px Inter,sans-serif;border-radius:999px;padding:7px 14px;cursor:pointer;border:2.5px solid #3a3f46;background:none;color:#e9edf1}
 #tourtip .tn{background:#34d37a;color:#0c1410;border-color:#34d37a}
-@media(max-width:760px){#touroffer{bottom:92px!important;right:12px;left:12px!important}}#touroffer{position:fixed;left:16px;bottom:16px;z-index:9000;display:none;gap:10px;align-items:center;background:#1b1e22;border:1px solid #c9a24a;border-radius:14px;padding:10px 12px;color:#e9edf1;font:600 14.5px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@media(max-width:760px){#touroffer{bottom:92px!important;right:12px;left:12px!important}}#touroffer{position:fixed;left:16px;bottom:16px;z-index:9000;display:none;gap:10px;align-items:center;background:#1b1e22;border:2.5px solid #c9a24a;border-radius:14px;padding:10px 12px;color:#e9edf1;font:600 14.5px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #touroffer.on{display:flex}#touroffer button{font:800 14px Inter,sans-serif;border-radius:999px;padding:7px 13px;cursor:pointer;border:0}
 #touroffer .go{background:#34d37a;color:#0c1410}#touroffer .x{background:none;color:#9aa3ad;font-size:19px;padding:2px 6px}
 @media(max-width:600px){#tourtip{max-width:calc(100vw - 24px)}#touroffer{left:10px;right:90px;bottom:12px;font-size:13.5px}}

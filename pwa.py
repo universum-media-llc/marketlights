@@ -56,7 +56,7 @@ CSS = """<style>
 #mlapp .x{background:none;border:0;color:#9aa3ad;font-size:20px;line-height:1;padding:2px 6px}
 #mlappm{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:18px}
 #mlappm.on{display:flex}
-#mlappm>div{background:#1b1e22;border:1px solid #c9a24a;border-radius:16px;max-width:380px;width:100%;padding:20px 22px;color:#e9edf1;font:15px/1.45 Inter,system-ui,sans-serif}
+#mlappm>div{background:#1b1e22;border:2.5px solid #c9a24a;border-radius:16px;max-width:380px;width:100%;padding:20px 22px;color:#e9edf1;font:15px/1.45 Inter,system-ui,sans-serif}
 #mlappm h3{margin:0 0 12px;font-size:18px}
 #mlappm ol{margin:0 0 16px;padding-left:22px}#mlappm li{margin:8px 0}
 #mlappm svg{vertical-align:-4px}
