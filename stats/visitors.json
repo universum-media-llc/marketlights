@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-25 02:12",
+ "updated_bangkok": "2026-12-25 02:17",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 6,
@@ -96,7 +96,7 @@
    ]
   ],
   "from": "2026-12-25 00:00",
-  "to": "2026-12-25 02:12"
+  "to": "2026-12-25 02:17"
  },
  "last_7_days": {
   "visits": 39,
@@ -223,11 +223,11 @@
     40
    ],
    [
-    "/bitcoin-signal-today/",
+    "/contact/",
     20
    ],
    [
-    "/contact/",
+    "/bitcoin-signal-today/",
     20
    ],
    [
