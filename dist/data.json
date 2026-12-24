@@ -4140,7 +4140,7 @@
     46.218,
     45.5205,
     43.213,
-    42.446
+    42.6025
    ]
   },
   "XPT": {
@@ -5194,7 +5194,7 @@
     951.75,
     931.25,
     901.25,
-    926.0
+    929.75
    ]
   },
   "BRENT": {
@@ -9180,7 +9180,7 @@
  },
  "dollar_val": 125.8799,
  "dollar_avg": 120.4250275,
- "updated": "2026-12-24T17:59:22Z",
+ "updated": "2026-12-24T18:38:30Z",
  "data_date": "2026-12-23",
  "fng": 13,
  "fng_word": "Extreme fear",
@@ -9191,7 +9191,7 @@
  "notes": {
   "crypto": "Crypto mood is extreme fear (13), Bitcoin's RSI is 41 (neutral) and it trades 62% below its record. It is 5% below its average-cost line of $49,444. The US dollar is strong, a headwind for crypto and gold.",
   "stocks": "The S&P 500 is 6% below its record and the stock-market fear gauge (VIX) is 16: normal.",
-  "metals": "Gold is 35% below its record; one ounce of gold buys 85 ounces of silver.",
+  "metals": "Gold is 35% below its record; one ounce of gold buys 84 ounces of silver.",
   "energy": "Brent oil is $93.05 a barrel, up 0% in 30 days.",
   "rates": "Money is neutral: the US central bank rate is 4.14% and inflation is 3.7% a year. The US dollar is strong."
  },
@@ -16772,16 +16772,16 @@
    "phase": "Falling",
    "since": "2026-12-01",
    "sentence": "Downtrend with a strong US dollar behind it. Risk is high.",
-   "price": 42.446,
+   "price": 42.6025,
    "date": "2026-12-24",
-   "rsi": 42.639515641483165,
+   "rsi": 43.225688462769796,
    "rsi_word": "neutral",
    "trend": "Downtrend (below both averages)",
    "cross": "50-day below 200-day",
-   "sma50": 47.74431,
-   "sma200": 62.9354825,
+   "sma50": 47.74744,
+   "sma200": 62.936265000000006,
    "ath": 115.08,
-   "from_ath": -0.631160931525895,
+   "from_ath": -0.6298010079944387,
    "support_d": [
     41.831,
     40.052
@@ -16886,7 +16886,7 @@
     42.67,
     41.598,
     41.655,
-    42.446
+    42.6025
    ],
    "spark_dates": [
     "2026-08-26",
@@ -17060,7 +17060,7 @@
     48.7274,
     48.3565,
     48.0064,
-    47.7443
+    47.7474
    ],
    "avg200": [
     71.3607,
@@ -17147,7 +17147,7 @@
     63.5979,
     63.3857,
     63.1486,
-    62.9355
+    62.9363
    ],
    "wspark": [
     29.622,
@@ -17253,7 +17253,7 @@
     46.218,
     45.5205,
     43.213,
-    42.446
+    42.6025
    ],
    "wdates": [
     "2025-01-02",
@@ -17465,7 +17465,7 @@
     68.575,
     68.0648,
     67.5264,
-    66.881
+    66.8841
    ],
    "wavg200": [
     24.5938,
@@ -17571,16 +17571,16 @@
     39.9906,
     40.1077,
     40.2154,
-    40.3211
+    40.3219
    ],
    "low2y": 28.94,
-   "chg30": 0.041364082433758664,
-   "chg7": -0.01774928840858081,
+   "chg30": 0.04520363101079483,
+   "chg7": -0.01412769305533057,
    "bt_period": "2018\u20132026",
    "bt_bottom_up90": 0.6521739130434783,
    "bt_all_up90": 0.5763024435223605,
    "bt_tool": 2.152977426646767,
-   "bt_hold": 2.4791776181297873,
+   "bt_hold": 2.488318439343502,
    "bt_tool_dd": -0.4737651686848765,
    "bt_hold_dd": -0.6519638512339243
   },
@@ -18418,16 +18418,16 @@
    "phase": "Falling",
    "since": "2026-12-01",
    "sentence": "Downtrend with a strong US dollar behind it. Risk is high.",
-   "price": 926.0,
+   "price": 929.75,
    "date": "2026-12-24",
-   "rsi": 49.28848418337644,
+   "rsi": 49.98264264784267,
    "rsi_word": "neutral",
    "trend": "Downtrend (below both averages)",
    "cross": "50-day below 200-day",
-   "sma50": 965.549,
-   "sma200": 1255.11975,
+   "sma50": 965.6239999999999,
+   "sma200": 1255.1385,
    "ath": 2985.4,
-   "from_ath": -0.6898238092047967,
+   "from_ath": -0.6885676961211228,
    "support_d": [
     866.0,
     831.1
@@ -18532,7 +18532,7 @@
     917.75,
     906.5,
     916.25,
-    926.0
+    929.75
    ],
    "spark_dates": [
     "2026-08-26",
@@ -18706,7 +18706,7 @@
     977.396,
     972.804,
     968.771,
-    965.549
+    965.624
    ],
    "avg200": [
     1503.6165,
@@ -18793,7 +18793,7 @@
     1266.1525,
     1262.374,
     1258.6118,
-    1255.1198
+    1255.1385
    ],
    "wspark": [
     905.2,
@@ -18899,7 +18899,7 @@
     951.75,
     931.25,
     901.25,
-    926.0
+    929.75
    ],
    "wdates": [
     "2025-01-02",
@@ -19111,7 +19111,7 @@
     1385.261,
     1368.56,
     1354.001,
-    1336.899
+    1336.974
    ],
    "wavg200": [
     1667.4145,
@@ -19217,16 +19217,16 @@
     1195.7027,
     1192.2905,
     1189.1833,
-    1186.6852
+    1186.704
    ],
    "low2y": 831.1,
-   "chg30": 0.07925407925407923,
-   "chg7": 0.027461858529819638,
+   "chg30": 0.08362470862470861,
+   "chg7": 0.031622746185852924,
    "bt_period": "2018\u20132026",
    "bt_bottom_up90": 0.5277777777777778,
    "bt_all_up90": 0.5166051660516605,
    "bt_tool": 0.42963317346785856,
-   "bt_hold": 0.8495412844036679,
+   "bt_hold": 0.8529816513761449,
    "bt_tool_dd": -0.8856941688472606,
    "bt_hold_dd": -0.7243920412675022
   },
