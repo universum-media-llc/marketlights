@@ -1,0 +1,51 @@
+name: Universum dashboard
+on:
+  schedule:
+    - cron: "40 0 * * *"   # 07:40 Bangkok, after the daily update has fetched visitor numbers
+  workflow_dispatch: {}
+permissions:
+  contents: read            # never commits anything: sales numbers stay out of this public repo
+jobs:
+  dash:
+    runs-on: ubuntu-latest
+    env:
+      DASH_DIR: ${{ github.workspace }}/private
+      GUMROAD_TOKEN: ${{ secrets.GUMROAD_TOKEN }}
+      YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      CF_PAGES_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+      DASH_ACCESS_READY: ${{ secrets.DASH_ACCESS_READY }}
+      DASH_URL: https://universum-dash.pages.dev/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow
+      - name: Restore private history (kept in the Actions cache, not in the repo)
+        uses: actions/cache/restore@v4
+        with:
+          path: private
+          key: dash-${{ github.run_id }}
+          restore-keys: dash-
+      - name: Collect numbers
+        run: python dash_collect.py
+      - name: Build page and picture
+        run: python dash_build.py
+      - name: Send the picture to Telegram
+        if: env.TELEGRAM_TOKEN != ''
+        continue-on-error: true
+        run: python dash_send.py
+      - name: Publish the private page (only once Cloudflare Access protects it)
+        if: env.CF_PAGES_TOKEN != '' && env.DASH_ACCESS_READY == 'yes'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 1998600d9d36fb8587f7f2db46eb9bfa
+        run: npx -y wrangler@3 pages deploy private/site --project-name universum-dash --branch main --commit-dirty=true
+      - name: Save private history
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: private
+          key: dash-${{ github.run_id }}
