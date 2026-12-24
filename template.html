@@ -107,7 +107,7 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
 .lg span{display:flex;align-items:center;gap:6px}
 .lg i{display:inline-block;width:22px;height:0;border-top:3px solid}
-.ctip{position:absolute;pointer-events:none;background:var(--bg);border:2.5px solid var(--gl);border-radius:8px;padding:6px 9px;font-size:13px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctip{position:absolute;pointer-events:none;background:var(--bg);border:2.5px solid var(--gl);border-radius:8px;padding:8px 12px;font-size:16px;font-weight:700;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;font-variant-numeric:tabular-nums}
 .card h2{font-size:30px;margin:0;line-height:1.1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tag{font-size:15px;font-family:Inter,sans-serif;font-weight:600;padding:3px 10px;border-radius:20px;color:#111}
 .card p{margin:8px 0 14px}
@@ -250,7 +250,7 @@ footer p{max-width:80ch;margin:0 0 10px}
 .seg button.on{background:var(--ink);color:var(--bg)}
 .lgv{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
 .lgv span{font:800 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:6px;border:2.5px solid currentColor}
-.chartbox .fig{min-height:360px}
+.chartbox .fig{min-height:380px}
 
 .nav{display:flex;gap:8px;flex-wrap:wrap}
 .nav a{font:800 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-decoration:none;padding:8px 14px;border:2.5px solid var(--gl);border-radius:999px}
@@ -869,7 +869,7 @@ function panelChart(box, chartEl, o) {
       if (p.bars) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
       const py = y, Y = (x) => py + PH - (f(x) - lo) / ((hi - lo) || 1) * PH;
       svg += `<text x="0" y="${y - 7}" fill="${p.color}" font-size="12.5" font-weight="700">${esc(p.label)}</text>`;
-      svg += `<text x="0" y="${y + 11}" fill="#8a929c" font-size="11">${esc(p.fmt(p.log ? Math.exp(hi) : hi))}</text><text x="0" y="${y + PH}" fill="#8a929c" font-size="11">${esc(p.fmt(p.log ? Math.exp(lo) : lo))}</text>`;
+      svg += `<text x="0" y="${y + 11}" fill="#8a929c" font-size="14" font-weight="700">${esc(p.fmt(p.log ? Math.exp(hi) : hi))}</text><text x="0" y="${y + PH}" fill="#8a929c" font-size="14" font-weight="700">${esc(p.fmt(p.log ? Math.exp(lo) : lo))}</text>`;
       if (p.bars) {
         const bw = Math.max(1.5, (W - 62) / n - 1.2), z = Y(0);
         svg += `<line x1="48" x2="${W - 10}" y1="${z}" y2="${z}" stroke="rgba(255,255,255,.25)"/>`;
@@ -880,7 +880,7 @@ function panelChart(box, chartEl, o) {
         svg += `<path d="${path}" fill="none" stroke="${p.color}" stroke-width="2"/>`;
         if (v2) { let p2 = '', pn = false; v2.forEach((x, i) => { if (x == null) { pn = false; return; } p2 += (pn ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x).toFixed(1); pn = true; });
           svg += `<path d="${p2}" fill="none" stroke="${p.color2}" stroke-width="2" stroke-dasharray="5 3"/>`; }
-        if (p.ref != null) svg += `<line x1="48" x2="${W - 10}" y1="${Y(p.ref)}" y2="${Y(p.ref)}" stroke="#ff5c5c" stroke-dasharray="4 4" opacity=".8"/><text x="${W - 12}" y="${Y(p.ref) - 4}" text-anchor="end" fill="#ff5c5c" font-size="11">${esc(p.refLabel || '')}</text>`;
+        if (p.ref != null) svg += `<line x1="48" x2="${W - 10}" y1="${Y(p.ref)}" y2="${Y(p.ref)}" stroke="#ff5c5c" stroke-dasharray="4 4" opacity=".8"/><text x="${W - 12}" y="${Y(p.ref) - 4}" text-anchor="end" fill="#ff5c5c" font-size="14" font-weight="700">${esc(p.refLabel || '')}</text>`;
         const lastI = v.map((x, i) => x == null ? -1 : i).filter((i) => i >= 0).pop();
         if (lastI != null) svg += `<circle cx="${X(lastI)}" cy="${Y(v[lastI])}" r="3.5" fill="${p.color}"/>`;
       }
@@ -889,7 +889,7 @@ function panelChart(box, chartEl, o) {
     });
     const bottom = y - GAP;
     const yr = (i) => d[i].slice(0, 4), nY = (+yr(L)) - (+yr(0)), ystep = nY > 40 ? 10 : nY > 20 ? 5 : nY > 10 ? 2 : 1;
-    let ticks = d.map((_, i) => i && yr(i) !== yr(i - 1) && (+yr(i)) % ystep === 0 ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${bottom}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${bottom + 15}" fill="#8a929c" font-size="11">${yr(i)}</text>` : '').join('');
+    let ticks = d.map((_, i) => i && yr(i) !== yr(i - 1) && (+yr(i)) % ystep === 0 ? `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${bottom}" stroke="rgba(255,255,255,.08)"/><text x="${X(i) + 4}" y="${bottom + 15}" fill="#8a929c" font-size="14" font-weight="700">${yr(i)}</text>` : '').join('');
     chartEl.innerHTML = `<div class="chwrap"><svg viewBox="0 0 ${W} ${bottom + 22}" role="img">${ticks}${svg}<line class="hx" x1="0" x2="0" y1="${y0 - 4}" y2="${bottom}" stroke="rgba(255,255,255,.55)" stroke-dasharray="3 3" visibility="hidden"/>${geo.map((g, k) => `<circle class="hd${k}" r="4.5" fill="${g.p.color}" stroke="#121416" stroke-width="2" visibility="hidden"/>`).join('')}</svg><div class="tip" hidden></div><p class="chhint">${esc(t('Move the mouse or your finger over the chart to read the values.'))}</p></div>`;
     const sv = chartEl.querySelector('svg'), tip = chartEl.querySelector('.tip'), hx = sv.querySelector('.hx');
     const show = (cx) => {
@@ -1220,7 +1220,7 @@ document.getElementById('cards').innerHTML = [['crypto', 'Crypto'], ['stocks', '
 const SER = (a, w) => w
   ? {v: a.wspark, m50: a.wavg50, m200: a.wavg200, d: a.wdates, S: a.support_w, R: a.resist_w, span: t('LAST 2 YEARS · WEEKLY'), l50: t('50-WEEK AVG'), l200: t('200-WEEK AVG'), s50: '50W', s200: '200W'}
   : {v: a.spark, m50: a.avg50, m200: a.avg200, d: a.spark_dates, S: a.support_d, R: a.resist_d, span: t('LAST 120 DAYS · DAILY'), l50: t('50-DAY AVG'), l200: t('200-DAY AVG'), s50: '50D', s200: '200D'};
-const CM = (W) => ({t: 14, r: W < 600 ? 96 : 118, b: 44, l: 58});
+const CM = (W) => ({t: 16, r: W < 600 ? 112 : 136, b: 50, l: 70});
 function drawSpark(box) {
   const a = D.assets[+box.dataset.i], s = box.querySelector('svg'), w = box.dataset.mode === 'w', q = SER(a, w);
   const money = MF(a), RT = a.unit === 'pts' ? 1 : FX.rate, AX = a.unit === 'pts' ? (v) => Math.abs(v) >= 10000 ? (v / 1000).toFixed(1) + 'k' : pts(v) : moneyAxis;
@@ -1238,13 +1238,13 @@ function drawSpark(box) {
   }).join('');
   const p50 = path(q.m50), p200 = path(q.m200);
   const sorted = lines.map((l, j) => [Y(l[1]) + 4, j]).sort((x, y) => x[0] - y[0]);
-  const ly = []; let last = -99; sorted.forEach(([yy, j]) => { if (yy - last < 24) yy = last + 24; last = yy; ly[j] = yy; });
+  const ly = []; let last = -99; sorted.forEach(([yy, j]) => { if (yy - last < 30) yy = last + 30; last = yy; ly[j] = yy; });
   const step = (() => { const raw = (hi - lo) * RT / 4, p = Math.pow(10, Math.floor(Math.log10(raw))); const r = raw / p; return (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * p; })();
   const yt = []; for (let y = Math.ceil((lo - pad) * RT / step) * step; y <= (hi + pad) * RT; y += step) yt.push(y / RT);
-  const axis = yt.map((y) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${AX(y)}</text>`).join('');
+  const axis = yt.map((y) => `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" stroke-width="1"/><text x="${m.l - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="15" font-weight="700" fill="#c9ced6">${AX(y)}</text>`).join('');
   const lvl = lines.map(([k, y, no], j) => { const c = k === 'S' ? 'var(--flr)' : 'var(--cel)', bg = k === 'S' ? 'var(--flr-bg)' : 'var(--cel-bg)';
     return `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="${c}" stroke-width="2" stroke-dasharray="7 4"/>` +
-      `<rect x="${W - m.r + 4}" y="${ly[j] - 15}" width="${m.r - 6}" height="21" rx="5" fill="${bg}" stroke="${c}"/><text x="${W - m.r + 10}" y="${ly[j]}" font-size="13" font-weight="800" fill="${c}">${k}${no} ${AX(y)}</text>`; }).join('');
+      `<rect x="${W - m.r + 4}" y="${ly[j] - 19}" width="${m.r - 6}" height="27" rx="6" fill="${bg}" stroke="${c}" stroke-width="2"/><text x="${W - m.r + 10}" y="${ly[j] + 1}" font-size="16" font-weight="800" fill="${c}">${k}${no} ${AX(y)}</text>`; }).join('');
   const MN = Array.from({length: 12}, (_, k) => new Date(Date.UTC(2020, k, 1)).toLocaleString(LOC, {month: 'short', timeZone: 'UTC'}).replace('.', '').toUpperCase());
   let lastX = -99;
   const months = q.d.map((d, k) => {
@@ -1253,14 +1253,14 @@ function drawSpark(box) {
     if (w && (mo - 1) % 3) return '';
     const tick = `<line x1="${X(k)}" x2="${X(k)}" y1="${m.t}" y2="${H - m.b + 5}" stroke="var(--line)" stroke-width="1"/>`;
     if (X(k) - lastX < (w ? 56 : 38)) return tick; lastX = X(k);
-    return tick + `<text x="${X(k) + 3}" y="${H - m.b + 17}" font-size="${W < 600 ? 11 : 13}" font-weight="700" fill="var(--ink)">${MN[mo - 1]}${w || mo === 1 ? ' ' + d.slice(2, 4) : ''}</text>`;
+    return tick + `<text x="${X(k) + 3}" y="${H - m.b + 17}" font-size="${W < 600 ? 14 : 15}" font-weight="800" fill="var(--ink)">${MN[mo - 1]}${w || mo === 1 ? ' ' + d.slice(2, 4) : ''}</text>`;
   }).join('');
   s.innerHTML = axis + lvl +
     (p50 ? `<path d="${p50}" fill="none" stroke="var(--ma50)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>` : '') +
     (p200 ? `<path d="${p200}" fill="none" stroke="var(--ma200)" stroke-width="2" stroke-dasharray="10 5"/>` : '') + segs +
     `<circle cx="${X(n - 1)}" cy="${Y(v[n - 1])}" r="6" fill="${posCol(posOf(a))}" stroke="var(--ink)" stroke-width="1.5"/>` + months +
     `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b + 5}" y2="${H - m.b + 5}" stroke="var(--mute)" stroke-width="1"/>
-     <text x="${m.l}" y="${H - 4}" font-size="12" font-weight="700" fill="var(--mute)">${q.span}${W < 600 ? '' : ' · ' + t('POINT OR TAP FOR VALUES')}</text>
+     <text x="${m.l}" y="${H - 4}" font-size="14" font-weight="700" fill="var(--mute)">${q.span}${W < 600 ? '' : ' · ' + t('POINT OR TAP FOR VALUES')}</text>
      <line class="cx" y1="${m.t}" y2="${H - m.b}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>
      <rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H - m.b}" fill="transparent" class="hit"/>`;
   const lg = box.parentElement.querySelector('.lgv');
@@ -1315,8 +1315,8 @@ document.addEventListener('click', (e) => {
     const X = (i) => m.l + i / (v.length - 1) * (W - m.l - m.r), Y = (y) => m.t + (1 - (y - lo + pad) / (hi - lo + 2 * pad)) * (H - m.t - m.b);
     const path = (arr) => arr.map((y, i) => y == null ? '' : `${arr[i - 1] == null ? 'M' : 'L'}${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join('');
     let g = '';
-    for (let k = 0; k <= 4; k++) { const y = lo - pad + (hi - lo + 2 * pad) * k / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="#2a2e33"/><text x="${m.l - 8}" y="${Y(y) + 4}" text-anchor="end" font-size="12" fill="#a3a9b0">${y.toFixed(1)}</text>`; }
-    let lastM = '', lastX = -99; d.forEach((ds, i) => { const mo = ds.slice(0, 7); if (mo !== lastM && ds.slice(8) <= '07') { lastM = mo; if (X(i) - lastX < 46) return; lastX = X(i); const dt = new Date(ds + 'T00:00:00Z'); const lab = dt.getUTCMonth() === 0 ? dt.getUTCFullYear() : dt.toLocaleString(LOC, {month: 'short', timeZone: 'UTC'}); g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#a3a9b0">${String(lab).toUpperCase()}</text>`; } });
+    for (let k = 0; k <= 4; k++) { const y = lo - pad + (hi - lo + 2 * pad) * k / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="#2a2e33"/><text x="${m.l - 8}" y="${Y(y) + 4}" text-anchor="end" font-size="15" fill="#a3a9b0">${y.toFixed(1)}</text>`; }
+    let lastM = '', lastX = -99; d.forEach((ds, i) => { const mo = ds.slice(0, 7); if (mo !== lastM && ds.slice(8) <= '07') { lastM = mo; if (X(i) - lastX < 46) return; lastX = X(i); const dt = new Date(ds + 'T00:00:00Z'); const lab = dt.getUTCMonth() === 0 ? dt.getUTCFullYear() : dt.toLocaleString(LOC, {month: 'short', timeZone: 'UTC'}); g += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="15" font-weight="700" fill="#a3a9b0">${String(lab).toUpperCase()}</text>`; } });
     // price line coloured: above 200-day = green (strong), below = blue (weak)
     let seg = '';
     for (let i = 1; i < v.length; i++) { const up = a200[i] != null && v[i] >= a200[i]; seg += `<line x1="${X(i - 1).toFixed(1)}" y1="${Y(v[i - 1]).toFixed(1)}" x2="${X(i).toFixed(1)}" y2="${Y(v[i]).toFixed(1)}" stroke="${up ? '#85bb65' : '#6f8fe0'}" stroke-width="2.4" stroke-linecap="round"/>`; }
