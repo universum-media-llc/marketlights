@@ -494,7 +494,7 @@ def write_all(here, data):
     tpl = open(os.path.join(here, "template.html")).read()
     dist = os.path.join(here, "dist")
     gold = next(a for a in data["assets"] if a["tick"] == "PAXG")
-    conv_data = {"fx": data.get("fx", {}), "fx_date": data.get("fx_date", ""), "gold_close": gold["price"], "gold_date": gold["date"]}
+    conv_data = {"fx": data.get("fx", {}), "fx_rates": data.get("fx_rates", {}), "fx_date": data.get("fx_date", ""), "gold_close": gold["price"], "gold_date": gold["date"]}
     pages = {
         "convert": ("Unit Converter: Gold, Length, Area, Weight · MarketLights",
                     "Free unit converter: gold and silver weights with live value, length, area, weight, volume, temperature, currency, rule of three and percentages.",
