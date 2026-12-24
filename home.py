@@ -23,6 +23,7 @@ CATN = {"crypto": ("Crypto", "Cripto", "Crypto"), "stocks": ("US stocks", "Bolsa
 T = {"today": ("Today's market lights", "Las luces del mercado hoy", "Les feux du marché aujourd'hui"),
      "rising": ("Rising", "Subiendo", "En hausse"), "side": ("Sideways", "Lateral", "Stable"), "falling": ("Falling", "Cayendo", "En baisse"),
      "d30": ("30 days", "30 días", "30 jours"), "d7": ("7 days", "7 días", "7 jours"),
+     "cl": ("Close", "Cierre", "Clôture"),
      "bottom": ("Oversold · possible bottom", "Sobrevendido · posible suelo", "Survendu · creux possible"),
      "hot": ("Overheated", "Sobrecalentado", "Surchauffe"),
      "legend": ("Frame = type of market · Colour = today's direction", "Marco = tipo de mercado · Color = dirección de hoy", "Cadre = type de marché · Couleur = direction du jour"),
@@ -80,6 +81,18 @@ def _price(a):
     u = "" if a.get("unit") == "pts" or a["tick"] in ("SPX", "NDQ", "DJI") else "$"
     return u + (f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}")
 
+RING = {"BTC": "#f7931a", "ETH": "#7f9cff", "SOL": "#b98aff", "PAXG": "#ffd24a", "XAG": "#e3e7ee", "XPT": "#6fe6d8", "XPD": "#ff7ac8",
+        "SPX": "#3d7bff", "NDQ": "#22c1dc", "DJI": "#5ee07a", "BRENT": "#ff5a3c", "WTI": "#c98a3a", "NGAS": "#4fd1ff"}
+MON = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", "es": "ene feb mar abr may jun jul ago sep oct nov dic", "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc."}
+def _cl(a, lang):
+    d = a.get("date") or ""
+    try:
+        y, m, dd = d.split("-"); return f'{tr("cl", lang)} · {int(dd)} {MON[lang].split()[int(m) - 1]}'
+    except Exception:
+        return tr("cl", lang)
+def _pp(a, small=False):
+    return f'<span class="ppx{" s" if small else ""}" style="--rc:{RING.get(a["tick"], "#9aa0a6")}">{_price(a)}</span>'
+
 def card(a, lang, pre):
     d = direction(a); col, bg = DCOL[d]
     c30 = (a.get("chg30") or 0) * 100; c7 = (a.get("chg7") or 0) * 100
@@ -90,7 +103,7 @@ def card(a, lang, pre):
     ar = lambda v: "▲" if v > 0 else "▼" if v < 0 else "■"
     c7c = "#3ddc84" if c7 > 0.5 else "#ff5c6a" if c7 < -0.5 else "#c9cfd8"
     return (f'<a class="mcard" href="{href}" data-tick="{a["tick"].lower()}" style="--cc:{CAT[a["section"]]}"><span class="mh">{logo(a["tick"])}<span><b>{nm}</b><small>{SHOWT.get(a["tick"], a["tick"])}</small></span></span>'
-            f'<span class="mp">{_price(a)}</span>'
+            f'<span class="mcl">{_cl(a, lang)}</span><span class="mp">{_pp(a)}</span>'
             f'<span class="mc" style="color:{col}">{ar(c30)} {abs(c30):.1f}% <em>{tr("d30", lang)}</em></span>'
             f'<span class="m7" style="color:{c7c}">{ar(c7)} {abs(c7):.1f}% <em>{tr("d7", lang)}</em></span>'
             f'<span class="mpill" style="color:{col};background:{bg}">● {tr(d, lang)}</span>'
@@ -176,7 +189,10 @@ html body .shi:hover{transform:scale(1.08);filter:brightness(1.1)}html body .shi
 .mcard:hover,.scard:hover{transform:translateY(-2px)}
 .mh{display:flex;align-items:center;gap:11px}.mh b{display:block;font:800 18px Inter,sans-serif;line-height:1.15}.mh small{color:#9aa3b2;font:700 13.5px Inter,sans-serif}
 .hlg{width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
-.mp{font:800 26px Inter,sans-serif;margin:13px 0 3px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mp{font:800 26px Inter,sans-serif;margin:4px 0 6px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mcl{margin-top:13px;font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9aa3b2}
+.ppx{display:inline-block;background:#fff;color:#111418;border:5px solid var(--rc,#9aa0a6);border-radius:999px;padding:2px 14px;font:700 21px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ppx.s{border-width:3px;padding:1px 10px;font-size:16px}
 .mc{font:800 16px Inter,sans-serif}.m7{font:700 14px Inter,sans-serif;margin-top:2px}.mc em,.m7 em{font-style:normal;color:#9aa3b2;font-weight:600}
 .mpill{align-self:flex-start;margin-top:10px;font:800 14px Inter,sans-serif;border-radius:999px;padding:5px 11px}
 .mtag{font:600 13.5px Inter,sans-serif;color:#c9cfd8;margin-top:7px}
@@ -209,7 +225,7 @@ def _rows(A, lang, pre):
         st = tr("bottom", lang).split(" · ")[-1].capitalize() if a.get("phase") == "Bottoming" else tr(d, lang)
         href = LINK.get(a["tick"], "#" + a["tick"].lower()); href = (pre + href) if href.startswith("/") else href
         out.append(f'<a class="trow" href="{href}"><i style="background:{col}"></i><span class="tn"><b>{nm}</b><small style="color:{col}">{st}</small></span>'
-                   f'<span class="tv"><b>{_price(a)}</b><small style="color:{col}">{"▲" if c30 > 0 else "▼"} {abs(c30):.1f}% · {tr("d30", lang)}</small></span></a>')
+                   f'<span class="tv"><b>{_pp(a, True)}</b><small style="color:{col}">{"▲" if c30 > 0 else "▼"} {abs(c30):.1f}% · {tr("d30", lang)}</small></span></a>')
     return "".join(out)
 
 PIC = {"en": ("Today's picture", "Download today's picture", "Every market in one image. Save it or share it."),
