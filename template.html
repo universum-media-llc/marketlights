@@ -719,7 +719,8 @@ const PCOL = {Falling:'var(--red)', Bottoming:'var(--red)', Consolidating:'var(-
 const CURS = [['USD','US dollar'],['EUR','Euro'],['GBP','British pound'],['THB','Thai baht'],['JPY','Japanese yen'],['KRW','Korean won'],['CNY','Chinese yuan'],['INR','Indian rupee'],['RUB','Russian ruble'],['BRL','Brazilian real'],['MXN','Mexican peso'],['CAD','Canadian dollar'],['AUD','Australian dollar'],['CHF','Swiss franc'],['SGD','Singapore dollar']];
 const FX = (() => {
   let code = 'USD', rates = {USD: 1}, src = D.fx_date ? 'Federal Reserve, ' + D.fx_date : '';
-  Object.entries(D.fx || {}).forEach(([c, f]) => { const n = (f && typeof f === 'object') ? +f.now : +f; if (n > 0) rates[c] = (f && typeof f === 'object' && !f.inv) ? 1 / n : n; });
+  Object.entries(D.fx_rates || {}).forEach(([c, f]) => { if (+f > 0) rates[c] = +f; });
+  Object.entries(D.fx || {}).forEach(([c, f]) => { if (D.fx_rates && D.fx_rates[c]) return; const n = (f && typeof f === 'object') ? +f.now : +f; if (n > 0) rates[c] = (f && typeof f === 'object' && !f.inv) ? 1 / n : n; });
   try {
     code = localStorage.getItem('ml_cur') || 'USD';
     const live = JSON.parse(localStorage.getItem('ml_fxlive') || 'null');
