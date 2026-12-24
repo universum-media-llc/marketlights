@@ -149,8 +149,20 @@ def fx_rates():
     rates, last = {}, ""
     for cur, (sid, inverted) in FX_SERIES.items():
         try:
-            txt = urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=" +
-                                         (dt.date.today() - dt.timedelta(days=40)).isoformat(), timeout=30).read().decode()
+            key = os.environ.get("FRED_API_KEY", "").strip()
+            start = (dt.date.today() - dt.timedelta(days=40)).isoformat()
+            txt = None
+            if key:  # official FRED API when the key is set; same CSV layout as the public link
+                try:
+                    url = ("https://api.stlouisfed.org/fred/series/observations?series_id=" + sid +
+                           "&api_key=" + key + "&file_type=json&observation_start=" + start)
+                    obs = json.loads(urllib.request.urlopen(url, timeout=30).read().decode())["observations"]
+                    txt = "observation_date," + sid + "\n" + "".join(f"{o['date']},{o['value']}\n" for o in obs)
+                except Exception as e:
+                    print("fx api fail", cur, str(e).replace(key, "***")[:120])
+            if not txt:
+                txt = urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd=" + start,
+                                             timeout=30).read().decode()
             rows = [r for r in _c.reader(io.StringIO(txt))][1:]
             rows = [r for r in rows if len(r) == 2 and r[1] not in ("", ".")]
             v = float(rows[-1][1]); rates[cur] = 1 / v if inverted else v; last = max(last, rows[-1][0])

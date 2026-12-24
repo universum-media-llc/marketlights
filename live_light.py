@@ -26,6 +26,31 @@ import time, shutil
 CACHE = os.path.join(HERE, "cache")
 os.makedirs(CACHE, exist_ok=True)
 
+# FRED downloads. With the FRED_API_KEY secret set, use the official FRED API (more reliable from
+# GitHub's servers); otherwise, or if the API fails, use the public CSV link as before.
+# Both return the same CSV layout: "observation_date,<SERIES>" then one "date,value" row per day.
+def fred_csv(sid, start=None, timeout=25):
+    import urllib.request, urllib.parse, json as _j
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        try:
+            q = {"series_id": sid, "api_key": key, "file_type": "json"}
+            if start:
+                q["observation_start"] = start
+            url = "https://api.stlouisfed.org/fred/series/observations?" + urllib.parse.urlencode(q)
+            obs = _j.loads(urllib.request.urlopen(url, timeout=timeout).read().decode())["observations"]
+            if len(obs) > 1:
+                return "observation_date," + sid + "\n" + "".join(f"{o['date']},{o['value']}\n" for o in obs)
+        except Exception as e:
+            print("fred api", sid, "failed:", str(e).replace(key, "***")[:120])
+    try:
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}" + (f"&cosd={start}" if start else "")
+        return urllib.request.urlopen(url, timeout=timeout).read().decode()
+    except Exception as e:
+        print("fred csv", sid, "failed:", str(e)[:120])
+        return None
+
+
 def _good(path):
     try:
         with open(path, encoding="utf-8", errors="ignore") as fh:
@@ -38,7 +63,12 @@ def _good(path):
 for f, url in GET.items():
     dst = os.path.join(DATA, f)
     for attempt in range(5):
-        subprocess.run(["curl", "-s", "-L", "-m", "90", "-o", dst, url])
+        if f == "dollar.csv":  # FRED: API with key when available
+            _t = fred_csv("DTWEXBGS", timeout=90)
+            if _t:
+                open(dst, "w").write(_t)
+        else:
+            subprocess.run(["curl", "-s", "-L", "-m", "90", "-o", dst, url])
         if _good(dst):
             break
         print("retry", f, attempt + 1)
@@ -57,7 +87,9 @@ for sid in ("SP500", "NASDAQCOM", "DJIA", "DGS10", "VIXCLS", "DCOILWTICO", "DCOI
     _dst = os.path.join(DATA, f"fred_{sid}.csv")
     _ok = False
     for _try in range(0 if time.time() - _fred_t0 > 360 else 2):  # FRED sometimes hangs on GitHub servers
-        subprocess.run(["curl", "-s", "-L", "--connect-timeout", "10", "-m", "25", "-o", _dst, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}"])
+        _t = fred_csv(sid)
+        if _t:
+            open(_dst, "w").write(_t)
         try:
             with open(_dst, encoding="utf-8", errors="ignore") as _fh:
                 _txt = _fh.read()
