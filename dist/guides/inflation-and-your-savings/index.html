@@ -529,6 +529,9 @@ footer.band{padding-bottom:90px!important}
 /* minimum readable size: nothing under 14px */
 .scale .ticks span,.tile .lab,.tile .zones span,.tile .lgv span,.thermo .lab,.seg button,.board a b,.mkstats small,th,.rel a,.dends span,.pxl small,.subnav span{font-size:14px!important}
 .board a b{letter-spacing:.04em!important}
+/* thicker frames (24 Dec 2026): outer frame x2, inner boxes x2 in full market colour */
+article.card{border-width:5px!important}
+article.card .tile,article.card .thermo{border-width:2.5px!important;border-style:solid!important;border-color:color-mix(in srgb,var(--cc) 90%,transparent)!important}
 
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .topnav a{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 14px;border:2px solid var(--gl);border-radius:10px;background:var(--panel)}
