@@ -104,6 +104,24 @@ h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:
 .modal .fig{min-height:min(70vh,640px)}
 .modal .x{position:absolute;top:10px;right:10px;border:2.5px solid var(--gl);background:var(--panel);color:var(--ink);border-radius:8px;font:600 14px Inter;padding:6px 12px;cursor:pointer}
 .modal h4{margin:0 0 8px;font:700 22px "Barlow Semi Condensed",Inter,sans-serif}
+/* chart pop-up on phones: full screen, above the bottom menu, scrolls, fits portrait and landscape */
+.modal{z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body:has(.modal){overflow:hidden}
+.chartbox{scroll-margin-top:12px}
+@media(max-width:760px),(max-height:520px){
+ .modal{display:block;padding:0;background:var(--bg)}
+ .modal .box{width:100%;max-width:none;min-height:100vh;min-height:100dvh;border-radius:0;padding:12px 12px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+ .modal .box>.fig,.modal .box>.dfig{flex:1 1 auto;min-height:230px}
+ .modal h4{font-size:20px;padding-right:100px;margin-bottom:6px}
+ .modal .lgv{gap:6px;margin:2px 0 6px}.modal .lgv span{font-size:14px;padding:2px 7px}
+ .modal .lg{margin-top:6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .modal .box{padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+ .modal h4{font-size:18px;margin-bottom:4px}
+ .modal .ctop{margin-bottom:4px!important}
+ .modal .box>.fig{min-height:max(220px,calc(100dvh - 150px))}
+}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:6px}
 .lg span{display:flex;align-items:center;gap:6px}
 .lg i{display:inline-block;width:22px;height:0;border-top:3px solid}
@@ -1138,8 +1156,20 @@ const sigCard = (a) => `
 document.addEventListener('click', (e) => {
   const c = e.target.closest('.sig'); if (!c || e.target.closest('a,button,.qtip,select,input')) return;
   const a = c.querySelector('.sigch'); if (!a) return;
-  const el = document.querySelector(a.getAttribute('href')); if (el) { e.preventDefault(); el.scrollIntoView({behavior: 'smooth', block: 'start'}); history.replaceState(null, '', a.getAttribute('href')); }
+  const id = a.getAttribute('href').slice(1); if (goChart(id, true)) { e.preventDefault(); history.replaceState(null, '', '#' + id); }
 });
+// any link to a market (price, light, "See the chart", other pages) lands on that market's chart, not on its text box
+function goChart(id, smooth) {
+  const c = id && document.getElementById(id); if (!c || !c.matches('article.card')) return false;
+  const ch = c.querySelector('.chartbox') || c;
+  ch.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'}); return true;
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || a.closest('.modal')) return;
+  const id = a.getAttribute('href').slice(1); if (goChart(id, true)) { e.preventDefault(); e.stopPropagation(); history.replaceState(null, '', '#' + id); }
+}, true);
+window.addEventListener('load', () => { const id = location.hash.slice(1); if (id) setTimeout(() => goChart(id, false), 350); });
+window.addEventListener('hashchange', () => goChart(location.hash.slice(1), true));
 
 // silver, platinum, palladium: price only (no light yet: we are still collecting their daily history)
 document.getElementById('row-metals').insertAdjacentHTML('beforeend', (D.metals || []).map((m) => `
