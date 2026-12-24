@@ -63,9 +63,9 @@ TOOLS = [("/gold-price-per-gram/", ("Gold Price per Gram", "Precio del oro por g
          ("/troy-ounce-to-grams/", ("Troy Ounce to Grams", "Onza troy a gramos", "Once troy en grammes")),
          ("/guides/how-to-read-the-gold-price/", ("Guide: how to read the gold price", "Guía: cómo leer el precio del oro", "Guide : comment lire le prix de l'or"))]
 
-CSS = """<style>.mk{max-width:860px}.mk .lead{color:var(--mute)}.mkcard{border:1px solid var(--gl);border-radius:16px;background:var(--panel);padding:18px 20px;margin-top:18px}
+CSS = """<style>.mk{max-width:860px}.mk .lead{color:var(--mute)}.mkcard{border:2.5px solid var(--gl);border-radius:16px;background:var(--panel);padding:18px 20px;margin-top:18px}
 .mklight{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mklight b.pill{font:800 15px Inter,sans-serif;letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:2px solid var(--pc);color:var(--pc)}
-.mkstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.mkstats div{border:1px solid var(--gl);border-radius:12px;padding:10px 12px}
+.mkstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.mkstats div{border:2.5px solid color-mix(in srgb,var(--rc,#9aa0a6) 70%,transparent);border-radius:12px;padding:10px 12px}
 .mkstats small{display:block;color:var(--mute);font-size:14px;text-transform:uppercase;letter-spacing:.06em}.mkstats b{font-size:20px}
 .mkstats b.ppx{display:inline-block;margin-top:6px;background:#fff;color:#111418!important;border:5px solid var(--rc,#ffd24a);border-radius:999px;padding:2px 14px;font:700 20px/1.2 Inter,sans-serif!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mkcard svg{width:100%;height:auto;display:block}.mklinks{display:flex;flex-wrap:wrap;gap:8px}.mklinks a{padding:7px 12px;border:1px solid var(--gl);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
