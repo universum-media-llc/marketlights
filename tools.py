@@ -616,7 +616,7 @@ RAINBOW_TOOL = """
   <div class="twrap"><table class="ttable" id="rb_hist" style="--cc:#4fa3ff"></table></div>
 </section>
 <style>
-.rbtip{position:absolute;pointer-events:none;background:var(--panel2,#15181c);border:1px solid var(--gl);border-radius:10px;padding:8px 10px;font:600 13px Inter,sans-serif;line-height:1.4;white-space:nowrap;z-index:3}
+.rbtip{position:absolute;pointer-events:none;background:var(--panel2,#15181c);border:2.5px solid var(--gl);border-radius:10px;padding:8px 10px;font:600 13px Inter,sans-serif;line-height:1.4;white-space:nowrap;z-index:3}
 .rbtip b{font-weight:800}
 #rb_table td:first-child i,#rb_hist td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 #rb_table tr.now td{background:color-mix(in srgb,var(--amb) 14%,transparent);font-weight:800}

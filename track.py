@@ -50,7 +50,7 @@ def body(data, lang):
     p = "" if lang == "en" else f"/{lang}"
     summ = TX["sum"][i].replace("{w}", str(w)).replace("{n}", str(n)).replace("{d}", str(dd))
     return ('<style>.tr{max-width:980px}.trt{width:100%;border-collapse:collapse;font-size:15px}.trt th,.trt td{padding:9px 10px;border-bottom:1px solid var(--gl);text-align:left;vertical-align:top}'
-            '.trt th{font-size:13.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.trw{overflow-x:auto;border:1px solid var(--gl);border-radius:16px;background:var(--panel);padding:8px 12px;margin-top:18px}</style>'
+            '.trt th{font-size:13.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.trw{overflow-x:auto;border:2.5px solid var(--gl);border-radius:16px;background:var(--panel);padding:8px 12px;margin-top:18px}</style>'
             f'<div class="prose tr"><h1 class="disp">{TX["h1"][i]}</h1><p class="lead">{TX["lead"][i]}</p><p style="font-size:19px;font-weight:700">{summ}</p></div>'
             f'<div class="trw tr"><table class="trt"><thead><tr><th>{TX["h_m"][i]}</th><th>{TX["h_p"][i]}</th><th colspan="2">{TX["h_t"][i]}<br>{TX["h_g"][i]} · {TX["h_d"][i]}</th>'
             f'<th colspan="2">{TX["h_h"][i]}<br>{TX["h_g"][i]} · {TX["h_d"][i]}</th><th>{TX["h_b"][i]} <span style="text-transform:none">{TX["h_a"][i]}</span></th></tr></thead><tbody>{rows}</tbody></table></div>'

@@ -62,7 +62,7 @@ def write_all(here, tpl, D, slugs):
         p = "" if lang == "en" else "/" + lang
         title, desc, h1, intro, more = INDEX[lang]
         cards = "".join(f'<a class="gcard" href="{p}/news/{n["slug"]}/">{_img((n.get("img") or ("", ""))[0], (n.get("img") or ("", ""))[1], 480, 280, False)}'
-                        f'<div><span style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);border:1px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">📅 {_date(n["date"], lang)}</span><h2 class="disp">{n[lang][0]}</h2><p>{n[lang][1]}</p><span>{more}</span></div></a>' for n in items)
+                        f'<div><span style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);border:2.5px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">📅 {_date(n["date"], lang)}</span><h2 class="disp">{n[lang][0]}</h2><p>{n[lang][1]}</p><span>{more}</span></div></a>' for n in items)
         body = _g.CSS + f'<div class="prose guide"><h1 class="disp">{h1}</h1><p class="lead">{intro}</p></div><div class="glist">{cards}</div>'
         out_pages = [("news", f"{title} · MarketLights", desc, body)]
         for n in items:
@@ -70,7 +70,7 @@ def write_all(here, tpl, D, slugs):
             pic = _img((n.get("img") or ("", ""))[0], (n.get("img") or ("", ""))[1], 1200, 560, True)
             src = "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{s}</a></li>' for s, u in n.get("sources", []))
             others = "".join([f'<li><a href="{p}/news/{o["slug"]}/">{o[lang][0]}</a> <span style="color:var(--mute)">· {_date(o["date"], lang)}</span></li>' for o in items if o is not n][:8])
-            body = (_g.CSS + f'<style>.newsart{{display:block!important;max-width:780px}}.newsart>*{{max-width:100%}}.newsart h1{{margin:4px 0 16px}}.newsart h2{{margin:28px 0 10px}}.newsart p,.newsart li{{font-size:17px;line-height:1.65}}</style><article class="prose guide newsart"><span style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);border:1px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">📅 {_date(n["date"], lang)}</span><h1 class="disp">{t}</h1>{pic}{b}'
+            body = (_g.CSS + f'<style>.newsart{{display:block!important;max-width:780px}}.newsart>*{{max-width:100%}}.newsart h1{{margin:4px 0 16px}}.newsart h2{{margin:28px 0 10px}}.newsart p,.newsart li{{font-size:17px;line-height:1.65}}</style><article class="prose guide newsart"><span style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:rgba(255,210,74,.14);border:2.5px solid #ffd24a;color:#ffd24a;font:700 15px Inter,sans-serif">📅 {_date(n["date"], lang)}</span><h1 class="disp">{t}</h1>{pic}{b}'
                     + (f'<h2 class="disp">{SRC[lang]}</h2><ul>{src}</ul>' if src else "")
                     + f'<p style="margin-top:26px;color:var(--mute)"><i>{_g.NOTE[lang]}</i></p>'
                     + (f'<h2 class="disp">{MORE[lang]}</h2><ul>{others}</ul>' if others else "")

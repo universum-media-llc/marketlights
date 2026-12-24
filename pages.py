@@ -21,10 +21,10 @@ TOOL_GROUPS = [
     ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters"), ("#calculator", "Calculator"), ("/widget/", "Free Widget")]),
 ]
 TOOLBAR_CSS = """<style>
-.toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:1px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
+.toolbar{display:grid;gap:9px;margin-top:16px;padding:12px 14px;border:2.5px solid var(--gl,var(--line));border-radius:12px;background:var(--panel)}
 .toolbar .tgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .toolbar .tgrp>span{font:800 14px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc);min-width:118px}
-.toolbar .tgrp a{font:700 13px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:6px 11px;border:1px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--tc) 8%,transparent);white-space:nowrap}
+.toolbar .tgrp a{font:700 13px Inter,sans-serif;color:var(--ink);text-decoration:none;padding:6px 11px;border:2.5px solid color-mix(in srgb,var(--tc) 45%,var(--line));border-radius:999px;background:color-mix(in srgb,var(--tc) 8%,transparent);white-space:nowrap}
 .toolbar .tgrp a:hover,.toolbar .tgrp a.on{border-color:var(--tc);color:var(--tc)}
 @media(max-width:600px){.toolbar{padding:10px}.toolbar .tgrp>span{min-width:100%;margin-bottom:-1px}.toolbar .tgrp a{font-size:14px;padding:6px 10px}}
 </style>"""
@@ -62,7 +62,7 @@ EXTRA_CSS = """
 .cvin input{width:170px}
 .cvin input:focus,.cvin select:focus{outline:none;border-color:var(--cc)}
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.res div{border:1px solid var(--gl);border-radius:10px;background:var(--panel);padding:10px 12px}
+.res div{border:2.5px solid var(--gl);border-radius:10px;background:var(--panel);padding:10px 12px}
 .res b{display:block;font:700 22px "Barlow Semi Condensed",Inter,sans-serif;font-variant-numeric:tabular-nums;word-break:break-all}
 .res span{font:800 14px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .res div.src{border-color:var(--cc)}
@@ -82,7 +82,7 @@ EXTRA_CSS = """
 .cexpr{font:600 15px Inter,sans-serif;color:var(--mute);min-height:20px;word-break:break-all}
 .cout{display:block;font:700 38px/1.1 "Barlow Semi Condensed",Inter,sans-serif;color:var(--ink);word-break:break-all}
 .ckeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ckeys button{font:700 22px Inter,sans-serif;padding:14px 0;border-radius:10px;border:1px solid var(--gl);background:var(--panel);color:var(--ink);cursor:pointer}
+.ckeys button{font:700 22px Inter,sans-serif;padding:14px 0;border-radius:10px;border:2.5px solid var(--gl);background:var(--panel);color:var(--ink);cursor:pointer}
 .ckeys button:hover{border-color:var(--cc)}
 .ckeys .cfn{color:var(--mute)}.ckeys .cop{color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--panel))}
 .ckeys .ceq{background:var(--cc);color:#0b1020;border-color:var(--cc)}
@@ -110,12 +110,12 @@ CALC_WIDGET = """
 .fcalc[hidden]{display:none}
 .fcalc header{display:flex;align-items:center;justify-content:space-between;cursor:move;user-select:none}
 .fcalc header b{font:700 22px "Barlow Semi Condensed",Inter,sans-serif;color:#8fb3ff;text-transform:uppercase;letter-spacing:.02em}
-.fcalc header button{background:none;border:1px solid #2a2e33;color:#eef0f2;border-radius:8px;font:700 14px Inter,sans-serif;padding:5px 10px;cursor:pointer}
+.fcalc header button{background:none;border:2.5px solid #2a2e33;color:#eef0f2;border-radius:8px;font:700 14px Inter,sans-serif;padding:5px 10px;cursor:pointer}
 .fcalc .fdisp{border:2px solid #8fb3ff;border-radius:12px;background:#0f1113;padding:8px 12px;text-align:right;min-height:76px;display:grid;align-content:end}
 .fcalc .fexpr{font:600 14px Inter,sans-serif;color:#a3a9b0;min-height:18px;word-break:break-all}
 .fcalc .fout{font:700 34px/1.1 "Barlow Semi Condensed",Inter,sans-serif;color:#eef0f2;word-break:break-all}
 .fcalc .fkeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.fcalc .fkeys button{font:700 20px Inter,sans-serif;padding:12px 0;border-radius:10px;border:1px solid #2a2e33;background:#1a1d20;color:#eef0f2;cursor:pointer}
+.fcalc .fkeys button{font:700 20px Inter,sans-serif;padding:12px 0;border-radius:10px;border:2.5px solid #2a2e33;background:#1a1d20;color:#eef0f2;cursor:pointer}
 .fcalc .fkeys button:hover{border-color:#8fb3ff}
 .fcalc .fkeys .fn{color:#a3a9b0}.fcalc .fkeys .op{color:#8fb3ff;background:#1e2533}
 .fcalc .fkeys .eq{background:#8fb3ff;color:#0b1020;border-color:#8fb3ff}
@@ -266,7 +266,7 @@ CONV_BODY = """
 </div>
 <div class="box" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;border-color:var(--usd)">
   <div class="bh" style="margin:0">Your Currency</div>
-  <select id="cur" aria-label="Currency" style="font:700 15px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--gl);border-radius:8px;padding:7px 10px"></select>
+  <select id="cur" aria-label="Currency" style="font:700 15px Inter,sans-serif;background:var(--bg);color:var(--ink);border:2.5px solid var(--gl);border-radius:8px;padding:7px 10px"></select>
   <span id="goldsrc" class="note2"></span>
 </div>
 """ + slot("conv-top", "lead", "728×90 · phone 320×100") + """
