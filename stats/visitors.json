@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-24 13:41",
+ "updated_bangkok": "2026-12-24 16:12",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 16,
@@ -81,18 +81,22 @@
   "to": "2026-12-24 00:00"
  },
  "today_so_far": {
-  "visits": 5,
-  "page_views": 9,
+  "visits": 6,
+  "page_views": 11,
   "countries": [
    [
     "TH",
     5
+   ],
+   [
+    "US",
+    1
    ]
   ],
   "pages": [
    [
     "/",
-    6
+    8
    ],
    [
     "/es/",
@@ -106,7 +110,7 @@
   "sources": [
    [
     "direct",
-    5
+    6
    ],
    [
     "marketlights.net",
@@ -117,10 +121,14 @@
    [
     "mobile",
     5
+   ],
+   [
+    "desktop",
+    1
    ]
   ],
   "from": "2026-12-24 00:00",
-  "to": "2026-12-24 13:41"
+  "to": "2026-12-24 16:12"
  },
  "last_7_days": {
   "visits": 42,
@@ -247,11 +255,11 @@
     40
    ],
    [
-    "/bitcoin-signal-today/",
+    "/contact/",
     20
    ],
    [
-    "/contact/",
+    "/bitcoin-signal-today/",
     20
    ],
    [
