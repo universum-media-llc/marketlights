@@ -19,6 +19,7 @@ ART = {
  "recession-signals-explained": ("photo-1498811008858-d95a730b2ffc", "A Sorry we're closed sign on a shop door"),
  "what-moves-the-gold-price": ("photo-1624365168785-c65be9114821", "Gold coins and gold bars"),
  "ethereum-explained": ("photo-1626162987518-4fee900a9323", "Silver Ether coins on a dark surface"),
+ "solana-explained": ("photo-1590283603385-17ffb3a7f29f", "Crypto trading chart on a screen"),
 }
 
 def art(slug):

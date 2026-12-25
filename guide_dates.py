@@ -19,4 +19,5 @@ DATES = {
  "what-the-vix-tells-you": "2026-12-22",
  "inflation-and-your-savings": "2026-12-22",
  "ethereum-explained": "2026-12-23",
+ "solana-explained": "2026-12-25",
 }
