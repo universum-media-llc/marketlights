@@ -225,7 +225,8 @@ function render() {
   $('stime').textContent = src; if (!oz) return;
   const g = oz / OZ;
   $('s1').textContent = money(g * 0.999, 2);
-  $('sunits').innerHTML = [['1 troy ounce', OZ], ['100 grams', 100], ['1 tola', 11.6638038], ['1 kilogram', 1000]].map(([n, w]) => `<div><b>${money(g * w * 0.999)}</b><span>Fine silver · ${n}</span></div>`).join('');
+  const SLG = (document.documentElement.lang || 'en').slice(0, 2), SU = {en: ['Fine silver', '1 troy ounce', '100 grams', '1 tola', '1 kilogram'], es: ['Plata fina', '1 onza troy', '100 gramos', '1 tola', '1 kilogramo'], fr: ['Argent fin', '1 once troy', '100 grammes', '1 tola', '1 kilogramme']}[SLG] || ['Fine silver', '1 troy ounce', '100 grams', '1 tola', '1 kilogram'];
+  $('sunits').innerHTML = [[SU[1], OZ], [SU[2], 100], [SU[3], 11.6638038], [SU[4], 1000]].map(([n, w]) => `<div><b>${money(g * w * 0.999)}</b><span>${SU[0]} · ${n}</span></div>`).join('');
   document.querySelector('#stable tbody').innerHTML = P.map(([n, p]) => `<tr><td>${n}</td><td>${(p * 100).toFixed(1)}%</td><td>${money(g * p, 2)}</td><td>${money(g * p * 100)}</td><td>${money(g * p * 11.6638038, 2)}</td><td>${money(g * p * 1000)}</td></tr>`).join('');
   const w = num('wq') * num('wu'), p = num('wk');
   $('wout').innerHTML = isFinite(w) ? `<div><b>${money(g * p * w)}</b><span>Silver value</span></div><div><b>${nf(w * p, 3)} g</b><span>Pure silver content</span></div>` : '';
@@ -465,7 +466,13 @@ function render() {
   const gG = goldOz / OZ, sG = silverOz ? silverOz / OZ : null;
   const nG = 85 * gG, nS = sG ? 595 * sG : null;
   $('nis').innerHTML = `<div><b>${money(nG)}</b><span>Gold nisab · 85 g of gold</span></div><div><b>${nS ? money(nS) : '…'}</b><span>Silver nisab · 595 g of silver</span></div><div><b>${money(gG, 2)}</b><span>Gold · per gram (24K)</span></div><div><b>${sG ? money(sG, 2) : '…'}</b><span>Silver · per gram</span></div>`;
-  $('nsrc').textContent = 'Gold: ' + gsrc + ' · Silver: ' + ssrc + '. Many scholars recommend the silver nisab because it is lower, so more people pay and the poor benefit more.';
+  const LG = (document.documentElement.lang || 'en').slice(0, 2);
+  const W = {es: {'LIVE': 'EN VIVO', 'daily close': 'cierre diario', 'price at last update': 'precio de la última actualización', 'loading': 'cargando'},
+             fr: {'LIVE': 'EN DIRECT', 'daily close': 'clôture quotidienne', 'price at last update': 'prix de la dernière mise à jour', 'loading': 'chargement'}}[LG];
+  const tw = (x) => W ? x.replace(/^(LIVE|daily close|price at last update|loading)/, (m) => W[m]) : x;
+  $('nsrc').textContent = LG === 'es' ? `Oro: ${tw(gsrc)} · Plata: ${tw(ssrc)}. Muchos expertos recomiendan el nisab de la plata porque es más bajo, así más personas pagan y los pobres se benefician más.`
+    : LG === 'fr' ? `Or : ${tw(gsrc)} · Argent : ${tw(ssrc)}. De nombreux savants recommandent le nisab de l'argent, plus bas : davantage de personnes paient et les pauvres en profitent plus.`
+    : 'Gold: ' + gsrc + ' · Silver: ' + ssrc + '. Many scholars recommend the silver nisab because it is lower, so more people pay and the poor benefit more.';
   const used = basis === 'gold' || !nS ? 'gold' : 'silver', nis = used === 'gold' ? nG : nS;  // USD
   const v = (i) => Math.max(0, num(i) || 0);
   const goldVal = fromLoc(0) + v('z_gold') * num('z_gk') * gG, silVal = sG ? v('z_silver') * 0.999 * sG : 0;
