@@ -69,7 +69,11 @@ def draw(here, data, lang):
         c = COL.get(a["phase"], (170, 178, 188))
         d.rounded_rectangle([cx, cy, cx + colw, cy + rowh - 12], radius=14, fill=(30, 33, 37), outline=(58, 63, 70), width=2)
         d.ellipse([cx + 16, cy + 17, cx + 48, cy + 49], fill=c)
-        d.text((cx + 64, cy + 12), a["name"] if i == 0 else NAMES.get(a["name"], (a["name"], a["name"]))[i - 1], font=F(fb, 25), fill=(240, 242, 245))
+        # one colour per market (same as the site, see asset_colors.py / home.py RING)
+        mcol = {"BTC": "#f7931a", "ETH": "#7f9cff", "SOL": "#b98aff", "SPX": "#3d7bff", "NDQ": "#22c1dc", "DJI": "#5ee07a", "PAXG": "#ffd24a",
+                "XAG": "#dfe4ea", "XPT": "#6fe6d8", "XPD": "#ff7ac8", "BRENT": "#ff5a3c", "WTI": "#c98a3a", "NGAS": "#4fd1ff"}.get(a.get("tick"), "#f0f2f5")
+        mcol = tuple(int(mcol[j:j + 2], 16) for j in (1, 3, 5))
+        d.text((cx + 64, cy + 12), a["name"] if i == 0 else NAMES.get(a["name"], (a["name"], a["name"]))[i - 1], font=F(fb, 25), fill=mcol)
         d.text((cx + 64, cy + 41), PHASE.get(a["phase"], (a["phase"],) * 3)[i], font=F(fr, 19), fill=c)
         d.text((cx + colw - 16, cy + 12), _money(a["price"], a.get("unit", "usd")), font=F(fb, 24), fill=(240, 242, 245), anchor="ra")
         ch = a.get("chg30") or 0
