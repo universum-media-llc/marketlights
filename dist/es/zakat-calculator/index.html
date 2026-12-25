@@ -806,6 +806,8 @@ walk(document.body)})();</script>
 
 document.querySelectorAll('.twrap').forEach((w) => { const h = document.createElement('p'); h.className = 'swipe'; h.textContent = 'Swipe the table sideways to see all columns →'; w.before(h); const f = () => h.classList.toggle('on', w.scrollWidth > w.clientWidth + 4); f(); addEventListener('resize', f); });
 }
+
+{ const AC = {"BTC": "#f7931a", "ETH": "#7f9cff", "SOL": "#b98aff", "PAXG": "#ffd24a", "USD": "#85bb65", "SPX": "#3d7bff", "NDQ": "#22c1dc", "DJI": "#5ee07a", "US10Y": "#e0a3ff"}; ['ca', 'cb', 'pc_coin', 'dc_coin'].forEach((id) => { const el = document.getElementById(id); if (!el) return; const paint = () => { el.style.color = AC[el.value] || ''; [...el.options].forEach((o) => { if (AC[o.value]) o.style.color = AC[o.value]; }); }; el.addEventListener('input', paint); el.addEventListener('change', paint); setTimeout(paint, 0); new MutationObserver(paint).observe(el, {childList: true}); }); }
 {
 
 const D = JSON.parse(document.getElementById('data').textContent);
