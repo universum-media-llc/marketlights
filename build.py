@@ -711,6 +711,7 @@ def main():
     try:  # social share picture (og.png, kept in the repository)
         import shutil
         shutil.copy(os.path.join(HERE, "og.png"), os.path.join(HERE, "dist", "og.png"))
+        shutil.copy(os.path.join(HERE, "sc-logo.png"), os.path.join(HERE, "dist", "sc-logo.png"))  # Sovereign Check goldfinch logo
     except Exception as e:
         print("og image missing", e)
     open(os.path.join(HERE, "dist", "ads.txt"), "w").write("google.com, pub-2538570996138469, DIRECT, f08c47fec0942fa0\n")
