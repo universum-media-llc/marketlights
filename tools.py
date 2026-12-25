@@ -181,8 +181,16 @@ def page(h1, intro, tool, explain, faq, rel, cur=False, ad="mid"):
 SWIPE = "\ndocument.querySelectorAll('.twrap').forEach((w) => { const h = document.createElement('p'); h.className = 'swipe'; h.textContent = 'Swipe the table sideways to see all columns →'; w.before(h); const f = () => h.classList.toggle('on', w.scrollWidth > w.clientWidth + 4); f(); addEventListener('resize', f); });\n"
 
 
+# one colour per market, the same everywhere on the site (home cards, charts, tables, buttons)
+ASSET_COL = {"BTC": "#f7931a", "ETH": "#7f9cff", "SOL": "#b98aff", "PAXG": "#ffd24a", "USD": "#85bb65", "SPX": "#3d7bff",
+             "NDQ": "#22c1dc", "DJI": "#5ee07a", "US10Y": "#e0a3ff"}
+ASSET_SEL = ("\n{ const AC = " + json.dumps(ASSET_COL) + "; ['ca', 'cb', 'pc_coin', 'dc_coin'].forEach((id) => { const el = document.getElementById(id); if (!el) return;"
+             " const paint = () => { el.style.color = AC[el.value] || ''; [...el.options].forEach((o) => { if (AC[o.value]) o.style.color = AC[o.value]; }); };"
+             " el.addEventListener('input', paint); el.addEventListener('change', paint); setTimeout(paint, 0); new MutationObserver(paint).observe(el, {childList: true}); }); }\n")
+
+
 def js(code, shared=False):
-    return "<script>\n{\n" + SWIPE + "}\n{\n" + (SHARED_JS if shared else "const D = JSON.parse(document.getElementById('data').textContent);\n") + code + "\n}\n</script>"
+    return "<script>\n{\n" + SWIPE + "}\n" + ASSET_SEL + "{\n" + (SHARED_JS if shared else "const D = JSON.parse(document.getElementById('data').textContent);\n") + code + "\n}\n</script>"
 
 
 NUMJS = r"""
@@ -700,9 +708,8 @@ RAINBOW_FAQ = [
 
 
 # ---------------------------------------------------------------- compare / correlation
-CMP_NAMES = [("BTC", "Bitcoin", "#f7931a"), ("ETH", "Ethereum", "#aeb8e8"), ("SOL", "Solana", "#b98aff"), ("PAXG", "Gold", "#d4af37"),
-             ("USD", "US dollar index", "#85bb65"), ("SPX", "S&P 500", "#4fa3ff"), ("NDQ", "Nasdaq", "#22b5a8"),
-             ("DJI", "Dow Jones", "#9aa7b5"), ("US10Y", "US 10-year yield", "#e0a3ff")]
+CMP_NAMES = [(k, n, ASSET_COL[k]) for k, n in [("BTC", "Bitcoin"), ("ETH", "Ethereum"), ("SOL", "Solana"), ("PAXG", "Gold"),
+             ("USD", "US dollar index"), ("SPX", "S&P 500"), ("NDQ", "Nasdaq"), ("DJI", "Dow Jones"), ("US10Y", "US 10-year yield")]]
 CMP_TOOL = """
 <section class="cv wide" style="--cc:var(--amb);margin-top:22px">
   <header class="chead"><h2 class="disp" style="color:var(--amb)">Compare Two Markets</h2></header>
@@ -730,7 +737,7 @@ $('ca').innerHTML = opts; $('cb').innerHTML = opts;
 const qs = new URLSearchParams(location.search);
 $('ca').value = NM[qs.get('a')] ? qs.get('a') : 'BTC'; $('cb').value = NM[qs.get('b')] ? qs.get('b') : (NM.NDQ ? 'NDQ' : 'PAXG');
 const QUICK = [['BTC', 'NDQ'], ['BTC', 'PAXG'], ['PAXG', 'USD'], ['BTC', 'SPX'], ['NDQ', 'PAXG'], ['PAXG', 'US10Y'], ['SPX', 'USD'], ['BTC', 'ETH']].filter(([a, b]) => NM[a] && NM[b]);
-$('quick').innerHTML = QUICK.map(([a, b]) => `<a href="#" data-a="${a}" data-b="${b}">${NM[a].n.split(' (')[0]} vs ${NM[b].n.split(' (')[0]}</a>`).join('');
+$('quick').innerHTML = QUICK.map(([a, b]) => `<a href="#" data-a="${a}" data-b="${b}"><b style="color:${NM[a].c}">${NM[a].n}</b> <i style="font-style:normal;color:#a3a9b0">vs</i> <b style="color:${NM[b].c}">${NM[b].n}</b></a>`).join('');
 $('quick').querySelectorAll('a').forEach((x) => x.addEventListener('click', (e) => { e.preventDefault(); $('ca').value = x.dataset.a; $('cb').value = x.dataset.b; run(); }));
 const rets = (v, i0, diff) => { const r = []; for (let i = i0 + 1; i < v.length; i++) r.push(v[i] != null && v[i - 1] != null && v[i - 1] > 0 ? (diff ? v[i] - v[i - 1] : v[i] / v[i - 1] - 1) : null); return r; };
 const RT = (k, i0) => rets(C.series[k], i0, k === 'US10Y');
@@ -757,7 +764,10 @@ function run() {
   const base = (v) => { const b0 = v.slice(i0).find((x) => x != null); return v.slice(i0).map((x) => x == null ? null : x / b0 * 100); };
   const ra = base(va), rb = base(vb), r = corr(RT(A, i0), RT(B, i0)), [w, col] = word(r);
   $('cr').textContent = fmtR(r); $('cr').style.color = col; $('cbig').style.borderColor = col;
-  $('cwhy').textContent = `${NM[A].n} and ${NM[B].n}: ${w.toLowerCase()} (daily moves, last ${$('cp').selectedOptions[0].text}).`;
+  const LG = (document.documentElement.lang || 'en').slice(0, 2), nmA = $('ca').selectedOptions[0].text, nmB = $('cb').selectedOptions[0].text, per = $('cp').selectedOptions[0].text;
+  const WT = {es: {'Not enough data': 'no hay datos suficientes', 'Strongly move together': 'se mueven juntos con fuerza', 'Tend to move together': 'tienden a moverse juntos', 'Weak link, same direction': 'vínculo débil, misma dirección', 'No real link': 'sin vínculo real', 'Weak link, opposite directions': 'vínculo débil, direcciones opuestas', 'Tend to move opposite': 'tienden a moverse en sentido contrario', 'Strongly move opposite': 'se mueven en sentido contrario con fuerza'},
+              fr: {'Not enough data': 'pas assez de données', 'Strongly move together': 'évoluent fortement ensemble', 'Tend to move together': 'ont tendance à évoluer ensemble', 'Weak link, same direction': 'lien faible, même sens', 'No real link': 'pas de vrai lien', 'Weak link, opposite directions': 'lien faible, sens opposés', 'Tend to move opposite': 'ont tendance à évoluer en sens inverse', 'Strongly move opposite': 'évoluent fortement en sens inverse'}};
+  $('cwhy').textContent = LG === 'es' ? `${nmA} y ${nmB}: ${WT.es[w]} (movimientos diarios, periodo: ${per}).` : LG === 'fr' ? `${nmA} et ${nmB} : ${WT.fr[w]} (mouvements quotidiens, période : ${per}).` : `${nmA} and ${nmB}: ${w.toLowerCase()} (daily moves, last ${per}).`;
   const pct = (v) => { const e = v[v.length - 1]; return (e >= 100 ? '+' : '') + (e - 100).toFixed(1) + '%'; };
   const ca = NM[A].c, cbb = A === B ? '#ffffff' : NM[B].c;
   lineChart($('cchart'), dates, [{v: ra, c: ca}, {v: rb, c: cbb}], {label: 'Performance compared, rebased to 100', tf: (y) => y.toFixed(0)});
