@@ -217,7 +217,8 @@ SILVER_TOOL = """
   <div class="val" id="wout" style="--cc:var(--amb)"></div>
 </section>"""
 SILVER_JS = r"""
-const OZ = 31.1034768, P = [['Fine silver', 0.999], ['Britannia', 0.958], ['Sterling', 0.925], ['Coin silver', 0.9], ['800 silver', 0.8]];
+const OZ = 31.1034768, PLG = (document.documentElement.lang || 'en').slice(0, 2), PN = {es: ['Plata fina', 'Britannia', 'Plata de ley (sterling)', 'Plata de monedas', 'Plata 800'], fr: ['Argent fin', 'Britannia', 'Argent sterling', 'Argent monétaire', 'Argent 800']}[PLG] || ['Fine silver', 'Britannia', 'Sterling', 'Coin silver', '800 silver'];
+const P = [[PN[0], 0.999], [PN[1], 0.958], [PN[2], 0.925], [PN[3], 0.9], [PN[4], 0.8]];
 let oz = D.silver_close || null, src = D.silver_close ? 'Price at last update (twice a day) · live price loading…' : 'Loading live price…';
 $('wk').innerHTML = P.map(([n, p]) => `<option value="${p}">${n} · ${(p * 100).toFixed(1)}%</option>`).join('');
 function render() {
