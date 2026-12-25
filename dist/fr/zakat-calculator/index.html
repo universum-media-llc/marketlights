@@ -838,7 +838,13 @@ function render() {
   const gG = goldOz / OZ, sG = silverOz ? silverOz / OZ : null;
   const nG = 85 * gG, nS = sG ? 595 * sG : null;
   $('nis').innerHTML = `<div><b>${money(nG)}</b><span>Gold nisab · 85 g of gold</span></div><div><b>${nS ? money(nS) : '…'}</b><span>Silver nisab · 595 g of silver</span></div><div><b>${money(gG, 2)}</b><span>Gold · per gram (24K)</span></div><div><b>${sG ? money(sG, 2) : '…'}</b><span>Silver · per gram</span></div>`;
-  $('nsrc').textContent = 'Gold: ' + gsrc + ' · Silver: ' + ssrc + '. Many scholars recommend the silver nisab because it is lower, so more people pay and the poor benefit more.';
+  const LG = (document.documentElement.lang || 'en').slice(0, 2);
+  const W = {es: {'LIVE': 'EN VIVO', 'daily close': 'cierre diario', 'price at last update': 'precio de la última actualización', 'loading': 'cargando'},
+             fr: {'LIVE': 'EN DIRECT', 'daily close': 'clôture quotidienne', 'price at last update': 'prix de la dernière mise à jour', 'loading': 'chargement'}}[LG];
+  const tw = (x) => W ? x.replace(/^(LIVE|daily close|price at last update|loading)/, (m) => W[m]) : x;
+  $('nsrc').textContent = LG === 'es' ? `Oro: ${tw(gsrc)} · Plata: ${tw(ssrc)}. Muchos expertos recomiendan el nisab de la plata porque es más bajo, así más personas pagan y los pobres se benefician más.`
+    : LG === 'fr' ? `Or : ${tw(gsrc)} · Argent : ${tw(ssrc)}. De nombreux savants recommandent le nisab de l'argent, plus bas : davantage de personnes paient et les pauvres en profitent plus.`
+    : 'Gold: ' + gsrc + ' · Silver: ' + ssrc + '. Many scholars recommend the silver nisab because it is lower, so more people pay and the poor benefit more.';
   const used = basis === 'gold' || !nS ? 'gold' : 'silver', nis = used === 'gold' ? nG : nS;  // USD
   const v = (i) => Math.max(0, num(i) || 0);
   const goldVal = fromLoc(0) + v('z_gold') * num('z_gk') * gG, silVal = sG ? v('z_silver') * 0.999 * sG : 0;
@@ -974,6 +980,7 @@ var P=[['btc',/\b(Bitcoin|BITCOIN|BTC)\b/],['eth',/\b(Ethereum|ETHEREUM|Ether|ET
 ['ngas',/(Natural gas|natural gas|Natural Gas|NATURAL GAS|Gas natural|gas natural|GAS NATURAL|Gaz naturel|gaz naturel|GAZ NATUREL)/],
 ['usd',/(Dólar|dólar|DÓLAR)|\b(Dollar|dollar|DOLLAR)\b/],
 ['crypto',/\b(Crypto|crypto|CRYPTO|Cripto|cripto|CRIPTO|Cryptos|cryptos|Criptos|criptos)\b/]];
+if(LG!=='en'){P.push(['gold',/\b(Gold|GOLD)\b/]);P.push(['xag',/\b(Silver|SILVER)\b/])}  /* English names (PAX Gold, Gold-API) on ES/FR pages too */
 var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|svg|SVG|TITLE|NOSCRIPT|CODE|PRE)$/;
 function rgb(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(',').map(parseFloat);return p.length>3&&p[3]===0?null:p}
 function neutral(el){var c=rgb(getComputedStyle(el).color);if(!c)return false;var mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);return mn>=140&&mx-mn<=40}

@@ -832,7 +832,8 @@ function render() {
   $('stime').textContent = src; if (!oz) return;
   const g = oz / OZ;
   $('s1').textContent = money(g * 0.999, 2);
-  $('sunits').innerHTML = [['1 troy ounce', OZ], ['100 grams', 100], ['1 tola', 11.6638038], ['1 kilogram', 1000]].map(([n, w]) => `<div><b>${money(g * w * 0.999)}</b><span>Fine silver · ${n}</span></div>`).join('');
+  const SLG = (document.documentElement.lang || 'en').slice(0, 2), SU = {en: ['Fine silver', '1 troy ounce', '100 grams', '1 tola', '1 kilogram'], es: ['Plata fina', '1 onza troy', '100 gramos', '1 tola', '1 kilogramo'], fr: ['Argent fin', '1 once troy', '100 grammes', '1 tola', '1 kilogramme']}[SLG] || ['Fine silver', '1 troy ounce', '100 grams', '1 tola', '1 kilogram'];
+  $('sunits').innerHTML = [[SU[1], OZ], [SU[2], 100], [SU[3], 11.6638038], [SU[4], 1000]].map(([n, w]) => `<div><b>${money(g * w * 0.999)}</b><span>${SU[0]} · ${n}</span></div>`).join('');
   document.querySelector('#stable tbody').innerHTML = P.map(([n, p]) => `<tr><td>${n}</td><td>${(p * 100).toFixed(1)}%</td><td>${money(g * p, 2)}</td><td>${money(g * p * 100)}</td><td>${money(g * p * 11.6638038, 2)}</td><td>${money(g * p * 1000)}</td></tr>`).join('');
   const w = num('wq') * num('wu'), p = num('wk');
   $('wout').innerHTML = isFinite(w) ? `<div><b>${money(g * p * w)}</b><span>Silver value</span></div><div><b>${nf(w * p, 3)} g</b><span>Pure silver content</span></div>` : '';
@@ -959,6 +960,7 @@ var P=[['btc',/\b(Bitcoin|BITCOIN|BTC)\b/],['eth',/\b(Ethereum|ETHEREUM|Ether|ET
 ['ngas',/(Natural gas|natural gas|Natural Gas|NATURAL GAS|Gas natural|gas natural|GAS NATURAL|Gaz naturel|gaz naturel|GAZ NATUREL)/],
 ['usd',/(Dólar|dólar|DÓLAR)|\b(Dollar|dollar|DOLLAR)\b/],
 ['crypto',/\b(Crypto|crypto|CRYPTO|Cripto|cripto|CRIPTO|Cryptos|cryptos|Criptos|criptos)\b/]];
+if(LG!=='en'){P.push(['gold',/\b(Gold|GOLD)\b/]);P.push(['xag',/\b(Silver|SILVER)\b/])}  /* English names (PAX Gold, Gold-API) on ES/FR pages too */
 var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|svg|SVG|TITLE|NOSCRIPT|CODE|PRE)$/;
 function rgb(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(',').map(parseFloat);return p.length>3&&p[3]===0?null:p}
 function neutral(el){var c=rgb(getComputedStyle(el).color);if(!c)return false;var mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);return mn>=140&&mx-mn<=40}
