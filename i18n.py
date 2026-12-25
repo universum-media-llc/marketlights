@@ -352,7 +352,7 @@ def static_html(html, lang):
     head, tail = (html[:k], html[k:]) if k > 0 else (html, "")
     i = 0 if lang == "es" else 1
     for en in sorted(STATIC, key=len, reverse=True):
-        head = head.replace(">" + en + "<", ">" + STATIC[en][i] + "<")
+        head = head.replace(">" + en + "<", ">" + STATIC[en][i] + "<").replace("> " + en + "<", "> " + STATIC[en][i] + "<")  # also after an inline tag
     tail = tail.replace("</svg>Calculator</button>", "</svg>" + STATIC["Calculator"][i] + "</button>")  # the calculator sits after the data script
     for en in ("Calculator", "Tap any number on the page to bring it in. Keyboard works too: Enter = equals, Esc = clear."):
         tail = tail.replace(">" + en + "<", ">" + STATIC[en][i] + "<")
