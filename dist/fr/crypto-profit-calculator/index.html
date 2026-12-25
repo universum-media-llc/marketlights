@@ -952,8 +952,8 @@ getLive(); setInterval(getLive, 30000);
 <script>/* market names in their colours */
 (function(){
 var C={"btc": "#f7931a", "eth": "#7f9cff", "sol": "#b98aff", "gold": "#ffd24a", "spx": "#3d7bff", "ndq": "#22c1dc", "dji": "#5ee07a"},LG=(document.documentElement.lang||'en').slice(0,2);
-var P=[['btc',/\b(Bitcoin|BITCOIN|BTC)\b/],['eth',/\b(Ethereum|ETHEREUM|Ether|ETH)\b/],['sol',/\b(Solana|SOLANA)\b/],
-['spx',/(S&P\s?500)/],['ndq',/\b(Nasdaq|NASDAQ)\b/],['dji',/\b(Dow Jones|DOW JONES)\b/],
+var P=[['btc',/\b(Bitcoin|BITCOIN|BTC)\b/],['eth',/\b(Ethereum|ETHEREUM|Ether|ETH)\b/],['sol',/\b(Solana|SOLANA|SOL)\b/],
+['spx',/(S&P\s?500|\bSPX\b)/],['ndq',/\b(Nasdaq|NASDAQ|NDX)\b/],['dji',/\b(Dow Jones|DOW JONES|DJI|DJIA)\b/],
 ['gold',LG==='fr'?/(?:^|[\s(«"])(Or|OR)(?=[\s,.:;!?»)]|$)|(?:[lLdD]['\u2019])(or|OR)\b/:LG==='es'?/\b(Oro|oro|ORO)\b/:/\b(Gold|gold|GOLD)\b/]];
 var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|svg|SVG|TITLE|NOSCRIPT|CODE|PRE)$/;
 function rgb(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(',').map(parseFloat);return p.length>3&&p[3]===0?null:p}
