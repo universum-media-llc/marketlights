@@ -1,6 +1,6 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-25 13:36",
+ "updated_bangkok": "2026-12-25 13:49",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 2,
@@ -72,7 +72,7 @@
   "sources": [],
   "devices": [],
   "from": "2026-12-25 00:00",
-  "to": "2026-12-25 13:36"
+  "to": "2026-12-25 13:49"
  },
  "last_7_days": {
   "visits": 25,
@@ -163,11 +163,11 @@
     20
    ],
    [
-    "/Philosophy.dc",
+    "/Episodes.dc",
     10
    ],
    [
-    "/Episodes.dc",
+    "/Philosophy.dc",
     10
    ],
    [
