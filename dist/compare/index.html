@@ -967,6 +967,7 @@ var P=[['btc',/\b(Bitcoin|BITCOIN|BTC)\b/],['eth',/\b(Ethereum|ETHEREUM|Ether|ET
 ['ngas',/(Natural gas|natural gas|Natural Gas|NATURAL GAS|Gas natural|gas natural|GAS NATURAL|Gaz naturel|gaz naturel|GAZ NATUREL)/],
 ['usd',/(Dólar|dólar|DÓLAR)|\b(Dollar|dollar|DOLLAR)\b/],
 ['crypto',/\b(Crypto|crypto|CRYPTO|Cripto|cripto|CRIPTO|Cryptos|cryptos|Criptos|criptos)\b/]];
+if(LG!=='en'){P.push(['gold',/\b(Gold|GOLD)\b/]);P.push(['xag',/\b(Silver|SILVER)\b/])}  /* English names (PAX Gold, Gold-API) on ES/FR pages too */
 var SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|svg|SVG|TITLE|NOSCRIPT|CODE|PRE)$/;
 function rgb(s){var m=s&&s.match(/rgba?\(([^)]+)\)/);if(!m)return null;var p=m[1].split(',').map(parseFloat);return p.length>3&&p[3]===0?null:p}
 function neutral(el){var c=rgb(getComputedStyle(el).color);if(!c)return false;var mx=Math.max(c[0],c[1],c[2]),mn=Math.min(c[0],c[1],c[2]);return mn>=140&&mx-mn<=40}
