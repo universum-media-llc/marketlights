@@ -304,6 +304,8 @@ footer p{max-width:80ch;margin:0 0 10px}
 .brand i b{width:clamp(16px,2vw,22px)!important;height:clamp(16px,2vw,22px)!important}
 @media(max-width:600px){.brand{font-size:34px!important;gap:12px!important}.brand i{padding:8px 10px!important;gap:6px!important}}
 h1{font-size:clamp(28px,3.8vw,42px)!important;margin:6px 0 12px!important}
+h1.brand{font-size:clamp(36px,5vw,56px)!important;margin:0!important;line-height:normal}
+@media(max-width:600px){h1.brand{font-size:34px!important}}
 .note{font-size:16px!important}
 .infobar{gap:24px!important;margin-top:28px!important}
 .notebox{margin-top:32px!important}
@@ -563,14 +565,14 @@ article.card .tile,article.card .thermo{border-width:2.5px!important;border-styl
 <header class="band">
   <div class="wrap">
     <div class="top">
-      <div class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights<sup class="tm">™</sup></div>
+      <h1 class="brand disp"><i><b style="background:var(--red);box-shadow:0 0 7px var(--red)"></b><b style="background:var(--amb);box-shadow:0 0 7px var(--amb)"></b><b style="background:var(--grn);box-shadow:0 0 7px var(--grn)"></b></i>MarketLights<sup class="tm">™</sup></h1>
       <!--LANGS-->
       <nav class="topnav" aria-label="Main"><a href="/" class="on">Overview</a><a href="#crypto">Crypto</a><a href="#stocks">Stocks</a><a href="#commodities">Commodities</a><a href="#rates">Dollar &amp; Rates</a><a href="#debt">Debt &amp; Recession</a><a href="/compare/">Compare</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
     </div>
     <!--TOOLBAR-->
     <!--PICKER-->
     <div class="box notebox" style="margin-top:16px;margin-bottom:16px">
-    <h1 class="disp" id="lead"></h1>
+    <div class="disp" id="lead"></div>
     <div class="board" id="board"></div>
     <!--SHARE-->
     </div>

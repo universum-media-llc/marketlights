@@ -90,7 +90,7 @@ def faq_html(items):
 
 
 def related(links):
-    return ('<section style="margin-top:34px"><h2 class="disp" style="font-size:22px;text-transform:uppercase;margin:0 0 12px">More Free Tools</h2>'
+    return ('<section style="margin-top:34px"><h2 class="disp" style="font-size:24px;text-transform:uppercase;margin:0 0 12px">More Free Tools</h2>'
             '<div class="rel">' + "".join(f'<a href="{h}">{t}</a>' for h, t in links) + "</div></section>")
 
 
