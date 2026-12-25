@@ -963,7 +963,7 @@ function ok(el){for(var e=el;e&&e.nodeType===1;e=e.parentElement){if(SKIP.test(e
 function first(t){var best=null;P.forEach(function(p){var m=p[1].exec(t);if(m){var w=m[1]||m[2]||m[3];var i=m.index+m[0].indexOf(w);if(best===null||i<best.i)best={i:i,w:w,k:p[0]}}});return best}
 function doNode(n){var t=n.nodeValue;if(!t||t.length<2)return;var f=first(t);if(!f)return;var el=n.parentElement;if(!el||!ok(el))return;
 var frag=document.createDocumentFragment(),rest=t,guard=0;while(rest&&guard++<20){var g=first(rest);if(!g){frag.appendChild(document.createTextNode(rest));break}
-if(g.i)frag.appendChild(document.createTextNode(rest.slice(0,g.i)));var s=document.createElement('span');s.className='acol';s.style.color=C[g.k];s.textContent=g.w;frag.appendChild(s);rest=rest.slice(g.i+g.w.length)}
+if(g.i)frag.appendChild(document.createTextNode(rest.slice(0,g.i)));var s=document.createElement('span');s.className='acol';s.style.setProperty('color',C[g.k],'important');s.style.setProperty('font','inherit','important');s.textContent=g.w;frag.appendChild(s);rest=rest.slice(g.i+g.w.length)}
 n.parentNode.replaceChild(frag,n)}
 function walk(root){if(!root)return;if(root.nodeType===3){doNode(root);return}if(root.nodeType!==1||SKIP.test(root.tagName)||root.classList&&root.classList.contains('acol'))return;
 var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(doNode)}
