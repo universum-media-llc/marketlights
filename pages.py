@@ -56,7 +56,7 @@ EXTRA_CSS = """
 @media(max-width:860px){.convgrid{grid-template-columns:minmax(0,1fr)}}
 .cv{border:3px solid var(--cc);border-radius:18px;background:color-mix(in srgb,var(--cc) 4%,var(--bg));padding:clamp(16px,2.4vw,26px);display:grid;gap:16px;align-content:start}
 .cv.wide{grid-column:1/-1}
-.cv .chead h2{font-size:clamp(22px,2.4vw,30px)}
+.cv .chead h2{font-size:24px}
 .cvin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cvin input,.cvin select{font:700 18px Inter,sans-serif;background:var(--bg);color:var(--ink);border:2px solid var(--gl);border-radius:10px;padding:10px 12px}
 .cvin input{width:170px}

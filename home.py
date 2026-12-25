@@ -79,7 +79,8 @@ DCOL = {"rising": ("#3ddc84", "rgba(61,220,132,.15)"), "side": ("#ffb020", "rgba
 def _price(a):
     p = a.get("price") or 0
     u = "" if a.get("unit") == "pts" or a["tick"] in ("SPX", "NDQ", "DJI") else "$"
-    return u + (f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}")
+    # same rule as the cards and charts (money() in template.html): 0 decimals from 1,000, 2 from 10, else 3
+    return u + (f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}" if p >= 10 else f"{p:,.3f}")
 
 RING = {"BTC": "#f7931a", "ETH": "#7f9cff", "SOL": "#b98aff", "PAXG": "#ffd24a", "XAG": "#e3e7ee", "XPT": "#6fe6d8", "XPD": "#ff7ac8",
         "SPX": "#3d7bff", "NDQ": "#22c1dc", "DJI": "#5ee07a", "BRENT": "#ff5a3c", "WTI": "#c98a3a", "NGAS": "#4fd1ff"}
@@ -158,7 +159,7 @@ def tool_cards(lang, pre):
 
 CSS = """<style>
 .hm{margin-top:18px}
-.hm h2.hs{font:800 28px Inter,sans-serif;margin:26px 2px 12px;display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0}
+.hm h2.hs{font:700 30px "Barlow Semi Condensed",Inter,sans-serif;margin:26px 2px 12px;display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0}
 .hm h2.hs i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--cc)}
 .hm .lgd{font:600 17px Inter,sans-serif;color:#dde2e9;margin:-4px 2px 12px}
 .tcard{background:#181b21;border:2.5px solid #2c3039;border-radius:22px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"th tsh";gap:10px 26px;align-items:end}
@@ -174,7 +175,7 @@ html body .shi:hover{transform:scale(1.08);filter:brightness(1.1)}html body .shi
 .tcard .sharebar>span{grid-column:1/-1;font-size:15px!important}
 .tcard .sharebar a,.tcard .sharebar button{justify-content:center;font-size:14px!important;padding:9px 6px!important;min-height:42px}
 .tcard .sharebar>*:last-child{grid-column:span 2}.tcard .sharebar svg{width:18px!important;height:18px!important;flex:none}
-.tcard h2{font:800 32px/1.15 Inter,sans-serif;margin:0;color:#ffd24a;text-transform:none;letter-spacing:0}
+.tcard h2{font:700 34px/1.15 "Barlow Semi Condensed",Inter,sans-serif;margin:0;color:#ffd24a;text-transform:none;letter-spacing:0}
 .tcard .td{color:#c3cad4;font:700 18px Inter,sans-serif;margin:4px 0 14px}
 .tcard .cnt{display:flex;flex-direction:column;gap:8px}.tcard .cnt .cntl{margin-bottom:2px}
 .crow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;background:#111317;border:2.5px solid #2c3039;border-left:4px solid var(--vc);border-radius:12px;padding:10px 12px}
@@ -212,9 +213,9 @@ body.home #toolbar,body.home #qpick,body.home #board,body.home .boardhint,body.h
 @media(max-width:980px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tcard{grid-template-columns:minmax(0,1fr);grid-template-areas:"th" "tsh";padding:16px}
  .tlist{grid-template-columns:minmax(0,1fr)}.trow b{font-size:17.5px}
- .tcard h2{font-size:23px}.tcard .td{margin-bottom:10px}
+ .tcard h2{font-size:26px}.tcard .td{margin-bottom:10px}
  .mcard,.scard{padding:12px}.mp{font-size:23px;margin-top:11px}.mh b{font-size:16.5px}.mh{gap:9px}.hlg{width:44px;height:44px}.hlg svg{width:44px;height:44px}
- .hm h2.hs{font-size:21px;margin-top:22px}}
+ .hm h2.hs{font-size:24px;margin-top:22px}}
 </style>"""
 
 def _rows(A, lang, pre):
