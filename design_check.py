@@ -35,15 +35,17 @@ JS = r"""() => {
   // 8. section comments big enough
   document.querySelectorAll('.mnote').forEach((m) => { if (vis(m) && parseFloat(getComputedStyle(m).fontSize) < 16.5) bad.push('SECTION COMMENT TOO SMALL'); });
   // 9. one colour per market (rule of 25 Dec 2026): no market name left in white or grey text
-  const MK = /\b(Bitcoin|Ethereum|Solana|Nasdaq|Dow Jones)\b|S&P 500/;
+  const MK = /\b(Bitcoin|Ethereum|Solana|Nasdaq|Dow Jones|Silver|silver|Plata|plata|Platinum|Platino|Platine|Palladium|Paladio|Oil|oil|Brent|WTI|Crypto|crypto|Cripto|cripto|Dollar|dollar)\b|S&P 500|Pétrole|pétrole|Petróleo|petróleo|Dólar|dólar/;
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (tw.nextNode()) { const t = tw.currentNode, e = t.parentElement;
     if (!MK.test(t.nodeValue) || !e || e.closest('script, style, svg, option, select, title, textarea, input, .acol, .tabbar, .langs') || !vis(e)) continue;
     const c = getComputedStyle(e).color.match(/\d+/g).map(Number), mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]);
     if (mn >= 140 && mx - mn <= 40) bad.push('MARKET NAME NOT IN ITS COLOUR: "' + t.nodeValue.trim().slice(0, 40) + '"'); }
   // 10. the market colours are the agreed palette (asset_colors.py), nothing else
-  const PAL = ['rgb(247, 147, 26)', 'rgb(127, 156, 255)', 'rgb(185, 138, 255)', 'rgb(255, 210, 74)', 'rgb(61, 123, 255)', 'rgb(34, 193, 220)', 'rgb(94, 224, 122)'];
-  document.querySelectorAll('.acol').forEach((x) => { const c = getComputedStyle(x).color; if (!PAL.includes(c)) bad.push('MARKET COLOUR OUTSIDE THE PALETTE: ' + x.textContent + ' ' + c); });
+  const PAL = ['rgb(247, 147, 26)', 'rgb(127, 156, 255)', 'rgb(185, 138, 255)', 'rgb(255, 210, 74)', 'rgb(61, 123, 255)', 'rgb(34, 193, 220)', 'rgb(94, 224, 122)',
+               'rgb(111, 230, 216)', 'rgb(255, 122, 200)', 'rgb(255, 90, 60)', 'rgb(201, 138, 58)', 'rgb(79, 209, 255)', 'rgb(133, 187, 101)', 'rgb(168, 85, 247)'];
+  document.querySelectorAll('.acol').forEach((x) => { if (x.classList.contains('acol-xag')) { if (!getComputedStyle(x).backgroundImage.includes('gradient')) bad.push('SILVER NOT METALLIC: ' + x.textContent); return; }
+    const c = getComputedStyle(x).color; if (!PAL.includes(c)) bad.push('MARKET COLOUR OUTSIDE THE PALETTE: ' + x.textContent + ' ' + c); });
   // 11. every capsule in the More menu has its icon on the right; Sovereign Check has its logo
   document.querySelectorAll('#msheet > div > a').forEach((a) => { if (!a.querySelector('.mic')) bad.push('MORE MENU CAPSULE WITHOUT ICON: ' + a.textContent.trim()); });
   const scm = document.querySelector('#msheet a[href*="sovereigncheck.com"]'); if (scm && !scm.querySelector('img[src*="sc-logo"]')) bad.push('SOVEREIGN CHECK WITHOUT LOGO IN MORE MENU');
