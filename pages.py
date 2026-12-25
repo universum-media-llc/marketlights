@@ -16,7 +16,7 @@ NAV = [("/", "Overview"), ("/#crypto", "Crypto"), ("/#stocks", "Stocks"), ("/#co
 
 TOOL_GROUPS = [
     ("Crypto", "var(--c-btc)", [("/bitcoin/", "Bitcoin Today"), ("/ethereum/", "Ethereum Today"), ("/bitcoin-rainbow-chart/", "Bitcoin Rainbow Chart"), ("/bitcoin-signal-today/", "Bitcoin Signal Today"), ("/bitcoin-dca-calculator/", "Bitcoin DCA Calculator"), ("/crypto-profit-calculator/", "Crypto Profit Calculator")]),
-    ("Stocks", "#4f8df7", [("/sp500/", "S&P 500 Today"), ("/compare/", "Compare Markets: Crypto vs Stocks vs Gold")]),
+    ("Stocks", "#3d7bff", [("/sp500/", "S&P 500 Today"), ("/compare/", "Compare Markets: Crypto vs Stocks vs Gold")]),
     ("Commodities", "var(--c-gold)", [("/gold/", "Gold Today"), ("/oil/", "Oil Today"), ("/gold-price-per-gram/", "Gold Price per Gram"), ("/silver-price-per-gram/", "Silver Price per Gram"), ("/zakat-calculator/", "Zakat Calculator"), ("/troy-ounce-to-grams/", "Troy Ounce to Grams")]),
     ("Everyday", "#4fa3ff", [("/currency-converter/", "Currency Converter"), ("/percentage-calculator/", "Percentage Calculator"), ("/rule-of-three-calculator/", "Rule of Three"), ("/kg-to-lbs/", "Kg to Lbs"), ("/convert/", "All Unit Converters"), ("#calculator", "Calculator"), ("/widget/", "Free Widget")]),
 ]
