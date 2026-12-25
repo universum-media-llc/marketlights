@@ -708,6 +708,17 @@ def main():
                 fp = os.path.join(root, fn); h = open(fp).read()
                 if ADS_ID not in h and "</head>" in h and os.sep + "embed" not in root:  # no ads inside the widget shown on other sites
                     open(fp, "w").write(h.replace("</head>", ads_tag + "\n</head>", 1))
+    try:  # one colour per market on every page (asset_colors.py)
+        import asset_colors
+        _ac = asset_colors.tag()
+        for root, _dirs, files in os.walk(os.path.join(HERE, "dist")):
+            for fn in files:
+                if fn.endswith(".html") and os.sep + "embed" not in root:
+                    fp = os.path.join(root, fn); h = open(fp).read()
+                    if "market names in their colours" not in h and "</body>" in h:
+                        open(fp, "w").write(h.replace("</body>", _ac + "\n</body>", 1))
+    except Exception as e:
+        print("market colours FAILED", e)
     try:  # social share picture (og.png, kept in the repository)
         import shutil
         shutil.copy(os.path.join(HERE, "og.png"), os.path.join(HERE, "dist", "og.png"))
