@@ -20,6 +20,7 @@ ART = {
  "what-moves-the-gold-price": ("photo-1624365168785-c65be9114821", "Gold coins and gold bars"),
  "ethereum-explained": ("photo-1626162987518-4fee900a9323", "Silver Ether coins on a dark surface"),
  "solana-explained": ("photo-1590283603385-17ffb3a7f29f", "Crypto trading chart on a screen"),
+ "bitcoin-halving-explained": ("photo-1518546305927-5a555bb7020d", "A gold-coloured Bitcoin coin"),
 }
 
 def art(slug):

@@ -20,4 +20,5 @@ DATES = {
  "inflation-and-your-savings": "2026-12-22",
  "ethereum-explained": "2026-12-23",
  "solana-explained": "2026-12-25",
+ "bitcoin-halving-explained": "2026-12-26",
 }
