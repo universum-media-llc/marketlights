@@ -1,60 +1,10 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-25 16:52",
+ "updated_bangkok": "2026-12-26 08:32",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 6,
-  "page_views": 11,
-  "countries": [
-   [
-    "TH",
-    5
-   ],
-   [
-    "US",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    8
-   ],
-   [
-    "/es/",
-    2
-   ],
-   [
-    "/guides/",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    6
-   ],
-   [
-    "marketlights.net",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    5
-   ],
-   [
-    "desktop",
-    1
-   ]
-  ],
-  "from": "2026-12-24 00:00",
-  "to": "2026-12-25 00:00"
- },
- "today_so_far": {
-  "visits": 11,
-  "page_views": 32,
+  "visits": 12,
+  "page_views": 33,
   "countries": [
    [
     "TH",
@@ -62,13 +12,13 @@
    ],
    [
     "US",
-    3
+    4
    ]
   ],
   "pages": [
    [
     "/",
-    15
+    16
    ],
    [
     "/es/",
@@ -94,7 +44,7 @@
   "sources": [
    [
     "direct",
-    11
+    12
    ],
    [
     "marketlights.net",
@@ -108,27 +58,57 @@
    ],
    [
     "desktop",
-    3
+    4
    ]
   ],
   "from": "2026-12-25 00:00",
-  "to": "2026-12-25 16:52"
+  "to": "2026-12-26 00:00"
  },
- "last_7_days": {
-  "visits": 39,
-  "page_views": 57,
+ "today_so_far": {
+  "visits": 2,
+  "page_views": 2,
   "countries": [
    [
     "US",
-    13
+    2
+   ]
+  ],
+  "pages": [
+   [
+    "/news/us-china-trade-truce-extended-july-2027/",
+    2
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    2
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    2
+   ]
+  ],
+  "from": "2026-12-26 00:00",
+  "to": "2026-12-26 08:32"
+ },
+ "last_7_days": {
+  "visits": 44,
+  "page_views": 83,
+  "countries": [
+   [
+    "TH",
+    17
    ],
    [
-    "CN",
+    "US",
     11
    ],
    [
-    "TH",
-    9
+    "CN",
+    10
    ],
    [
     "CA",
@@ -146,7 +126,7 @@
   "pages": [
    [
     "/",
-    36
+    46
    ],
    [
     "/compare/",
@@ -154,33 +134,25 @@
    ],
    [
     "/es/",
+    8
+   ],
+   [
+    "/fr/compare/",
     4
    ],
    [
     "/guides/",
-    2
+    3
    ],
    [
-    "/embed/es",
-    1
-   ],
-   [
-    "/fr/guides/bitcoin-cycles-explained/",
-    1
+    "/fr/",
+    3
    ]
   ],
   "sources": [
    [
     "direct",
-    34
-   ],
-   [
-    "m.facebook.com",
-    4
-   ],
-   [
-    "lm.facebook.com",
-    1
+    44
    ],
    [
     "marketlights.net",
@@ -190,19 +162,19 @@
   "devices": [
    [
     "mobile",
-    22
+    25
    ],
    [
     "desktop",
-    17
+    19
    ]
   ],
-  "from": "2026-12-18 00:00",
-  "to": "2026-12-25 00:00"
+  "from": "2026-12-19 00:00",
+  "to": "2026-12-26 00:00"
  },
  "last_30_days": {
-  "visits": 290,
-  "page_views": 420,
+  "visits": 300,
+  "page_views": 440,
   "countries": [
    [
     "US",
@@ -210,7 +182,7 @@
    ],
    [
     "TH",
-    60
+    70
    ],
    [
     "SG",
@@ -232,7 +204,7 @@
   "pages": [
    [
     "/",
-    230
+    240
    ],
    [
     "/compare/",
@@ -243,12 +215,12 @@
     20
    ],
    [
-    "/contact/",
+    "/es/",
     20
    ],
    [
-    "/privacy/",
-    10
+    "/contact/",
+    20
    ],
    [
     "/terms/",
@@ -258,7 +230,7 @@
   "sources": [
    [
     "direct",
-    280
+    290
    ],
    [
     "bing.com",
@@ -272,14 +244,14 @@
   "devices": [
    [
     "mobile",
-    220
+    230
    ],
    [
     "desktop",
     70
    ]
   ],
-  "from": "2026-11-25 00:00",
-  "to": "2026-12-25 00:00"
+  "from": "2026-11-26 00:00",
+  "to": "2026-12-26 00:00"
  }
 }
