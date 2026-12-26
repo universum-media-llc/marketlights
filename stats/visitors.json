@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-26 10:01",
+ "updated_bangkok": "2026-12-26 11:17",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 12,
@@ -51,34 +51,56 @@
     0
    ]
   ],
-  "devices": [],
+  "devices": [
+   [
+    "mobile",
+    8
+   ],
+   [
+    "desktop",
+    4
+   ]
+  ],
   "from": "2026-12-25 00:00",
   "to": "2026-12-26 00:00"
  },
  "today_so_far": {
-  "visits": 2,
-  "page_views": 2,
+  "visits": 3,
+  "page_views": 3,
   "countries": [
    [
     "US",
-    2
+    3
    ]
   ],
-  "pages": [],
+  "pages": [
+   [
+    "/news/us-china-trade-truce-extended-july-2027/",
+    2
+   ],
+   [
+    "/",
+    1
+   ]
+  ],
   "sources": [
    [
     "direct",
-    2
+    3
    ]
   ],
   "devices": [
    [
     "mobile",
     2
+   ],
+   [
+    "desktop",
+    1
    ]
   ],
   "from": "2026-12-26 00:00",
-  "to": "2026-12-26 10:01"
+  "to": "2026-12-26 11:17"
  },
  "last_7_days": {
   "visits": 44,
