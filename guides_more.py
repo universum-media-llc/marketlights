@@ -661,6 +661,89 @@ MORE = [
 <li>Le <a href="/fr/crypto-profit-calculator/">calculateur de gains crypto</a>, pour voir ce qu'un mouvement signifierait pour votre propre montant avant d'acheter.</li></ul>
 <p class="note">À but éducatif uniquement, pas un conseil financier. Tout placement peut perdre de la valeur.</p>"""),
  },
+ {"slug": "bitcoin-halving-explained",
+  "en": ("What Is the Bitcoin Halving? A Plain Guide With Real Numbers", "What the Bitcoin halving is, why it happens about every four years, what it did to new supply and miners, what prices did after each one, and what to watch on MarketLights.",
+   """<p class="lead">About every four years, the number of new bitcoins created each day is cut in half. This event is called the <b>halving</b>. It is written into Bitcoin's code, nobody votes on it, and it has happened four times so far. Many people link it to Bitcoin's big boom-and-bust cycles. Here is what it really is, with the numbers.</p>
+<h2 class="disp">Where new bitcoins come from</h2>
+<p>Bitcoin has no central bank. New coins are paid out to <b>miners</b>, the companies that run powerful computers to add a new "block" of transactions to the record roughly every ten minutes. The miner who adds a block receives a fixed number of new bitcoins (the <b>block reward</b>) plus the fees users paid.</p>
+<p>The code says the block reward halves every <b>210,000 blocks</b>. At about 144 blocks a day, that takes close to four years. Because the reward keeps halving, the total supply can never pass <b>21 million</b> coins. The last tiny fraction is expected to be mined around the year 2140.</p>
+<h2 class="disp">The four halvings so far</h2>
+<ul><li><b>28 November 2012</b> (block 210,000): reward from 50 to 25 bitcoins.</li>
+<li><b>9 July 2016</b> (block 420,000): from 25 to 12.5.</li>
+<li><b>11 May 2020</b> (block 630,000): from 12.5 to 6.25.</li>
+<li><b>20 April 2024</b> (block 840,000): from 6.25 to 3.125.</li></ul>
+<p>The next one is due at block 1,050,000, expected around spring 2028, when the reward drops to 1.5625 bitcoins. The exact day depends on how fast blocks arrive, so it can only be estimated.</p>
+<h2 class="disp">A worked example with numbers</h2>
+<p><b>New supply per day.</b> 144 blocks × 6.25 = <b>900</b> new bitcoins a day before April 2024. After it: 144 × 3.125 = <b>450</b> a day. Say one bitcoin costs $90,000. Before the halving, buyers had to absorb 900 × $90,000 = <b>$81 million</b> of new coins every day, mostly sold by miners to pay their bills. After it, only <b>$40.5 million</b>. Over a year that is about 164,000 new coins instead of 328,000.</p>
+<p><b>Supply growth.</b> With nearly 20 million bitcoins already mined, 164,000 new ones a year adds only about <b>0.8%</b> to the supply. That is now slower than the yearly growth of the world's gold stock from mines, often put at around 1.5% to 2%. This is the main reason fans call Bitcoin "harder" than gold.</p>
+<p><b>A miner's income.</b> Imagine a mining company that wins two blocks a month and has costs of $150,000 a month. At the April 2024 price of about $64,000, two blocks paid 12.5 × $64,000 = <b>$800,000</b> the day before the halving. The day after, the same work paid 6.25 × $64,000 = <b>$400,000</b>. Its income halved overnight while its electricity bill did not. Miners with old machines or expensive power can be pushed out, unless the price rises or fees go up.</p>
+<h2 class="disp">What prices did after each halving</h2>
+<p>History shows a pattern, but with shrinking returns. Bitcoin was about $12 at the 2012 halving and reached about $1,150 a year later. It was near $650 in 2016 and peaked near $19,700 in December 2017. It was about $8,600 in 2020 and peaked near $69,000 in November 2021. It was about $64,000 in April 2024 and set a record near $126,000 in October 2025. Roughly: about 95 times, then 30 times, then 8 times, then 2 times.</p>
+<p>Each peak was also followed by a deep fall of more than 75%. So the halving has been a background force, not a guarantee. Read more in <a href="/guides/bitcoin-cycles-explained/">Bitcoin cycles explained</a> and <a href="/guides/anatomy-of-a-bitcoin-crash/">anatomy of a Bitcoin crash</a>.</p>
+<h2 class="disp">Why the effect may be getting smaller</h2>
+<ul><li><b>Everyone knows the date.</b> Markets try to price known events in advance, so a surprise is impossible.</li>
+<li><b>The cut matters less each time.</b> In 2012 the halving removed 3,600 new coins a day; in 2024 it removed 450. Next time it removes 225, against a market now worth trillions of dollars.</li>
+<li><b>Bigger forces now.</b> Flows into US spot Bitcoin funds (ETFs), interest rates and the dollar can move far more money in a day than the new supply does. See <a href="/guides/dollar-rates-and-markets/">the dollar, rates and markets</a>.</li></ul>
+<h2 class="disp">What to watch on MarketLights</h2>
+<ul><li>The <a href="/bitcoin/">Bitcoin page</a>: its light, the price against its 50-day and 200-day averages, and the RSI. These show whether the cycle is heating up or cooling down, which matters more than counting days to the next halving.</li>
+<li>The <a href="/guides/fear-and-greed-index/">fear and greed</a> mood: halving years tend to bring loud headlines, and extreme greed has often come near tops.</li>
+<li>The <a href="/track-record/">track record</a>, to see how past light readings worked through earlier cycles. If you want exposure, <a href="/guides/buy-low-sell-high-in-steps/">buying in steps</a> avoids betting everything on one date.</li></ul>
+<p class="note">Educational only, not financial advice. Bitcoin can lose a large part of its value.</p>"""),
+  "es": ("¿Qué es el halving de Bitcoin? Una guía sencilla con números reales", "Qué es el halving de Bitcoin, por qué ocurre cada cuatro años más o menos, qué hizo con la nueva oferta y los mineros, cómo se movió el precio después de cada uno y qué mirar en MarketLights.",
+   """<p class="lead">Aproximadamente cada cuatro años, la cantidad de bitcoins nuevos que se crean cada día se reduce a la mitad. Este evento se llama <b>halving</b> (reducción a la mitad). Está escrito en el código de Bitcoin, nadie lo vota y ya ha ocurrido cuatro veces. Mucha gente lo relaciona con los grandes ciclos de subidas y caídas de Bitcoin. Veamos qué es en realidad, con números.</p>
+<h2 class="disp">De dónde salen los bitcoins nuevos</h2>
+<p>Bitcoin no tiene banco central. Las monedas nuevas se pagan a los <b>mineros</b>, empresas que usan ordenadores potentes para añadir un nuevo "bloque" de operaciones al registro más o menos cada diez minutos. El minero que añade un bloque recibe una cantidad fija de bitcoins nuevos (la <b>recompensa por bloque</b>) más las comisiones que pagaron los usuarios.</p>
+<p>El código dice que la recompensa se reduce a la mitad cada <b>210.000 bloques</b>. Con unos 144 bloques al día, eso lleva casi cuatro años. Como la recompensa sigue bajando a la mitad, la oferta total nunca podrá superar los <b>21 millones</b> de monedas. Se espera que la última fracción diminuta se mine hacia el año 2140.</p>
+<h2 class="disp">Los cuatro halvings hasta ahora</h2>
+<ul><li><b>28 de noviembre de 2012</b> (bloque 210.000): la recompensa pasó de 50 a 25 bitcoins.</li>
+<li><b>9 de julio de 2016</b> (bloque 420.000): de 25 a 12,5.</li>
+<li><b>11 de mayo de 2020</b> (bloque 630.000): de 12,5 a 6,25.</li>
+<li><b>20 de abril de 2024</b> (bloque 840.000): de 6,25 a 3,125.</li></ul>
+<p>El próximo llegará en el bloque 1.050.000, previsto hacia la primavera de 2028, cuando la recompensa bajará a 1,5625 bitcoins. El día exacto depende de la velocidad a la que lleguen los bloques, así que solo se puede estimar.</p>
+<h2 class="disp">Un ejemplo con números</h2>
+<p><b>Oferta nueva por día.</b> 144 bloques × 6,25 = <b>900</b> bitcoins nuevos al día antes de abril de 2024. Después: 144 × 3,125 = <b>450</b> al día. Supongamos que un bitcoin vale 90.000 $. Antes del halving, los compradores tenían que absorber 900 × 90.000 $ = <b>81 millones de dólares</b> en monedas nuevas cada día, vendidas sobre todo por mineros para pagar sus gastos. Después, solo <b>40,5 millones</b>. En un año son unas 164.000 monedas nuevas en lugar de 328.000.</p>
+<p><b>Crecimiento de la oferta.</b> Con casi 20 millones de bitcoins ya minados, 164.000 nuevos al año suman solo un <b>0,8 %</b> a la oferta. Eso ya es más lento que el crecimiento anual de las reservas mundiales de oro gracias a las minas, que suele estimarse entre el 1,5 % y el 2 %. Por eso sus seguidores dicen que Bitcoin es más "duro" que el oro.</p>
+<p><b>Los ingresos de un minero.</b> Imagina una empresa minera que gana dos bloques al mes y tiene gastos de 150.000 $ al mes. Con el precio de abril de 2024, unos 64.000 $, dos bloques pagaban 12,5 × 64.000 $ = <b>800.000 $</b> el día antes del halving. Al día siguiente, el mismo trabajo pagaba 6,25 × 64.000 $ = <b>400.000 $</b>. Sus ingresos se redujeron a la mitad de la noche a la mañana, pero su factura de electricidad no. Los mineros con máquinas viejas o energía cara pueden quedar fuera, salvo que suba el precio o las comisiones.</p>
+<h2 class="disp">Qué hizo el precio después de cada halving</h2>
+<p>La historia muestra un patrón, pero con ganancias cada vez menores. Bitcoin valía unos 12 $ en el halving de 2012 y llegó a unos 1.150 $ un año después. Estaba cerca de 650 $ en 2016 y tocó techo cerca de 19.700 $ en diciembre de 2017. Valía unos 8.600 $ en 2020 y llegó a cerca de 69.000 $ en noviembre de 2021. Valía unos 64.000 $ en abril de 2024 y marcó un récord cerca de 126.000 $ en octubre de 2025. Más o menos: unas 95 veces, luego 30, luego 8 y luego 2.</p>
+<p>Después de cada techo llegó también una caída profunda de más del 75 %. Así que el halving ha sido una fuerza de fondo, no una garantía. Más en <a href="/es/guides/bitcoin-cycles-explained/">los ciclos de Bitcoin explicados</a> y <a href="/es/guides/anatomy-of-a-bitcoin-crash/">anatomía de una caída de Bitcoin</a>.</p>
+<h2 class="disp">Por qué el efecto podría ser cada vez menor</h2>
+<ul><li><b>Todo el mundo conoce la fecha.</b> Los mercados intentan descontar por adelantado lo que ya se sabe, así que no hay sorpresa posible.</li>
+<li><b>El recorte pesa menos cada vez.</b> En 2012 el halving quitó 3.600 monedas nuevas al día; en 2024 quitó 450. La próxima vez quitará 225, frente a un mercado que ya vale billones de dólares.</li>
+<li><b>Hay fuerzas más grandes.</b> El dinero que entra en los fondos de Bitcoin al contado de EE. UU. (ETF), los tipos de interés y el dólar pueden mover en un día mucho más dinero que la nueva oferta. Ver <a href="/es/guides/dollar-rates-and-markets/">el dólar, los tipos y los mercados</a>.</li></ul>
+<h2 class="disp">Qué mirar en MarketLights</h2>
+<ul><li>La <a href="/es/bitcoin/">página de Bitcoin</a>: su luz, el precio frente a sus medias de 50 y 200 días, y el RSI. Muestran si el ciclo se calienta o se enfría, lo que importa más que contar los días que faltan para el próximo halving.</li>
+<li>El ánimo de <a href="/es/guides/fear-and-greed-index/">miedo y codicia</a>: los años de halving traen titulares ruidosos, y la codicia extrema ha aparecido a menudo cerca de los techos.</li>
+<li>La <a href="/es/track-record/">página de resultados</a>, para ver cómo funcionaron las luces en ciclos anteriores. Si quieres exposición, <a href="/es/guides/buy-low-sell-high-in-steps/">comprar por etapas</a> evita apostarlo todo a una sola fecha.</li></ul>
+<p class="note">Solo con fines educativos, no es asesoramiento financiero. Bitcoin puede perder una gran parte de su valor.</p>"""),
+  "fr": ("Qu'est-ce que le halving du Bitcoin ? Un guide simple avec de vrais chiffres", "Ce qu'est le halving du Bitcoin, pourquoi il arrive environ tous les quatre ans, ce qu'il change pour l'offre nouvelle et les mineurs, ce qu'a fait le prix après chacun, et quoi regarder sur MarketLights.",
+   """<p class="lead">Environ tous les quatre ans, le nombre de nouveaux bitcoins créés chaque jour est divisé par deux. Cet événement s'appelle le <b>halving</b> (division par deux). Il est inscrit dans le code du Bitcoin, personne ne le vote, et il a déjà eu lieu quatre fois. Beaucoup le relient aux grands cycles de hausse et de chute du Bitcoin. Voici ce qu'il est vraiment, chiffres à l'appui.</p>
+<h2 class="disp">D'où viennent les nouveaux bitcoins</h2>
+<p>Le Bitcoin n'a pas de banque centrale. Les nouvelles pièces sont versées aux <b>mineurs</b>, des entreprises qui font tourner des ordinateurs puissants pour ajouter un nouveau « bloc » d'opérations au registre à peu près toutes les dix minutes. Le mineur qui ajoute un bloc reçoit un nombre fixe de bitcoins neufs (la <b>récompense de bloc</b>) plus les frais payés par les utilisateurs.</p>
+<p>Le code prévoit que la récompense est divisée par deux tous les <b>210 000 blocs</b>. À environ 144 blocs par jour, cela prend près de quatre ans. Comme la récompense continue de baisser de moitié, l'offre totale ne pourra jamais dépasser <b>21 millions</b> de pièces. La dernière minuscule fraction devrait être minée vers l'an 2140.</p>
+<h2 class="disp">Les quatre halvings jusqu'ici</h2>
+<ul><li><b>28 novembre 2012</b> (bloc 210 000) : la récompense passe de 50 à 25 bitcoins.</li>
+<li><b>9 juillet 2016</b> (bloc 420 000) : de 25 à 12,5.</li>
+<li><b>11 mai 2020</b> (bloc 630 000) : de 12,5 à 6,25.</li>
+<li><b>20 avril 2024</b> (bloc 840 000) : de 6,25 à 3,125.</li></ul>
+<p>Le prochain aura lieu au bloc 1 050 000, attendu vers le printemps 2028, quand la récompense tombera à 1,5625 bitcoin. Le jour exact dépend de la vitesse d'arrivée des blocs, on ne peut donc que l'estimer.</p>
+<h2 class="disp">Un exemple chiffré</h2>
+<p><b>L'offre nouvelle par jour.</b> 144 blocs × 6,25 = <b>900</b> nouveaux bitcoins par jour avant avril 2024. Après : 144 × 3,125 = <b>450</b> par jour. Disons qu'un bitcoin vaut 90 000 $. Avant le halving, les acheteurs devaient absorber 900 × 90 000 $ = <b>81 millions de dollars</b> de pièces neuves chaque jour, vendues surtout par des mineurs pour payer leurs factures. Après, seulement <b>40,5 millions</b>. Sur un an, cela fait environ 164 000 pièces neuves au lieu de 328 000.</p>
+<p><b>La croissance de l'offre.</b> Avec près de 20 millions de bitcoins déjà minés, 164 000 nouveaux par an n'ajoutent qu'environ <b>0,8 %</b> à l'offre. C'est désormais plus lent que la croissance annuelle du stock mondial d'or grâce aux mines, souvent estimée entre 1,5 % et 2 %. C'est la principale raison pour laquelle ses partisans disent que le Bitcoin est plus « rare » que l'or.</p>
+<p><b>Le revenu d'un mineur.</b> Imaginez une entreprise minière qui gagne deux blocs par mois et dont les coûts sont de 150 000 $ par mois. Au prix d'avril 2024, environ 64 000 $, deux blocs rapportaient 12,5 × 64 000 $ = <b>800 000 $</b> la veille du halving. Le lendemain, le même travail rapportait 6,25 × 64 000 $ = <b>400 000 $</b>. Son revenu a été divisé par deux du jour au lendemain, mais pas sa facture d'électricité. Les mineurs aux machines anciennes ou à l'énergie chère peuvent être évincés, sauf si le prix ou les frais montent.</p>
+<h2 class="disp">Ce qu'a fait le prix après chaque halving</h2>
+<p>L'histoire montre un schéma, mais avec des gains de plus en plus faibles. Le Bitcoin valait environ 12 $ au halving de 2012 et a atteint environ 1 150 $ un an plus tard. Il était proche de 650 $ en 2016 et a culminé près de 19 700 $ en décembre 2017. Il valait environ 8 600 $ en 2020 et a culminé près de 69 000 $ en novembre 2021. Il valait environ 64 000 $ en avril 2024 et a établi un record près de 126 000 $ en octobre 2025. En gros : environ 95 fois, puis 30 fois, puis 8 fois, puis 2 fois.</p>
+<p>Chaque sommet a aussi été suivi d'une chute profonde de plus de 75 %. Le halving a donc été une force de fond, pas une garantie. Pour aller plus loin : <a href="/fr/guides/bitcoin-cycles-explained/">les cycles du Bitcoin expliqués</a> et <a href="/fr/guides/anatomy-of-a-bitcoin-crash/">anatomie d'un krach du Bitcoin</a>.</p>
+<h2 class="disp">Pourquoi l'effet pourrait diminuer</h2>
+<ul><li><b>Tout le monde connaît la date.</b> Les marchés essaient d'intégrer à l'avance ce qui est connu, donc aucune surprise n'est possible.</li>
+<li><b>La baisse pèse moins à chaque fois.</b> En 2012, le halving a retiré 3 600 pièces neuves par jour ; en 2024, il en a retiré 450. La prochaine fois, il en retirera 225, face à un marché qui vaut désormais des milliers de milliards de dollars.</li>
+<li><b>Des forces plus grandes.</b> Les flux vers les fonds Bitcoin au comptant américains (ETF), les taux d'intérêt et le dollar peuvent déplacer en un jour bien plus d'argent que l'offre nouvelle. Voir <a href="/fr/guides/dollar-rates-and-markets/">le dollar, les taux et les marchés</a>.</li></ul>
+<h2 class="disp">Quoi regarder sur MarketLights</h2>
+<ul><li>La <a href="/fr/bitcoin/">page Bitcoin</a> : son feu, le prix par rapport à ses moyennes sur 50 et 200 jours, et le RSI. Ils montrent si le cycle s'échauffe ou se refroidit, ce qui compte plus que de compter les jours jusqu'au prochain halving.</li>
+<li>L'humeur <a href="/fr/guides/fear-and-greed-index/">peur et cupidité</a> : les années de halving apportent des gros titres bruyants, et la cupidité extrême est souvent apparue près des sommets.</li>
+<li>La <a href="/fr/track-record/">page des résultats</a>, pour voir comment les feux ont fonctionné lors des cycles précédents. Si vous voulez vous exposer, <a href="/fr/guides/buy-low-sell-high-in-steps/">acheter par étapes</a> évite de tout miser sur une seule date.</li></ul>
+<p class="note">À but éducatif uniquement, pas un conseil financier. Le Bitcoin peut perdre une grande partie de sa valeur.</p>"""),
+ },
 ]
 
 
