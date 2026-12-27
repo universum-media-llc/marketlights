@@ -1,6 +1,6 @@
 {
  "site": "sovereigncheck.com",
- "updated_bangkok": "2026-12-27 14:12",
+ "updated_bangkok": "2026-12-27 16:01",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 4,
@@ -37,38 +37,38 @@
   "to": "2026-12-27 00:00"
  },
  "today_so_far": {
-  "visits": 3,
-  "page_views": 3,
+  "visits": 5,
+  "page_views": 5,
   "countries": [
    [
     "US",
-    2
+    3
    ],
    [
     "TH",
-    1
+    2
    ]
   ],
   "pages": [
    [
     "/",
-    3
+    5
    ]
   ],
   "sources": [
    [
     "direct",
-    3
+    5
    ]
   ],
   "devices": [
    [
     "desktop",
-    3
+    5
    ]
   ],
   "from": "2026-12-27 00:00",
-  "to": "2026-12-27 14:12"
+  "to": "2026-12-27 16:01"
  },
  "last_7_days": {
   "visits": 26,
