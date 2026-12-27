@@ -1,140 +1,128 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-26 15:59",
+ "updated_bangkok": "2026-12-27 08:32",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 12,
-  "page_views": 33,
+  "visits": 20,
+  "page_views": 20,
   "countries": [
    [
-    "TH",
-    8
+    "US",
+    13
    ],
    [
-    "US",
-    4
+    "TH",
+    3
+   ],
+   [
+    "PE",
+    3
+   ],
+   [
+    "CA",
+    1
    ]
   ],
   "pages": [
    [
     "/",
-    16
+    17
    ],
-   [
-    "/es/",
-    4
-   ],
-   [
-    "/fr/compare/",
-    4
-   ],
-   [
-    "/fr/",
-    2
-   ],
-   [
-    "/track-record/",
-    2
-   ],
-   [
-    "/fr/guides/",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    12
-   ],
-   [
-    "marketlights.net",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    8
-   ],
-   [
-    "desktop",
-    4
-   ]
-  ],
-  "from": "2026-12-25 00:00",
-  "to": "2026-12-26 00:00"
- },
- "today_so_far": {
-  "visits": 4,
-  "page_views": 4,
-  "countries": [
-   [
-    "US",
-    4
-   ]
-  ],
-  "pages": [
    [
     "/news/us-china-trade-truce-extended-july-2027/",
     2
    ],
    [
-    "/",
-    2
+    "/news/us-10-year-treasury-yield-above-5-percent-december-2026/",
+    1
    ]
   ],
   "sources": [
    [
     "direct",
-    4
+    14
+   ],
+   [
+    "m.facebook.com",
+    6
    ]
   ],
   "devices": [
    [
     "mobile",
-    2
+    14
    ],
    [
     "desktop",
-    2
+    6
    ]
   ],
   "from": "2026-12-26 00:00",
-  "to": "2026-12-26 15:59"
+  "to": "2026-12-27 00:00"
  },
- "last_7_days": {
-  "visits": 44,
-  "page_views": 83,
+ "today_so_far": {
+  "visits": 1,
+  "page_views": 1,
   "countries": [
    [
-    "TH",
-    17
-   ],
-   [
     "US",
-    11
-   ],
-   [
-    "CN",
-    10
-   ],
-   [
-    "CA",
-    2
-   ],
-   [
-    "IN",
-    1
-   ],
-   [
-    "VN",
     1
    ]
   ],
   "pages": [
    [
     "/",
-    46
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    1
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    1
+   ]
+  ],
+  "from": "2026-12-27 00:00",
+  "to": "2026-12-27 08:32"
+ },
+ "last_7_days": {
+  "visits": 58,
+  "page_views": 97,
+  "countries": [
+   [
+    "US",
+    23
+   ],
+   [
+    "TH",
+    17
+   ],
+   [
+    "CN",
+    8
+   ],
+   [
+    "PE",
+    3
+   ],
+   [
+    "CA",
+    3
+   ],
+   [
+    "IN",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    59
    ],
    [
     "/compare/",
@@ -149,18 +137,22 @@
     4
    ],
    [
-    "/guides/",
+    "/fr/",
     3
    ],
    [
-    "/fr/",
+    "/guides/",
     3
    ]
   ],
   "sources": [
    [
     "direct",
-    44
+    52
+   ],
+   [
+    "m.facebook.com",
+    6
    ],
    [
     "marketlights.net",
@@ -170,19 +162,19 @@
   "devices": [
    [
     "mobile",
-    25
+    35
    ],
    [
     "desktop",
-    19
+    23
    ]
   ],
-  "from": "2026-12-19 00:00",
-  "to": "2026-12-26 00:00"
+  "from": "2026-12-20 00:00",
+  "to": "2026-12-27 00:00"
  },
  "last_30_days": {
-  "visits": 300,
-  "page_views": 440,
+  "visits": 310,
+  "page_views": 450,
   "countries": [
    [
     "US",
@@ -190,7 +182,7 @@
    ],
    [
     "TH",
-    70
+    80
    ],
    [
     "SG",
@@ -212,11 +204,15 @@
   "pages": [
    [
     "/",
-    240
+    250
    ],
    [
     "/compare/",
     40
+   ],
+   [
+    "/contact/",
+    20
    ],
    [
     "/bitcoin-signal-today/",
@@ -227,11 +223,7 @@
     20
    ],
    [
-    "/contact/",
-    20
-   ],
-   [
-    "/terms/",
+    "/kg-to-lbs/",
     10
    ]
   ],
@@ -239,6 +231,10 @@
    [
     "direct",
     290
+   ],
+   [
+    "m.facebook.com",
+    10
    ],
    [
     "bing.com",
@@ -252,14 +248,14 @@
   "devices": [
    [
     "mobile",
-    230
+    240
    ],
    [
     "desktop",
     70
    ]
   ],
-  "from": "2026-11-26 00:00",
-  "to": "2026-12-26 00:00"
+  "from": "2026-11-27 00:00",
+  "to": "2026-12-27 00:00"
  }
 }

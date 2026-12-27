@@ -1,94 +1,10 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-26 15:59",
+ "updated_bangkok": "2026-12-27 08:32",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 5,
-  "page_views": 7,
-  "countries": [
-   [
-    "US",
-    4
-   ],
-   [
-    "TH",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/Episodes.dc",
-    5
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "m.facebook.com",
-    4
-   ],
-   [
-    "direct",
-    1
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    4
-   ],
-   [
-    "desktop",
-    1
-   ]
-  ],
-  "from": "2026-12-25 00:00",
-  "to": "2026-12-26 00:00"
- },
- "today_so_far": {
-  "visits": 2,
-  "page_views": 2,
-  "countries": [
-   [
-    "TH",
-    1
-   ],
-   [
-    "US",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/Episodes.dc",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    2
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    2
-   ]
-  ],
-  "from": "2026-12-26 00:00",
-  "to": "2026-12-26 15:59"
- },
- "last_7_days": {
-  "visits": 12,
-  "page_views": 39,
+  "visits": 17,
+  "page_views": 241,
   "countries": [
    [
     "US",
@@ -96,39 +12,147 @@
    ],
    [
     "TH",
-    3
+    8
    ]
   ],
   "pages": [
+   [
+    "/Episodes.dc",
+    22
+   ],
    [
     "/The%20Mental%20Architect.dc",
     20
    ],
    [
-    "/Episodes.dc",
+    "/Mind%20Literacy.dc",
     12
    ],
    [
-    "/Library.dc",
+    "/Club%20Galleries.dc",
+    12
+   ],
+   [
+    "/What%20We%20Are.dc",
+    11
+   ],
+   [
+    "/TMA%20Terminology.dc",
+    11
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    17
+   ],
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    14
+   ],
+   [
+    "mobile",
+    3
+   ]
+  ],
+  "from": "2026-12-26 00:00",
+  "to": "2026-12-27 00:00"
+ },
+ "today_so_far": {
+  "visits": 2,
+  "page_views": 3,
+  "countries": [
+   [
+    "US",
+    1
+   ],
+   [
+    "PE",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/Start%20Here.dc",
     2
    ],
    [
-    "/Strays.dc",
-    1
-   ],
-   [
-    "/About.dc",
-    1
-   ],
-   [
-    "/Seti%20Rescue.dc",
+    "/Episodes.dc",
     1
    ]
   ],
   "sources": [
    [
     "direct",
-    8
+    2
+   ],
+   [
+    "thementalarchitect.org",
+    0
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    1
+   ],
+   [
+    "desktop",
+    1
+   ]
+  ],
+  "from": "2026-12-27 00:00",
+  "to": "2026-12-27 08:32"
+ },
+ "last_7_days": {
+  "visits": 26,
+  "page_views": 276,
+  "countries": [
+   [
+    "US",
+    15
+   ],
+   [
+    "TH",
+    11
+   ]
+  ],
+  "pages": [
+   [
+    "/The%20Mental%20Architect.dc",
+    39
+   ],
+   [
+    "/Episodes.dc",
+    32
+   ],
+   [
+    "/Mind%20Literacy.dc",
+    12
+   ],
+   [
+    "/Club%20Galleries.dc",
+    12
+   ],
+   [
+    "/About.dc",
+    12
+   ],
+   [
+    "/TMA%20Terminology.dc",
+    11
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    22
    ],
    [
     "m.facebook.com",
@@ -142,23 +166,23 @@
   "devices": [
    [
     "desktop",
-    8
+    19
    ],
    [
     "mobile",
-    4
+    7
    ]
   ],
-  "from": "2026-12-19 00:00",
-  "to": "2026-12-26 00:00"
+  "from": "2026-12-20 00:00",
+  "to": "2026-12-27 00:00"
  },
  "last_30_days": {
-  "visits": 40,
-  "page_views": 90,
+  "visits": 60,
+  "page_views": 370,
   "countries": [
    [
     "US",
-    30
+    50
    ],
    [
     "TH",
@@ -168,37 +192,37 @@
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    80
+    70
    ],
    [
-    "/Episodes.dc",
-    20
+    "/Club%20Galleries.dc",
+    40
    ],
    [
-    "/Library.dc",
-    20
-   ],
-   [
-    "/Volume%20Blocks.dc",
-    10
-   ],
-   [
-    "/Philanthropy.dc",
-    10
+    "/What%20We%20Are.dc",
+    40
    ],
    [
     "/Strays.dc",
-    10
+    30
+   ],
+   [
+    "/Volume%20Blocks.dc",
+    30
+   ],
+   [
+    "/TMA%20Terminology.dc",
+    30
    ]
   ],
   "sources": [
    [
     "direct",
-    20
+    40
    ],
    [
     "m.facebook.com",
-    10
+    20
    ],
    [
     "thementalarchitect.org",
@@ -207,15 +231,15 @@
   ],
   "devices": [
    [
-    "mobile",
-    20
+    "desktop",
+    40
    ],
    [
-    "desktop",
+    "mobile",
     20
    ]
   ],
-  "from": "2026-11-26 00:00",
-  "to": "2026-12-26 00:00"
+  "from": "2026-11-27 00:00",
+  "to": "2026-12-27 00:00"
  }
 }
