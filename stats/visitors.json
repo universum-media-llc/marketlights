@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-28 11:18",
+ "updated_bangkok": "2026-12-28 14:11",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 3,
@@ -41,14 +41,46 @@
   "to": "2026-12-28 00:00"
  },
  "today_so_far": {
-  "visits": 0,
-  "page_views": 0,
-  "countries": [],
-  "pages": [],
-  "sources": [],
-  "devices": [],
+  "visits": 3,
+  "page_views": 3,
+  "countries": [
+   [
+    "US",
+    2
+   ],
+   [
+    "CN",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/news/oil-heads-for-48-percent-annual-gain-gulf-tanker-attacks-december-2026/",
+    2
+   ],
+   [
+    "/bitcoin-signal-today/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    3
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    2
+   ],
+   [
+    "mobile",
+    1
+   ]
+  ],
   "from": "2026-12-28 00:00",
-  "to": "2026-12-28 11:18"
+  "to": "2026-12-28 14:11"
  },
  "last_7_days": {
   "visits": 59,
