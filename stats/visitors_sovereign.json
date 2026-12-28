@@ -1,86 +1,82 @@
 {
  "site": "sovereigncheck.com",
- "updated_bangkok": "2026-12-27 16:01",
+ "updated_bangkok": "2026-12-28 11:18",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 4,
-  "page_views": 4,
+  "visits": 7,
+  "page_views": 7,
   "countries": [
+   [
+    "TH",
+    4
+   ],
    [
     "US",
     3
-   ],
-   [
-    "TH",
-    1
    ]
   ],
   "pages": [
    [
     "/",
-    4
+    7
    ]
   ],
   "sources": [
    [
     "direct",
-    4
+    7
    ]
   ],
   "devices": [
    [
     "desktop",
-    4
-   ]
-  ],
-  "from": "2026-12-26 00:00",
-  "to": "2026-12-27 00:00"
- },
- "today_so_far": {
-  "visits": 5,
-  "page_views": 5,
-  "countries": [
-   [
-    "US",
-    3
-   ],
-   [
-    "TH",
-    2
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    5
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    5
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    5
+    7
    ]
   ],
   "from": "2026-12-27 00:00",
-  "to": "2026-12-27 16:01"
+  "to": "2026-12-28 00:00"
  },
- "last_7_days": {
-  "visits": 26,
-  "page_views": 26,
+ "today_so_far": {
+  "visits": 2,
+  "page_views": 2,
   "countries": [
    [
     "US",
-    23
+    2
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    2
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    2
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    2
+   ]
+  ],
+  "from": "2026-12-28 00:00",
+  "to": "2026-12-28 11:18"
+ },
+ "last_7_days": {
+  "visits": 31,
+  "page_views": 31,
+  "countries": [
+   [
+    "US",
+    24
    ],
    [
     "TH",
-    2
+    6
    ],
    [
     "CN",
@@ -90,7 +86,7 @@
   "pages": [
    [
     "/",
-    25
+    30
    ],
    [
     "/terms/",
@@ -100,7 +96,7 @@
   "sources": [
    [
     "direct",
-    24
+    29
    ],
    [
     "bing.com",
@@ -114,29 +110,33 @@
   "devices": [
    [
     "desktop",
-    21
+    26
    ],
    [
     "mobile",
     5
    ]
   ],
-  "from": "2026-12-20 00:00",
-  "to": "2026-12-27 00:00"
+  "from": "2026-12-21 00:00",
+  "to": "2026-12-28 00:00"
  },
  "last_30_days": {
-  "visits": 70,
-  "page_views": 70,
+  "visits": 100,
+  "page_views": 100,
   "countries": [
    [
     "US",
-    70
+    90
+   ],
+   [
+    "TH",
+    10
    ]
   ],
   "pages": [
    [
     "/",
-    60
+    90
    ],
    [
     "/fr/",
@@ -146,20 +146,20 @@
   "sources": [
    [
     "direct",
-    70
+    100
    ]
   ],
   "devices": [
    [
     "desktop",
-    50
+    80
    ],
    [
     "mobile",
     20
    ]
   ],
-  "from": "2026-11-27 00:00",
-  "to": "2026-12-27 00:00"
+  "from": "2026-11-28 00:00",
+  "to": "2026-12-28 00:00"
  }
 }

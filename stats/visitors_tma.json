@@ -1,73 +1,15 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-27 16:01",
+ "updated_bangkok": "2026-12-28 11:18",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 17,
-  "page_views": 241,
+  "visits": 3,
+  "page_views": 4,
   "countries": [
-   [
-    "US",
-    9
-   ],
    [
     "TH",
-    8
-   ]
-  ],
-  "pages": [
-   [
-    "/Episodes.dc",
-    22
+    1
    ],
-   [
-    "/The%20Mental%20Architect.dc",
-    20
-   ],
-   [
-    "/Mind%20Literacy.dc",
-    12
-   ],
-   [
-    "/Club%20Galleries.dc",
-    12
-   ],
-   [
-    "/What%20We%20Are.dc",
-    11
-   ],
-   [
-    "/TMA%20Terminology.dc",
-    11
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    17
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    14
-   ],
-   [
-    "mobile",
-    3
-   ]
-  ],
-  "from": "2026-12-26 00:00",
-  "to": "2026-12-27 00:00"
- },
- "today_so_far": {
-  "visits": 2,
-  "page_views": 3,
-  "countries": [
    [
     "US",
     1
@@ -79,18 +21,18 @@
   ],
   "pages": [
    [
-    "/Start%20Here.dc",
+    "/Episodes.dc",
     2
    ],
    [
-    "/Episodes.dc",
-    1
+    "/Start%20Here.dc",
+    2
    ]
   ],
   "sources": [
    [
     "direct",
-    2
+    3
    ],
    [
     "thementalarchitect.org",
@@ -99,38 +41,84 @@
   ],
   "devices": [
    [
-    "mobile",
-    1
+    "desktop",
+    2
    ],
    [
-    "desktop",
+    "mobile",
     1
    ]
   ],
   "from": "2026-12-27 00:00",
-  "to": "2026-12-27 16:01"
+  "to": "2026-12-28 00:00"
+ },
+ "today_so_far": {
+  "visits": 4,
+  "page_views": 4,
+  "countries": [
+   [
+    "TH",
+    3
+   ],
+   [
+    "PE",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/Episodes.dc",
+    2
+   ],
+   [
+    "/Start%20Here.dc",
+    2
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    4
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    3
+   ],
+   [
+    "mobile",
+    1
+   ]
+  ],
+  "from": "2026-12-28 00:00",
+  "to": "2026-12-28 11:18"
  },
  "last_7_days": {
-  "visits": 26,
-  "page_views": 276,
+  "visits": 29,
+  "page_views": 277,
   "countries": [
    [
     "US",
-    15
+    16
    ],
    [
     "TH",
-    11
+    12
+   ],
+   [
+    "PE",
+    1
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    39
+    36
    ],
    [
     "/Episodes.dc",
-    32
+    34
    ],
    [
     "/Mind%20Literacy.dc",
@@ -152,7 +140,7 @@
   "sources": [
    [
     "direct",
-    22
+    25
    ],
    [
     "m.facebook.com",
@@ -166,15 +154,15 @@
   "devices": [
    [
     "desktop",
-    19
+    21
    ],
    [
     "mobile",
-    7
+    8
    ]
   ],
-  "from": "2026-12-20 00:00",
-  "to": "2026-12-27 00:00"
+  "from": "2026-12-21 00:00",
+  "to": "2026-12-28 00:00"
  },
  "last_30_days": {
   "visits": 60,
@@ -239,7 +227,7 @@
     20
    ]
   ],
-  "from": "2026-11-27 00:00",
-  "to": "2026-12-27 00:00"
+  "from": "2026-11-28 00:00",
+  "to": "2026-12-28 00:00"
  }
 }
