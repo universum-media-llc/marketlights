@@ -1,52 +1,14 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-28 16:55",
+ "updated_bangkok": "2026-12-29 02:14",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 3,
-  "page_views": 3,
+  "visits": 5,
+  "page_views": 5,
   "countries": [
    [
     "US",
-    2
-   ],
-   [
-    "BD",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    2
-   ],
-   [
-    "/track-record/",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    3
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    3
-   ]
-  ],
-  "from": "2026-12-27 00:00",
-  "to": "2026-12-28 00:00"
- },
- "today_so_far": {
-  "visits": 4,
-  "page_views": 4,
-  "countries": [
-   [
-    "US",
-    3
+    4
    ],
    [
     "CN",
@@ -61,18 +23,22 @@
    [
     "/bitcoin-signal-today/",
     1
+   ],
+   [
+    "/es/news/oil-heads-for-48-percent-annual-gain-gulf-tanker-attacks-december-2026/",
+    1
    ]
   ],
   "sources": [
    [
     "direct",
-    4
+    5
    ]
   ],
   "devices": [
    [
     "desktop",
-    3
+    4
    ],
    [
     "mobile",
@@ -80,15 +46,25 @@
    ]
   ],
   "from": "2026-12-28 00:00",
-  "to": "2026-12-28 16:55"
+  "to": "2026-12-29 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-29 00:00",
+  "to": "2026-12-29 02:14"
  },
  "last_7_days": {
-  "visits": 59,
-  "page_views": 98,
+  "visits": 63,
+  "page_views": 102,
   "countries": [
    [
     "US",
-    23
+    26
    ],
    [
     "TH",
@@ -96,7 +72,7 @@
    ],
    [
     "CN",
-    8
+    9
    ],
    [
     "PE",
@@ -114,7 +90,7 @@
   "pages": [
    [
     "/",
-    59
+    58
    ],
    [
     "/compare/",
@@ -133,14 +109,14 @@
     3
    ],
    [
-    "/track-record/",
+    "/guides/",
     3
    ]
   ],
   "sources": [
    [
     "direct",
-    53
+    57
    ],
    [
     "m.facebook.com",
@@ -154,56 +130,48 @@
   "devices": [
    [
     "mobile",
-    35
+    36
    ],
    [
     "desktop",
-    24
+    27
    ]
   ],
-  "from": "2026-12-21 00:00",
-  "to": "2026-12-28 00:00"
+  "from": "2026-12-22 00:00",
+  "to": "2026-12-29 00:00"
  },
  "last_30_days": {
   "visits": 300,
-  "page_views": 430,
+  "page_views": 400,
   "countries": [
    [
-    "TH",
-    80
+    "US",
+    90
    ],
    [
-    "US",
-    80
+    "TH",
+    70
+   ],
+   [
+    "CN",
+    70
    ],
    [
     "SG",
     60
    ],
    [
-    "CN",
-    60
-   ],
-   [
     "CO",
-    10
-   ],
-   [
-    "BR",
     10
    ]
   ],
   "pages": [
    [
     "/",
-    240
+    220
    ],
    [
     "/compare/",
-    40
-   ],
-   [
-    "/contact/",
     20
    ],
    [
@@ -215,7 +183,11 @@
     20
    ],
    [
-    "/kg-to-lbs/",
+    "/contact/",
+    20
+   ],
+   [
+    "/guides/us-debt-and-bonds-explained/",
     10
    ]
   ],
@@ -240,14 +212,14 @@
   "devices": [
    [
     "mobile",
-    230
+    220
    ],
    [
     "desktop",
-    70
+    80
    ]
   ],
-  "from": "2026-11-28 00:00",
-  "to": "2026-12-28 00:00"
+  "from": "2026-11-29 00:00",
+  "to": "2026-12-29 00:00"
  }
 }

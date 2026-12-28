@@ -1,64 +1,14 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-28 16:55",
+ "updated_bangkok": "2026-12-29 02:14",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 3,
-  "page_views": 4,
+  "visits": 107,
+  "page_views": 125,
   "countries": [
    [
     "TH",
-    1
-   ],
-   [
-    "US",
-    1
-   ],
-   [
-    "PE",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/Episodes.dc",
-    2
-   ],
-   [
-    "/Start%20Here.dc",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    3
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    2
-   ],
-   [
-    "mobile",
-    1
-   ]
-  ],
-  "from": "2026-12-27 00:00",
-  "to": "2026-12-28 00:00"
- },
- "today_so_far": {
-  "visits": 106,
-  "page_views": 124,
-  "countries": [
-   [
-    "TH",
-    105
+    106
    ],
    [
     "PE",
@@ -68,7 +18,7 @@
   "pages": [
    [
     "/Start%20Here.dc",
-    23
+    24
    ],
    [
     "/The%20Palace.dc",
@@ -94,7 +44,7 @@
   "sources": [
    [
     "direct",
-    106
+    107
    ],
    [
     "thementalarchitect.org",
@@ -104,7 +54,7 @@
   "devices": [
    [
     "desktop",
-    105
+    106
    ],
    [
     "mobile",
@@ -112,55 +62,65 @@
    ]
   ],
   "from": "2026-12-28 00:00",
-  "to": "2026-12-28 16:55"
+  "to": "2026-12-29 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-29 00:00",
+  "to": "2026-12-29 02:14"
  },
  "last_7_days": {
-  "visits": 29,
-  "page_views": 277,
+  "visits": 136,
+  "page_views": 400,
   "countries": [
+   [
+    "TH",
+    118
+   ],
    [
     "US",
     16
    ],
    [
-    "TH",
-    12
-   ],
-   [
     "PE",
-    1
+    2
    ]
   ],
   "pages": [
    [
-    "/The%20Mental%20Architect.dc",
-    36
-   ],
-   [
     "/Episodes.dc",
-    34
+    53
    ],
    [
-    "/Mind%20Literacy.dc",
-    12
+    "/The%20Mental%20Architect.dc",
+    52
    ],
    [
-    "/Club%20Galleries.dc",
-    12
+    "/Start%20Here.dc",
+    33
+   ],
+   [
+    "/The%20Palace.dc",
+    32
+   ],
+   [
+    "/Library.dc",
+    22
    ],
    [
     "/About.dc",
-    12
-   ],
-   [
-    "/TMA%20Terminology.dc",
-    11
+    20
    ]
   ],
   "sources": [
    [
     "direct",
-    25
+    132
    ],
    [
     "m.facebook.com",
@@ -174,40 +134,44 @@
   "devices": [
    [
     "desktop",
-    21
+    127
    ],
    [
     "mobile",
-    8
+    9
    ]
   ],
-  "from": "2026-12-21 00:00",
-  "to": "2026-12-28 00:00"
+  "from": "2026-12-22 00:00",
+  "to": "2026-12-29 00:00"
  },
  "last_30_days": {
-  "visits": 60,
-  "page_views": 370,
+  "visits": 110,
+  "page_views": 440,
   "countries": [
+   [
+    "TH",
+    60
+   ],
    [
     "US",
     50
-   ],
-   [
-    "TH",
-    10
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    70
-   ],
-   [
-    "/Club%20Galleries.dc",
-    40
+    90
    ],
    [
     "/What%20We%20Are.dc",
+    40
+   ],
+   [
+    "/Episodes.dc",
+    40
+   ],
+   [
+    "/Club%20Galleries.dc",
     40
    ],
    [
@@ -217,16 +181,12 @@
    [
     "/Volume%20Blocks.dc",
     30
-   ],
-   [
-    "/TMA%20Terminology.dc",
-    30
    ]
   ],
   "sources": [
    [
     "direct",
-    40
+    90
    ],
    [
     "m.facebook.com",
@@ -240,14 +200,14 @@
   "devices": [
    [
     "desktop",
-    40
+    90
    ],
    [
     "mobile",
     20
    ]
   ],
-  "from": "2026-11-28 00:00",
-  "to": "2026-12-28 00:00"
+  "from": "2026-11-29 00:00",
+  "to": "2026-12-29 00:00"
  }
 }
