@@ -22,4 +22,5 @@ DATES = {
  "solana-explained": "2026-12-25",
  "bitcoin-halving-explained": "2026-12-26",
  "bitcoin-etfs-explained": "2026-12-27",
+ "stablecoins-explained": "2026-12-28",
 }
