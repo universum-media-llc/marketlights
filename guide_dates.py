@@ -23,4 +23,5 @@ DATES = {
  "bitcoin-halving-explained": "2026-12-26",
  "bitcoin-etfs-explained": "2026-12-27",
  "stablecoins-explained": "2026-12-28",
+ "self-custody-wallets": "2026-12-29",
 }

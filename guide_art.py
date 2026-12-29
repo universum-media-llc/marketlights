@@ -23,6 +23,7 @@ ART = {
  "bitcoin-halving-explained": ("photo-1518546305927-5a555bb7020d", "A gold-coloured Bitcoin coin"),
  "bitcoin-etfs-explained": ("photo-1761171720673-a056c26cab31", "A Bitcoin coin resting on a gold bar"),
  "stablecoins-explained": ("photo-1500496733680-167c3db69389", "A one US dollar banknote"),
+ "self-custody-wallets": ("photo-1640161704729-cbe966a08476", "A pile of gold and silver bitcoin coins"),
 }
 
 def art(slug):
