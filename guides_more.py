@@ -987,6 +987,125 @@ MORE = [
 <li>Si vous construisez encore votre position, <a href="/fr/guides/buy-low-sell-high-in-steps/">acheter par étapes</a> va bien avec un transfert de vos cryptos vers votre propre portefeuille tous les quelques mois.</li></ul>
 <p class="note">À but éducatif uniquement, pas un conseil financier. Nous ne recommandons aucune marque de portefeuille ni aucune plateforme ; vérifiez toujours un produit vous-même avant de lui confier de l'argent.</p>"""),
  },
+ {"slug": "candlestick-charts-explained",
+  "en": ("How to Read a Candlestick Chart: Open, Close, Wicks and What They Really Tell You", "What each part of a candlestick means, a worked example with real numbers, how daily candles add up to a weekly one, the few patterns worth knowing, the traps, and what to watch on MarketLights.",
+   """<p class="lead">Open almost any trading app and the price chart is drawn with small red and green bars, not a simple line. These are <b>candlesticks</b>. Each one squeezes four prices into a single shape, so with a little practice you can see in one glance who won a day: the buyers or the sellers. This guide explains how to read them, with a worked example, and where they help and where they mislead.</p>
+<h2 class="disp">Where candlesticks come from</h2>
+<p>The method is usually traced back to rice traders in Japan in the 1700s; a rice merchant named Munehisa Homma is often credited, although historians still debate how much he invented himself. Western traders mostly learned it in 1991, when the analyst Steve Nison published a book on Japanese candlestick charts. Today candlesticks are the default chart for stocks, gold, oil and crypto.</p>
+<h2 class="disp">The four prices inside one candle</h2>
+<p>Every candle covers one period of time: one minute, one hour, one day or one week. Inside that period it records:</p>
+<ul><li><b>Open:</b> the first price of the period.</li>
+<li><b>Close:</b> the last price of the period.</li>
+<li><b>High:</b> the highest price reached.</li>
+<li><b>Low:</b> the lowest price reached.</li></ul>
+<p>The thick part is the <b>body</b>. It runs from the open to the close. If the close is higher than the open, the candle is usually green (or hollow): the price rose during the period. If the close is lower, it is red (or filled): the price fell. The thin lines above and below the body are the <b>wicks</b> (also called shadows). The top of the upper wick is the high; the bottom of the lower wick is the low.</p>
+<p>A simple way to remember it: the body shows where the price <i>ended up</i>; the wicks show where it <i>tried to go</i> and failed to stay.</p>
+<h2 class="disp">A worked example with numbers</h2>
+<p>Imagine one daily Bitcoin candle with these prices (round numbers, for the example only):</p>
+<ul><li>Open: <b>$90,000</b> · High: <b>$93,500</b> · Low: <b>$86,000</b> · Close: <b>$92,000</b></li></ul>
+<p>Now measure it:</p>
+<ul><li><b>Full range</b> (high minus low): $93,500 − $86,000 = <b>$7,500</b>, about 8.3% of the opening price. That is a wild day.</li>
+<li><b>Body</b> (close minus open): $92,000 − $90,000 = <b>$2,000</b>, green. The day ended 2.2% higher.</li>
+<li><b>Lower wick</b> (open minus low, because the candle is green): $90,000 − $86,000 = <b>$4,000</b>. At its worst, the price fell 4.4% below the open.</li>
+<li><b>Upper wick</b> (high minus close): $93,500 − $92,000 = <b>$1,500</b>.</li></ul>
+<p>What the shape tells you: the lower wick is more than half the whole range ($4,000 of $7,500, or 53%). Sellers pushed hard early, but buyers took the price all the way back and closed it above the open. A candle with a small body near the top and a long lower wick is called a <b>hammer</b>. After a long fall it can be an early sign that selling is running out. It is a clue, not a promise.</p>
+<p>Now flip it. If the same day had opened at $92,000 and closed at $90,000, with the same high and low, the body would be red and the long lower wick would mean something weaker: buyers rescued part of the drop but the day still lost money.</p>
+<h2 class="disp">How small candles add up to big ones</h2>
+<p>A weekly candle is just the five daily candles joined together. Say Monday opens at $100, the highest price of the week is $108 on Wednesday, the lowest is $97 on Tuesday, and Friday closes at $104. The weekly candle is: open $100, high $108, low $97, close $104, a green body of $4 with wicks on both sides. This is why the same market can look calm on a weekly chart and chaotic on an hourly one. Longer candles filter out noise; most long-term investors look at daily or weekly candles, not minute ones.</p>
+<h2 class="disp">Three shapes worth knowing</h2>
+<ul><li><b>Long body, short wicks:</b> one side was in control all period. A long green body means buyers never let go; a long red one means sellers did not.</li>
+<li><b>Doji:</b> the open and close are almost the same, so the body is a thin line. Buyers and sellers ended in a draw. After a strong run, a doji shows the move is losing energy.</li>
+<li><b>Engulfing:</b> a candle whose body completely covers the body of the one before it, in the opposite colour. A big green body swallowing a red one after a fall is called bullish engulfing; the reverse is bearish engulfing.</li></ul>
+<p>There are dozens of other named patterns, but these three cover most of what a beginner needs.</p>
+<h2 class="disp">The traps</h2>
+<ul><li><b>One candle is not a signal.</b> A hammer in the middle of nowhere means little. Shapes matter most at levels that already matter, such as <a href="/guides/support-and-resistance/">support and resistance</a>.</li>
+<li><b>The period changes everything.</b> A scary red hourly candle can disappear inside a green daily one. Always check which time frame you are looking at.</li>
+<li><b>Colours differ by country and app.</b> In China, Japan and some other Asian markets, red often means up and green means down. Check the settings before you trust the colours.</li>
+<li><b>Patterns fail often.</b> Studies of candlestick patterns give mixed results. Use them together with other evidence, such as the <a href="/guides/rsi-explained/">RSI</a>, and never as a reason to bet money you cannot afford to lose.</li></ul>
+<h2 class="disp">What to watch on MarketLights</h2>
+<ul><li>The lights on the <a href="/gold/">gold</a>, <a href="/bitcoin/">Bitcoin</a>, <a href="/sp500/">S&amp;P 500</a> and <a href="/oil/">oil</a> pages already sum up the trend in one colour. When a light changes, open a daily candle chart in your own app and look at the last few candles: long wicks and dojis often appear around turning points.</li>
+<li>The <a href="/guides/fear-and-greed-index/">fear and greed</a> mood: a hammer that appears on a day of extreme fear deserves more attention than one on a quiet day.</li>
+<li>If a candle tempts you to act, <a href="/guides/buy-low-sell-high-in-steps/">buying in steps</a> limits the damage if the pattern turns out wrong.</li></ul>
+<p class="note">Educational only, not financial advice. The prices in the example are made up to show the method; they are not a forecast.</p>"""),
+  "es": ("Cómo leer un gráfico de velas: apertura, cierre, mechas y lo que de verdad te dicen", "Qué significa cada parte de una vela, un ejemplo con números, cómo las velas diarias forman una semanal, los pocos patrones que vale la pena conocer, las trampas y qué mirar en MarketLights.",
+   """<p class="lead">Abre casi cualquier aplicación de inversión y el gráfico del precio aparece dibujado con pequeñas barras rojas y verdes, no con una simple línea. Son las <b>velas japonesas</b>. Cada una resume cuatro precios en una sola figura, así que, con un poco de práctica, puedes ver de un vistazo quién ganó el día: los compradores o los vendedores. Esta guía explica cómo leerlas, con un ejemplo práctico, y dónde ayudan y dónde engañan.</p>
+<h2 class="disp">De dónde vienen las velas</h2>
+<p>El método suele remontarse a los comerciantes de arroz de Japón en el siglo XVIII; a menudo se atribuye a un mercader de arroz llamado Munehisa Homma, aunque los historiadores todavía discuten cuánto inventó él mismo. Los operadores occidentales lo conocieron sobre todo en 1991, cuando el analista Steve Nison publicó un libro sobre los gráficos de velas japonesas. Hoy las velas son el gráfico por defecto para acciones, oro, petróleo y cripto.</p>
+<h2 class="disp">Los cuatro precios dentro de una vela</h2>
+<p>Cada vela cubre un periodo de tiempo: un minuto, una hora, un día o una semana. Dentro de ese periodo registra:</p>
+<ul><li><b>Apertura:</b> el primer precio del periodo.</li>
+<li><b>Cierre:</b> el último precio del periodo.</li>
+<li><b>Máximo:</b> el precio más alto alcanzado.</li>
+<li><b>Mínimo:</b> el precio más bajo alcanzado.</li></ul>
+<p>La parte gruesa es el <b>cuerpo</b>. Va de la apertura al cierre. Si el cierre está por encima de la apertura, la vela suele ser verde (o hueca): el precio subió durante el periodo. Si el cierre está por debajo, es roja (o rellena): el precio bajó. Las líneas finas por encima y por debajo del cuerpo son las <b>mechas</b> (también llamadas sombras). La punta de la mecha superior es el máximo; la punta de la inferior, el mínimo.</p>
+<p>Una forma sencilla de recordarlo: el cuerpo muestra dónde <i>terminó</i> el precio; las mechas muestran adónde <i>intentó ir</i> sin poder quedarse.</p>
+<h2 class="disp">Un ejemplo con números</h2>
+<p>Imagina una vela diaria de Bitcoin con estos precios (cifras redondas, solo para el ejemplo):</p>
+<ul><li>Apertura: <b>90.000 $</b> · Máximo: <b>93.500 $</b> · Mínimo: <b>86.000 $</b> · Cierre: <b>92.000 $</b></li></ul>
+<p>Ahora mídela:</p>
+<ul><li><b>Rango total</b> (máximo menos mínimo): 93.500 $ − 86.000 $ = <b>7.500 $</b>, cerca del 8,3 % del precio de apertura. Un día muy agitado.</li>
+<li><b>Cuerpo</b> (cierre menos apertura): 92.000 $ − 90.000 $ = <b>2.000 $</b>, verde. El día terminó un 2,2 % más arriba.</li>
+<li><b>Mecha inferior</b> (apertura menos mínimo, porque la vela es verde): 90.000 $ − 86.000 $ = <b>4.000 $</b>. En su peor momento, el precio cayó un 4,4 % por debajo de la apertura.</li>
+<li><b>Mecha superior</b> (máximo menos cierre): 93.500 $ − 92.000 $ = <b>1.500 $</b>.</li></ul>
+<p>Lo que dice la figura: la mecha inferior ocupa más de la mitad del rango (4.000 $ de 7.500 $, un 53 %). Los vendedores empujaron fuerte al principio, pero los compradores devolvieron el precio hasta arriba y cerraron por encima de la apertura. Una vela con un cuerpo pequeño en la parte alta y una mecha inferior larga se llama <b>martillo</b>. Tras una larga caída puede ser una primera señal de que las ventas se agotan. Es una pista, no una promesa.</p>
+<p>Ahora dale la vuelta. Si ese mismo día hubiera abierto en 92.000 $ y cerrado en 90.000 $, con el mismo máximo y mínimo, el cuerpo sería rojo y la mecha inferior larga significaría algo más débil: los compradores salvaron parte de la caída, pero el día perdió dinero igualmente.</p>
+<h2 class="disp">Cómo las velas pequeñas forman las grandes</h2>
+<p>Una vela semanal no es más que las cinco velas diarias unidas. Supón que el lunes abre en 100 $, el precio más alto de la semana es 108 $ el miércoles, el más bajo 97 $ el martes y el viernes cierra en 104 $. La vela semanal es: apertura 100 $, máximo 108 $, mínimo 97 $, cierre 104 $, un cuerpo verde de 4 $ con mechas a ambos lados. Por eso el mismo mercado puede parecer tranquilo en un gráfico semanal y caótico en uno por horas. Las velas más largas filtran el ruido; la mayoría de los inversores a largo plazo miran velas diarias o semanales, no de un minuto.</p>
+<h2 class="disp">Tres figuras que vale la pena conocer</h2>
+<ul><li><b>Cuerpo largo, mechas cortas:</b> un bando dominó todo el periodo. Un cuerpo verde largo indica que los compradores no soltaron el control; uno rojo largo, que fueron los vendedores.</li>
+<li><b>Doji:</b> la apertura y el cierre casi coinciden, así que el cuerpo es una línea fina. Compradores y vendedores terminaron empatados. Tras una subida fuerte, un doji muestra que el movimiento pierde fuerza.</li>
+<li><b>Envolvente:</b> una vela cuyo cuerpo cubre por completo el cuerpo de la anterior, en el color contrario. Un gran cuerpo verde que se traga uno rojo tras una caída se llama envolvente alcista; lo contrario, envolvente bajista.</li></ul>
+<p>Hay decenas de patrones con nombre, pero estos tres cubren casi todo lo que necesita un principiante.</p>
+<h2 class="disp">Las trampas</h2>
+<ul><li><b>Una vela sola no es una señal.</b> Un martillo en medio de la nada significa poco. Las figuras importan sobre todo en niveles que ya importan, como los <a href="/es/guides/support-and-resistance/">soportes y resistencias</a>.</li>
+<li><b>El periodo lo cambia todo.</b> Una vela horaria roja que asusta puede desaparecer dentro de una vela diaria verde. Comprueba siempre qué marco temporal estás mirando.</li>
+<li><b>Los colores cambian según el país y la aplicación.</b> En China, Japón y otros mercados asiáticos, el rojo suele significar subida y el verde bajada. Revisa la configuración antes de fiarte de los colores.</li>
+<li><b>Los patrones fallan a menudo.</b> Los estudios sobre patrones de velas dan resultados dispares. Úsalos junto con otras pruebas, como el <a href="/es/guides/rsi-explained/">RSI</a>, y nunca como motivo para apostar dinero que no puedes permitirte perder.</li></ul>
+<h2 class="disp">Qué mirar en MarketLights</h2>
+<ul><li>Los semáforos de las páginas de <a href="/es/gold/">oro</a>, <a href="/es/bitcoin/">Bitcoin</a>, <a href="/es/sp500/">S&amp;P 500</a> y <a href="/es/oil/">petróleo</a> ya resumen la tendencia en un color. Cuando un semáforo cambia, abre un gráfico de velas diarias en tu propia aplicación y mira las últimas velas: las mechas largas y los doji suelen aparecer cerca de los puntos de giro.</li>
+<li>El ánimo de <a href="/es/guides/fear-and-greed-index/">miedo y codicia</a>: un martillo que aparece en un día de miedo extremo merece más atención que uno en un día tranquilo.</li>
+<li>Si una vela te tienta a actuar, <a href="/es/guides/buy-low-sell-high-in-steps/">comprar por etapas</a> limita el daño si el patrón resulta equivocado.</li></ul>
+<p class="note">Solo con fines educativos, no es asesoramiento financiero. Los precios del ejemplo son inventados para mostrar el método; no son una previsión.</p>"""),
+  "fr": ("Lire un graphique en chandeliers : ouverture, clôture, mèches et ce qu'elles disent vraiment", "Ce que signifie chaque partie d'un chandelier, un exemple chiffré, comment les bougies journalières forment une bougie hebdomadaire, les quelques figures utiles, les pièges et quoi regarder sur MarketLights.",
+   """<p class="lead">Ouvrez presque n'importe quelle application de bourse : le graphique du prix est dessiné avec de petites barres rouges et vertes, pas avec une simple ligne. Ce sont les <b>chandeliers japonais</b>. Chacun résume quatre prix en une seule forme, si bien qu'avec un peu d'habitude on voit d'un coup d'œil qui a gagné la journée : les acheteurs ou les vendeurs. Ce guide explique comment les lire, avec un exemple chiffré, et où ils aident et où ils trompent.</p>
+<h2 class="disp">D'où viennent les chandeliers</h2>
+<p>La méthode remonte en général aux négociants en riz du Japon au XVIIIe siècle ; on l'attribue souvent à un marchand de riz nommé Munehisa Homma, même si les historiens débattent encore de ce qu'il a réellement inventé. Les opérateurs occidentaux l'ont surtout découverte en 1991, quand l'analyste Steve Nison a publié un livre sur les chandeliers japonais. Aujourd'hui, c'est le graphique par défaut pour les actions, l'or, le pétrole et les cryptos.</p>
+<h2 class="disp">Les quatre prix d'un chandelier</h2>
+<p>Chaque chandelier couvre une période : une minute, une heure, un jour ou une semaine. Sur cette période, il enregistre :</p>
+<ul><li><b>L'ouverture :</b> le premier prix de la période.</li>
+<li><b>La clôture :</b> le dernier prix de la période.</li>
+<li><b>Le plus haut :</b> le prix le plus élevé atteint.</li>
+<li><b>Le plus bas :</b> le prix le plus faible atteint.</li></ul>
+<p>La partie épaisse est le <b>corps</b>. Il va de l'ouverture à la clôture. Si la clôture est au-dessus de l'ouverture, le chandelier est en général vert (ou creux) : le prix a monté pendant la période. Si elle est en dessous, il est rouge (ou plein) : le prix a baissé. Les traits fins au-dessus et en dessous du corps sont les <b>mèches</b> (on dit aussi ombres). Le bout de la mèche haute est le plus haut ; le bout de la mèche basse, le plus bas.</p>
+<p>Un moyen simple de s'en souvenir : le corps montre où le prix a <i>fini</i> ; les mèches montrent où il a <i>essayé d'aller</i> sans pouvoir y rester.</p>
+<h2 class="disp">Un exemple chiffré</h2>
+<p>Imaginons un chandelier journalier du Bitcoin avec ces prix (chiffres ronds, pour l'exemple seulement) :</p>
+<ul><li>Ouverture : <b>90 000 $</b> · Plus haut : <b>93 500 $</b> · Plus bas : <b>86 000 $</b> · Clôture : <b>92 000 $</b></li></ul>
+<p>Mesurons-le :</p>
+<ul><li><b>Amplitude totale</b> (plus haut moins plus bas) : 93 500 $ − 86 000 $ = <b>7 500 $</b>, environ 8,3 % du prix d'ouverture. Une journée très agitée.</li>
+<li><b>Corps</b> (clôture moins ouverture) : 92 000 $ − 90 000 $ = <b>2 000 $</b>, vert. La journée a fini en hausse de 2,2 %.</li>
+<li><b>Mèche basse</b> (ouverture moins plus bas, car le chandelier est vert) : 90 000 $ − 86 000 $ = <b>4 000 $</b>. Au pire moment, le prix est tombé 4,4 % sous l'ouverture.</li>
+<li><b>Mèche haute</b> (plus haut moins clôture) : 93 500 $ − 92 000 $ = <b>1 500 $</b>.</li></ul>
+<p>Ce que dit la forme : la mèche basse représente plus de la moitié de l'amplitude (4 000 $ sur 7 500 $, soit 53 %). Les vendeurs ont poussé fort au début, mais les acheteurs ont ramené le prix tout en haut et ont clôturé au-dessus de l'ouverture. Un chandelier avec un petit corps en haut et une longue mèche basse s'appelle un <b>marteau</b>. Après une longue baisse, il peut être un premier signe que les ventes s'essoufflent. C'est un indice, pas une promesse.</p>
+<p>Inversons maintenant. Si la même journée avait ouvert à 92 000 $ et clôturé à 90 000 $, avec le même plus haut et le même plus bas, le corps serait rouge et la longue mèche basse voudrait dire quelque chose de plus faible : les acheteurs ont sauvé une partie de la chute, mais la journée a quand même perdu de l'argent.</p>
+<h2 class="disp">Comment les petits chandeliers forment les grands</h2>
+<p>Un chandelier hebdomadaire, ce sont simplement les cinq chandeliers journaliers réunis. Disons que lundi ouvre à 100 $, que le plus haut de la semaine est 108 $ mercredi, le plus bas 97 $ mardi, et que vendredi clôture à 104 $. Le chandelier hebdomadaire est : ouverture 100 $, plus haut 108 $, plus bas 97 $, clôture 104 $, un corps vert de 4 $ avec des mèches des deux côtés. C'est pourquoi un même marché peut sembler calme sur un graphique hebdomadaire et chaotique sur un graphique horaire. Les chandeliers longs filtrent le bruit ; la plupart des investisseurs de long terme regardent des chandeliers journaliers ou hebdomadaires, pas des chandeliers d'une minute.</p>
+<h2 class="disp">Trois formes à connaître</h2>
+<ul><li><b>Corps long, mèches courtes :</b> un camp a dominé toute la période. Un long corps vert veut dire que les acheteurs n'ont jamais lâché ; un long corps rouge, que ce sont les vendeurs.</li>
+<li><b>Doji :</b> l'ouverture et la clôture sont presque identiques, le corps n'est qu'un trait. Acheteurs et vendeurs ont fait match nul. Après une forte hausse, un doji montre que le mouvement perd de son énergie.</li>
+<li><b>Avalement :</b> un chandelier dont le corps recouvre entièrement celui du précédent, dans la couleur opposée. Un grand corps vert qui avale un rouge après une baisse s'appelle un avalement haussier ; l'inverse, un avalement baissier.</li></ul>
+<p>Il existe des dizaines d'autres figures, mais ces trois-là couvrent l'essentiel pour débuter.</p>
+<h2 class="disp">Les pièges</h2>
+<ul><li><b>Un seul chandelier n'est pas un signal.</b> Un marteau au milieu de nulle part ne veut pas dire grand-chose. Les formes comptent surtout sur des niveaux qui comptent déjà, comme les <a href="/fr/guides/support-and-resistance/">supports et résistances</a>.</li>
+<li><b>La période change tout.</b> Un chandelier horaire rouge inquiétant peut disparaître dans un chandelier journalier vert. Vérifiez toujours l'unité de temps affichée.</li>
+<li><b>Les couleurs varient selon le pays et l'application.</b> En Chine, au Japon et sur d'autres marchés asiatiques, le rouge signifie souvent la hausse et le vert la baisse. Vérifiez les réglages avant de vous fier aux couleurs.</li>
+<li><b>Les figures échouent souvent.</b> Les études sur les figures en chandeliers donnent des résultats mitigés. Utilisez-les avec d'autres éléments, comme le <a href="/fr/guides/rsi-explained/">RSI</a>, et jamais comme raison de miser de l'argent que vous ne pouvez pas vous permettre de perdre.</li></ul>
+<h2 class="disp">Quoi regarder sur MarketLights</h2>
+<ul><li>Les feux des pages <a href="/fr/gold/">or</a>, <a href="/fr/bitcoin/">Bitcoin</a>, <a href="/fr/sp500/">S&amp;P 500</a> et <a href="/fr/oil/">pétrole</a> résument déjà la tendance en une couleur. Quand un feu change, ouvrez un graphique en chandeliers journaliers dans votre propre application et regardez les derniers chandeliers : les longues mèches et les doji apparaissent souvent près des retournements.</li>
+<li>L'humeur <a href="/fr/guides/fear-and-greed-index/">peur et cupidité</a> : un marteau qui apparaît un jour de peur extrême mérite plus d'attention qu'un marteau un jour calme.</li>
+<li>Si un chandelier vous donne envie d'agir, <a href="/fr/guides/buy-low-sell-high-in-steps/">acheter par étapes</a> limite les dégâts si la figure se révèle fausse.</li></ul>
+<p class="note">À but éducatif uniquement, pas un conseil financier. Les prix de l'exemple sont inventés pour montrer la méthode ; ce ne sont pas des prévisions.</p>"""),
+ },
 ]
 
 
