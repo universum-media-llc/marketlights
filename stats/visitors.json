@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-30 16:29",
+ "updated_bangkok": "2026-12-30 23:18",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 4,
@@ -45,12 +45,12 @@
   "to": "2026-12-30 00:00"
  },
  "today_so_far": {
-  "visits": 2,
-  "page_views": 2,
+  "visits": 5,
+  "page_views": 5,
   "countries": [
    [
     "US",
-    1
+    4
    ],
    [
     "VN",
@@ -60,27 +60,27 @@
   "pages": [
    [
     "/",
-    2
+    5
    ]
   ],
   "sources": [
    [
     "direct",
-    2
+    5
    ]
   ],
   "devices": [
    [
-    "mobile",
-    1
+    "desktop",
+    4
    ],
    [
-    "desktop",
+    "mobile",
     1
    ]
   ],
   "from": "2026-12-30 00:00",
-  "to": "2026-12-30 16:29"
+  "to": "2026-12-30 23:18"
  },
  "last_7_days": {
   "visits": 66,
@@ -165,7 +165,7 @@
   "to": "2026-12-30 00:00"
  },
  "last_30_days": {
-  "visits": 290,
+  "visits": 300,
   "page_views": 390,
   "countries": [
    [
@@ -196,14 +196,14 @@
   "pages": [
    [
     "/",
-    210
+    250
    ],
    [
-    "/bitcoin-signal-today/",
+    "/fr/",
     20
    ],
    [
-    "/compare/",
+    "/guides/how-to-read-the-gold-price/",
     20
    ],
    [
@@ -211,25 +211,29 @@
     20
    ],
    [
-    "/contact/",
-    20
+    "/bitcoin-signal-today/",
+    10
    ],
    [
-    "/guides/us-debt-and-bonds-explained/",
+    "/guides/",
     10
    ]
   ],
   "sources": [
    [
     "direct",
-    270
+    260
+   ],
+   [
+    "bing.com",
+    20
    ],
    [
     "m.facebook.com",
     10
    ],
    [
-    "bing.com",
+    "lm.facebook.com",
     10
    ],
    [
@@ -240,7 +244,7 @@
   "devices": [
    [
     "mobile",
-    220
+    230
    ],
    [
     "desktop",
