@@ -1,70 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-29 23:38",
+ "updated_bangkok": "2026-12-30 11:17",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 107,
-  "page_views": 125,
-  "countries": [
-   [
-    "TH",
-    106
-   ],
-   [
-    "PE",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/Start%20Here.dc",
-    24
-   ],
-   [
-    "/The%20Palace.dc",
-    22
-   ],
-   [
-    "/Episodes.dc",
-    19
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
-    18
-   ],
-   [
-    "/Library.dc",
-    16
-   ],
-   [
-    "/About.dc",
-    8
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    107
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    106
-   ],
-   [
-    "mobile",
-    1
-   ]
-  ],
-  "from": "2026-12-28 00:00",
-  "to": "2026-12-29 00:00"
- },
- "today_so_far": {
   "visits": 5,
   "page_views": 5,
   "countries": [
@@ -100,11 +38,21 @@
    ]
   ],
   "from": "2026-12-29 00:00",
-  "to": "2026-12-29 23:38"
+  "to": "2026-12-30 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-30 00:00",
+  "to": "2026-12-30 11:17"
  },
  "last_7_days": {
-  "visits": 136,
-  "page_views": 400,
+  "visits": 141,
+  "page_views": 405,
   "countries": [
    [
     "TH",
@@ -112,7 +60,7 @@
    ],
    [
     "US",
-    16
+    21
    ],
    [
     "PE",
@@ -122,7 +70,7 @@
   "pages": [
    [
     "/Episodes.dc",
-    53
+    56
    ],
    [
     "/The%20Mental%20Architect.dc",
@@ -134,11 +82,11 @@
    ],
    [
     "/The%20Palace.dc",
-    32
+    33
    ],
    [
     "/Library.dc",
-    22
+    23
    ],
    [
     "/About.dc",
@@ -148,7 +96,7 @@
   "sources": [
    [
     "direct",
-    132
+    137
    ],
    [
     "m.facebook.com",
@@ -162,15 +110,15 @@
   "devices": [
    [
     "desktop",
-    127
+    132
    ],
    [
     "mobile",
     9
    ]
   ],
-  "from": "2026-12-22 00:00",
-  "to": "2026-12-29 00:00"
+  "from": "2026-12-23 00:00",
+  "to": "2026-12-30 00:00"
  },
  "last_30_days": {
   "visits": 110,
@@ -235,7 +183,7 @@
     20
    ]
   ],
-  "from": "2026-11-29 00:00",
-  "to": "2026-12-29 00:00"
+  "from": "2026-11-30 00:00",
+  "to": "2026-12-30 00:00"
  }
 }
