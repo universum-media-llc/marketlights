@@ -1,17 +1,17 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-30 23:18",
+ "updated_bangkok": "2026-12-31 11:16",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 4,
-  "page_views": 4,
+  "visits": 8,
+  "page_views": 8,
   "countries": [
    [
-    "CN",
-    2
+    "US",
+    6
    ],
    [
-    "TH",
+    "VN",
     1
    ],
    [
@@ -22,57 +22,19 @@
   "pages": [
    [
     "/",
-    4
+    8
    ]
   ],
   "sources": [
    [
     "direct",
-    4
+    8
    ]
   ],
   "devices": [
    [
     "desktop",
-    3
-   ],
-   [
-    "mobile",
-    1
-   ]
-  ],
-  "from": "2026-12-29 00:00",
-  "to": "2026-12-30 00:00"
- },
- "today_so_far": {
-  "visits": 5,
-  "page_views": 5,
-  "countries": [
-   [
-    "US",
-    4
-   ],
-   [
-    "VN",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    5
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    5
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    4
+    7
    ],
    [
     "mobile",
@@ -80,27 +42,37 @@
    ]
   ],
   "from": "2026-12-30 00:00",
-  "to": "2026-12-30 23:18"
+  "to": "2026-12-31 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2026-12-31 00:00",
+  "to": "2026-12-31 11:16"
  },
  "last_7_days": {
-  "visits": 66,
-  "page_views": 105,
+  "visits": 58,
+  "page_views": 84,
   "countries": [
    [
     "US",
-    25
+    30
    ],
    [
     "TH",
-    18
+    17
    ],
    [
     "CN",
-    11
+    3
    ],
    [
     "CA",
-    4
+    3
    ],
    [
     "PE",
@@ -114,33 +86,33 @@
   "pages": [
    [
     "/",
-    61
-   ],
-   [
-    "/compare/",
-    9
+    55
    ],
    [
     "/es/",
-    8
+    6
    ],
    [
     "/fr/compare/",
     4
    ],
    [
-    "/fr/",
+    "/news/oil-heads-for-48-percent-annual-gain-gulf-tanker-attacks-december-2026/",
     3
    ],
    [
-    "/guides/",
+    "/track-record/",
     3
+   ],
+   [
+    "/news/us-china-trade-truce-extended-july-2027/",
+    2
    ]
   ],
   "sources": [
    [
     "direct",
-    60
+    52
    ],
    [
     "m.facebook.com",
@@ -154,19 +126,19 @@
   "devices": [
    [
     "mobile",
-    37
+    30
    ],
    [
     "desktop",
-    29
+    28
    ]
   ],
-  "from": "2026-12-23 00:00",
-  "to": "2026-12-30 00:00"
+  "from": "2026-12-24 00:00",
+  "to": "2026-12-31 00:00"
  },
  "last_30_days": {
-  "visits": 300,
-  "page_views": 390,
+  "visits": 270,
+  "page_views": 370,
   "countries": [
    [
     "TH",
@@ -177,16 +149,12 @@
     70
    ],
    [
-    "CN",
-    70
-   ],
-   [
     "SG",
     60
    ],
    [
-    "CO",
-    10
+    "CN",
+    60
    ],
    [
     "CA",
@@ -196,14 +164,14 @@
   "pages": [
    [
     "/",
-    250
+    190
    ],
    [
-    "/fr/",
+    "/bitcoin-signal-today/",
     20
    ],
    [
-    "/guides/how-to-read-the-gold-price/",
+    "/compare/",
     20
    ],
    [
@@ -211,29 +179,25 @@
     20
    ],
    [
-    "/bitcoin-signal-today/",
-    10
+    "/contact/",
+    20
    ],
    [
-    "/guides/",
+    "/guides/us-debt-and-bonds-explained/",
     10
    ]
   ],
   "sources": [
    [
     "direct",
-    260
-   ],
-   [
-    "bing.com",
-    20
+    250
    ],
    [
     "m.facebook.com",
     10
    ],
    [
-    "lm.facebook.com",
+    "bing.com",
     10
    ],
    [
@@ -244,14 +208,14 @@
   "devices": [
    [
     "mobile",
-    230
+    200
    ],
    [
     "desktop",
     70
    ]
   ],
-  "from": "2026-11-30 00:00",
-  "to": "2026-12-30 00:00"
+  "from": "2026-12-01 00:00",
+  "to": "2026-12-31 00:00"
  }
 }

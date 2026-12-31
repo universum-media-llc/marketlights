@@ -1,6 +1,6 @@
 {
  "site": "sovereigncheck.com",
- "updated_bangkok": "2026-12-30 23:18",
+ "updated_bangkok": "2026-12-31 11:17",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 2,
@@ -29,8 +29,8 @@
     2
    ]
   ],
-  "from": "2026-12-29 00:00",
-  "to": "2026-12-30 00:00"
+  "from": "2026-12-30 00:00",
+  "to": "2026-12-31 00:00"
  },
  "today_so_far": {
   "visits": 2,
@@ -59,12 +59,12 @@
     2
    ]
   ],
-  "from": "2026-12-30 00:00",
-  "to": "2026-12-30 23:18"
+  "from": "2026-12-31 00:00",
+  "to": "2026-12-31 11:17"
  },
  "last_7_days": {
-  "visits": 34,
-  "page_views": 34,
+  "visits": 33,
+  "page_views": 33,
   "countries": [
    [
     "US",
@@ -73,26 +73,18 @@
    [
     "TH",
     10
-   ],
-   [
-    "CN",
-    1
    ]
   ],
   "pages": [
    [
     "/",
     33
-   ],
-   [
-    "/terms/",
-    1
    ]
   ],
   "sources": [
    [
     "direct",
-    33
+    32
    ],
    [
     "marketlights.net",
@@ -102,23 +94,23 @@
   "devices": [
    [
     "desktop",
-    29
+    30
    ],
    [
     "mobile",
-    5
+    3
    ]
   ],
-  "from": "2026-12-23 00:00",
-  "to": "2026-12-30 00:00"
+  "from": "2026-12-24 00:00",
+  "to": "2026-12-31 00:00"
  },
  "last_30_days": {
-  "visits": 90,
-  "page_views": 90,
+  "visits": 110,
+  "page_views": 110,
   "countries": [
    [
     "US",
-    90
+    100
    ],
    [
     "TH",
@@ -128,7 +120,7 @@
   "pages": [
    [
     "/",
-    90
+    100
    ],
    [
     "/fr/",
@@ -138,20 +130,20 @@
   "sources": [
    [
     "direct",
-    100
+    110
    ]
   ],
   "devices": [
    [
     "desktop",
-    80
+    90
    ],
    [
     "mobile",
     20
    ]
   ],
-  "from": "2026-11-30 00:00",
-  "to": "2026-12-30 00:00"
+  "from": "2026-12-01 00:00",
+  "to": "2026-12-31 00:00"
  }
 }
