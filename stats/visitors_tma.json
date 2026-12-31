@@ -1,6 +1,6 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-31 11:17",
+ "updated_bangkok": "2026-12-31 14:02",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 0,
@@ -13,29 +13,33 @@
   "to": "2026-12-31 00:00"
  },
  "today_so_far": {
-  "visits": 0,
-  "page_views": 6,
+  "visits": 4,
+  "page_views": 15,
   "countries": [
    [
     "PE",
-    0
+    4
    ]
   ],
   "pages": [
+   [
+    "/Start%20Here.dc",
+    9
+   ],
    [
     "/About.dc",
     3
    ],
    [
-    "/Start%20Here.dc",
-    2
-   ],
-   [
     "/The%20Mental%20Architect.dc",
-    1
+    3
    ]
   ],
   "sources": [
+   [
+    "direct",
+    4
+   ],
    [
     "thementalarchitect.org",
     0
@@ -44,11 +48,11 @@
   "devices": [
    [
     "mobile",
-    0
+    4
    ]
   ],
   "from": "2026-12-31 00:00",
-  "to": "2026-12-31 11:17"
+  "to": "2026-12-31 14:02"
  },
  "last_7_days": {
   "visits": 139,
@@ -126,28 +130,36 @@
   "countries": [
    [
     "TH",
-    60
+    100
    ],
    [
     "US",
-    50
+    40
+   ],
+   [
+    "IN",
+    0
+   ],
+   [
+    "PE",
+    0
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    90
-   ],
-   [
-    "/What%20We%20Are.dc",
-    40
+    100
    ],
    [
     "/Episodes.dc",
+    60
+   ],
+   [
+    "/Start%20Here.dc",
     40
    ],
    [
-    "/Club%20Galleries.dc",
+    "/Philanthropy.dc",
     40
    ],
    [
@@ -155,18 +167,18 @@
     30
    ],
    [
-    "/Volume%20Blocks.dc",
+    "/Mind%20Literacy.dc",
     30
    ]
   ],
   "sources": [
    [
     "direct",
-    90
+    130
    ],
    [
     "m.facebook.com",
-    20
+    10
    ],
    [
     "thementalarchitect.org",
@@ -176,11 +188,11 @@
   "devices": [
    [
     "desktop",
-    90
+    130
    ],
    [
     "mobile",
-    20
+    10
    ]
   ],
   "from": "2026-12-01 00:00",
