@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-31 16:33",
+ "updated_bangkok": "2026-12-31 23:31",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 8,
@@ -45,12 +45,12 @@
   "to": "2026-12-31 00:00"
  },
  "today_so_far": {
-  "visits": 2,
-  "page_views": 2,
+  "visits": 6,
+  "page_views": 6,
   "countries": [
    [
     "US",
-    1
+    5
    ],
    [
     "VN",
@@ -59,28 +59,40 @@
   ],
   "pages": [
    [
+    "/news/fed-minutes-more-rate-hikes-ahead-december-2026/",
+    4
+   ],
+   [
     "/",
     2
    ]
   ],
   "sources": [
    [
+    "m.facebook.com",
+    2
+   ],
+   [
     "direct",
+    2
+   ],
+   [
+    "www.facebook.com",
     2
    ]
   ],
   "devices": [
    [
     "mobile",
-    1
+    3
    ],
    [
     "desktop",
-    1
+    3
    ]
   ],
   "from": "2026-12-31 00:00",
-  "to": "2026-12-31 16:33"
+  "to": "2026-12-31 23:31"
  },
  "last_7_days": {
   "visits": 58,
@@ -195,11 +207,11 @@
     190
    ],
    [
-    "/bitcoin-signal-today/",
+    "/compare/",
     20
    ],
    [
-    "/compare/",
+    "/bitcoin-signal-today/",
     20
    ],
    [
