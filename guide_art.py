@@ -25,6 +25,7 @@ ART = {
  "stablecoins-explained": ("photo-1500496733680-167c3db69389", "A one US dollar banknote"),
  "self-custody-wallets": ("photo-1640161704729-cbe966a08476", "A pile of gold and silver bitcoin coins"),
  "candlestick-charts-explained": ("photo-1689732888407-310424e3a372", "A candlestick price chart on a dark screen"),
+ "moving-averages-explained": ("photo-1745270917233-65e776a47547", "A rising stock chart with trend lines"),
 }
 
 def art(slug):
