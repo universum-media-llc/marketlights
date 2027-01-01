@@ -1,6 +1,6 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2027-01-01 14:26",
+ "updated_bangkok": "2027-01-01 16:54",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
   "visits": 6,
@@ -80,7 +80,7 @@
    ]
   ],
   "from": "2027-01-01 00:00",
-  "to": "2027-01-01 14:26"
+  "to": "2027-01-01 16:54"
  },
  "last_7_days": {
   "visits": 58,
@@ -196,44 +196,40 @@
   "pages": [
    [
     "/",
-    220
+    160
+   ],
+   [
+    "/bitcoin-signal-today/",
+    20
    ],
    [
     "/es/",
     20
    ],
    [
-    "/guides/how-to-read-the-gold-price/",
+    "/compare/",
     20
    ],
    [
-    "/bitcoin-signal-today/",
-    10
+    "/contact/",
+    20
    ],
    [
-    "/convert/",
-    10
-   ],
-   [
-    "/gold-price-per-gram/",
+    "/guides/us-debt-and-bonds-explained/",
     10
    ]
   ],
   "sources": [
    [
     "direct",
-    240
-   ],
-   [
-    "bing.com",
-    20
+    230
    ],
    [
     "m.facebook.com",
     10
    ],
    [
-    "lm.facebook.com",
+    "bing.com",
     10
    ],
    [
