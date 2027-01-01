@@ -1,50 +1,8 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2026-12-31 23:31",
+ "updated_bangkok": "2027-01-01 14:26",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 8,
-  "page_views": 8,
-  "countries": [
-   [
-    "US",
-    6
-   ],
-   [
-    "VN",
-    1
-   ],
-   [
-    "CA",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/",
-    8
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    8
-   ]
-  ],
-  "devices": [
-   [
-    "desktop",
-    7
-   ],
-   [
-    "mobile",
-    1
-   ]
-  ],
-  "from": "2026-12-30 00:00",
-  "to": "2026-12-31 00:00"
- },
- "today_so_far": {
   "visits": 6,
   "page_views": 6,
   "countries": [
@@ -92,19 +50,49 @@
    ]
   ],
   "from": "2026-12-31 00:00",
-  "to": "2026-12-31 23:31"
+  "to": "2027-01-01 00:00"
+ },
+ "today_so_far": {
+  "visits": 1,
+  "page_views": 1,
+  "countries": [
+   [
+    "TH",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    1
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    1
+   ]
+  ],
+  "from": "2027-01-01 00:00",
+  "to": "2027-01-01 14:26"
  },
  "last_7_days": {
   "visits": 58,
-  "page_views": 84,
+  "page_views": 79,
   "countries": [
    [
     "US",
-    30
+    34
    ],
    [
     "TH",
-    17
+    12
    ],
    [
     "CN",
@@ -120,17 +108,21 @@
    ],
    [
     "VN",
-    1
+    2
    ]
   ],
   "pages": [
    [
     "/",
-    55
+    49
    ],
    [
     "/es/",
-    6
+    4
+   ],
+   [
+    "/news/fed-minutes-more-rate-hikes-ahead-december-2026/",
+    4
    ],
    [
     "/fr/compare/",
@@ -143,20 +135,20 @@
    [
     "/track-record/",
     3
-   ],
-   [
-    "/news/us-china-trade-truce-extended-july-2027/",
-    2
    ]
   ],
   "sources": [
    [
     "direct",
-    52
+    48
    ],
    [
     "m.facebook.com",
-    6
+    8
+   ],
+   [
+    "www.facebook.com",
+    2
    ],
    [
     "marketlights.net",
@@ -165,28 +157,28 @@
   ],
   "devices": [
    [
-    "mobile",
+    "desktop",
     30
    ],
    [
-    "desktop",
+    "mobile",
     28
    ]
   ],
-  "from": "2026-12-24 00:00",
-  "to": "2026-12-31 00:00"
+  "from": "2026-12-25 00:00",
+  "to": "2027-01-01 00:00"
  },
  "last_30_days": {
-  "visits": 270,
-  "page_views": 370,
+  "visits": 250,
+  "page_views": 320,
   "countries": [
    [
     "TH",
-    70
+    60
    ],
    [
     "US",
-    70
+    60
    ],
    [
     "SG",
@@ -204,40 +196,44 @@
   "pages": [
    [
     "/",
-    190
-   ],
-   [
-    "/compare/",
-    20
-   ],
-   [
-    "/bitcoin-signal-today/",
-    20
+    220
    ],
    [
     "/es/",
     20
    ],
    [
-    "/contact/",
+    "/guides/how-to-read-the-gold-price/",
     20
    ],
    [
-    "/guides/us-debt-and-bonds-explained/",
+    "/bitcoin-signal-today/",
+    10
+   ],
+   [
+    "/convert/",
+    10
+   ],
+   [
+    "/gold-price-per-gram/",
     10
    ]
   ],
   "sources": [
    [
     "direct",
-    250
+    240
+   ],
+   [
+    "bing.com",
+    20
    ],
    [
     "m.facebook.com",
     10
    ],
    [
-    "bing.com",
+    "lm.facebook.com",
     10
    ],
    [
@@ -248,14 +244,14 @@
   "devices": [
    [
     "mobile",
-    200
+    190
    ],
    [
     "desktop",
-    70
+    60
    ]
   ],
-  "from": "2026-12-01 00:00",
-  "to": "2026-12-31 00:00"
+  "from": "2026-12-02 00:00",
+  "to": "2027-01-01 00:00"
  }
 }

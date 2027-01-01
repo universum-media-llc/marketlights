@@ -1,18 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2026-12-31 23:31",
+ "updated_bangkok": "2027-01-01 14:27",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 0,
-  "page_views": 0,
-  "countries": [],
-  "pages": [],
-  "sources": [],
-  "devices": [],
-  "from": "2026-12-30 00:00",
-  "to": "2026-12-31 00:00"
- },
- "today_so_far": {
   "visits": 5,
   "page_views": 17,
   "countries": [
@@ -60,15 +50,45 @@
    ]
   ],
   "from": "2026-12-31 00:00",
-  "to": "2026-12-31 23:31"
+  "to": "2027-01-01 00:00"
+ },
+ "today_so_far": {
+  "visits": 1,
+  "page_views": 1,
+  "countries": [
+   [
+    "PE",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/Episodes.dc",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    1
+   ]
+  ],
+  "devices": [
+   [
+    "mobile",
+    1
+   ]
+  ],
+  "from": "2027-01-01 00:00",
+  "to": "2027-01-01 14:27"
  },
  "last_7_days": {
-  "visits": 139,
-  "page_views": 401,
+  "visits": 142,
+  "page_views": 399,
   "countries": [
    [
     "TH",
-    118
+    116
    ],
    [
     "US",
@@ -76,21 +96,21 @@
    ],
    [
     "PE",
-    2
+    7
    ]
   ],
   "pages": [
    [
     "/Episodes.dc",
-    55
+    51
    ],
    [
     "/The%20Mental%20Architect.dc",
-    50
+    43
    ],
    [
     "/Start%20Here.dc",
-    33
+    42
    ],
    [
     "/The%20Palace.dc",
@@ -102,13 +122,13 @@
    ],
    [
     "/About.dc",
-    20
+    22
    ]
   ],
   "sources": [
    [
     "direct",
-    135
+    138
    ],
    [
     "m.facebook.com",
@@ -122,19 +142,19 @@
   "devices": [
    [
     "desktop",
-    130
+    128
    ],
    [
     "mobile",
-    9
+    14
    ]
   ],
-  "from": "2026-12-24 00:00",
-  "to": "2026-12-31 00:00"
+  "from": "2026-12-25 00:00",
+  "to": "2027-01-01 00:00"
  },
  "last_30_days": {
   "visits": 110,
-  "page_views": 440,
+  "page_views": 470,
   "countries": [
    [
     "TH",
@@ -143,15 +163,19 @@
    [
     "US",
     50
+   ],
+   [
+    "PE",
+    0
    ]
   ],
   "pages": [
    [
     "/The%20Mental%20Architect.dc",
-    90
+    100
    ],
    [
-    "/What%20We%20Are.dc",
+    "/Club%20Galleries.dc",
     40
    ],
    [
@@ -159,7 +183,7 @@
     40
    ],
    [
-    "/Club%20Galleries.dc",
+    "/What%20We%20Are.dc",
     40
    ],
    [
@@ -167,7 +191,7 @@
     30
    ],
    [
-    "/Volume%20Blocks.dc",
+    "/Start%20Here.dc",
     30
    ]
   ],
@@ -195,7 +219,7 @@
     20
    ]
   ],
-  "from": "2026-12-01 00:00",
-  "to": "2026-12-31 00:00"
+  "from": "2026-12-02 00:00",
+  "to": "2027-01-01 00:00"
  }
 }
