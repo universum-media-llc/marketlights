@@ -1,58 +1,8 @@
 {
  "site": "thementalarchitect.org",
- "updated_bangkok": "2027-01-01 23:49",
+ "updated_bangkok": "2027-01-02 11:17",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 5,
-  "page_views": 17,
-  "countries": [
-   [
-    "PE",
-    5
-   ]
-  ],
-  "pages": [
-   [
-    "/Start%20Here.dc",
-    9
-   ],
-   [
-    "/About.dc",
-    3
-   ],
-   [
-    "/The%20Mental%20Architect.dc",
-    3
-   ],
-   [
-    "/Mind%20Literacy.dc",
-    1
-   ],
-   [
-    "/Episodes.dc.html",
-    1
-   ]
-  ],
-  "sources": [
-   [
-    "direct",
-    5
-   ],
-   [
-    "thementalarchitect.org",
-    0
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    5
-   ]
-  ],
-  "from": "2026-12-31 00:00",
-  "to": "2027-01-01 00:00"
- },
- "today_so_far": {
   "visits": 1,
   "page_views": 4,
   "countries": [
@@ -96,33 +46,43 @@
    ]
   ],
   "from": "2027-01-01 00:00",
-  "to": "2027-01-01 23:49"
+  "to": "2027-01-02 00:00"
+ },
+ "today_so_far": {
+  "visits": 0,
+  "page_views": 0,
+  "countries": [],
+  "pages": [],
+  "sources": [],
+  "devices": [],
+  "from": "2027-01-02 00:00",
+  "to": "2027-01-02 11:17"
  },
  "last_7_days": {
-  "visits": 142,
-  "page_views": 399,
+  "visits": 138,
+  "page_views": 396,
   "countries": [
    [
     "TH",
-    116
+    115
    ],
    [
     "US",
-    19
+    15
    ],
    [
     "PE",
-    7
+    8
    ]
   ],
   "pages": [
    [
     "/Episodes.dc",
-    51
+    47
    ],
    [
     "/The%20Mental%20Architect.dc",
-    43
+    44
    ],
    [
     "/Start%20Here.dc",
@@ -147,10 +107,6 @@
     138
    ],
    [
-    "m.facebook.com",
-    4
-   ],
-   [
     "thementalarchitect.org",
     0
    ]
@@ -158,15 +114,15 @@
   "devices": [
    [
     "desktop",
-    128
+    127
    ],
    [
     "mobile",
-    14
+    11
    ]
   ],
-  "from": "2026-12-25 00:00",
-  "to": "2027-01-01 00:00"
+  "from": "2026-12-26 00:00",
+  "to": "2027-01-02 00:00"
  },
  "last_30_days": {
   "visits": 110,
@@ -235,7 +191,7 @@
     20
    ]
   ],
-  "from": "2026-12-02 00:00",
-  "to": "2027-01-01 00:00"
+  "from": "2026-12-03 00:00",
+  "to": "2027-01-02 00:00"
  }
 }

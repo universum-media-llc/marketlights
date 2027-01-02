@@ -1,58 +1,8 @@
 {
  "site": "marketlights.net",
- "updated_bangkok": "2027-01-01 23:49",
+ "updated_bangkok": "2027-01-02 11:16",
  "note": "Cloudflare Web Analytics. Days are Bangkok days.",
  "yesterday": {
-  "visits": 6,
-  "page_views": 6,
-  "countries": [
-   [
-    "US",
-    5
-   ],
-   [
-    "VN",
-    1
-   ]
-  ],
-  "pages": [
-   [
-    "/news/fed-minutes-more-rate-hikes-ahead-december-2026/",
-    4
-   ],
-   [
-    "/",
-    2
-   ]
-  ],
-  "sources": [
-   [
-    "m.facebook.com",
-    2
-   ],
-   [
-    "direct",
-    2
-   ],
-   [
-    "www.facebook.com",
-    2
-   ]
-  ],
-  "devices": [
-   [
-    "mobile",
-    3
-   ],
-   [
-    "desktop",
-    3
-   ]
-  ],
-  "from": "2026-12-31 00:00",
-  "to": "2027-01-01 00:00"
- },
- "today_so_far": {
   "visits": 1,
   "page_views": 1,
   "countries": [
@@ -80,19 +30,69 @@
    ]
   ],
   "from": "2027-01-01 00:00",
-  "to": "2027-01-01 23:49"
+  "to": "2027-01-02 00:00"
  },
- "last_7_days": {
-  "visits": 58,
-  "page_views": 79,
+ "today_so_far": {
+  "visits": 4,
+  "page_views": 4,
   "countries": [
    [
-    "US",
-    34
+    "CN",
+    2
    ],
    [
     "TH",
-    12
+    1
+   ],
+   [
+    "US",
+    1
+   ]
+  ],
+  "pages": [
+   [
+    "/",
+    2
+   ],
+   [
+    "/crypto-profit-calculator/",
+    1
+   ],
+   [
+    "/bitcoin-dca-calculator/",
+    1
+   ]
+  ],
+  "sources": [
+   [
+    "direct",
+    4
+   ]
+  ],
+  "devices": [
+   [
+    "desktop",
+    3
+   ],
+   [
+    "mobile",
+    1
+   ]
+  ],
+  "from": "2027-01-02 00:00",
+  "to": "2027-01-02 11:16"
+ },
+ "last_7_days": {
+  "visits": 47,
+  "page_views": 47,
+  "countries": [
+   [
+    "US",
+    30
+   ],
+   [
+    "TH",
+    5
    ],
    [
     "CN",
@@ -114,18 +114,10 @@
   "pages": [
    [
     "/",
-    49
-   ],
-   [
-    "/es/",
-    4
+    34
    ],
    [
     "/news/fed-minutes-more-rate-hikes-ahead-december-2026/",
-    4
-   ],
-   [
-    "/fr/compare/",
     4
    ],
    [
@@ -133,14 +125,22 @@
     3
    ],
    [
+    "/news/us-china-trade-truce-extended-july-2027/",
+    2
+   ],
+   [
     "/track-record/",
-    3
+    1
+   ],
+   [
+    "/es/news/oil-heads-for-48-percent-annual-gain-gulf-tanker-attacks-december-2026/",
+    1
    ]
   ],
   "sources": [
    [
     "direct",
-    48
+    37
    ],
    [
     "m.facebook.com",
@@ -149,24 +149,20 @@
    [
     "www.facebook.com",
     2
-   ],
-   [
-    "marketlights.net",
-    0
    ]
   ],
   "devices": [
    [
     "desktop",
-    30
+    26
    ],
    [
     "mobile",
-    28
+    21
    ]
   ],
-  "from": "2026-12-25 00:00",
-  "to": "2027-01-01 00:00"
+  "from": "2026-12-26 00:00",
+  "to": "2027-01-02 00:00"
  },
  "last_30_days": {
   "visits": 250,
@@ -199,15 +195,15 @@
     160
    ],
    [
-    "/compare/",
-    20
-   ],
-   [
     "/bitcoin-signal-today/",
     20
    ],
    [
     "/es/",
+    20
+   ],
+   [
+    "/compare/",
     20
    ],
    [
@@ -247,7 +243,7 @@
     60
    ]
   ],
-  "from": "2026-12-02 00:00",
-  "to": "2027-01-01 00:00"
+  "from": "2026-12-03 00:00",
+  "to": "2027-01-02 00:00"
  }
 }

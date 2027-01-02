@@ -2,6 +2,7 @@
 	"name": "Fear and Greed Index",
 	"data": [
 fng_value,fng_classification,date
+02-01-2027,12,Extreme Fear
 01-01-2027,19,Extreme Fear
 31-12-2026,19,Extreme Fear
 30-12-2026,10,Extreme Fear
