@@ -26,4 +26,5 @@ DATES = {
  "self-custody-wallets": "2026-12-29",
  "candlestick-charts-explained": "2026-12-30",
  "moving-averages-explained": "2026-12-31",
+ "golden-cross-and-death-cross": "2027-01-02",
 }
